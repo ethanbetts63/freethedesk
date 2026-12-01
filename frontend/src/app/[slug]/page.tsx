@@ -5,6 +5,7 @@ import { GuideCta, type GuideCtaKind } from '@/app/guides/_components/GuideCta';
 import { GUIDE_PLACEHOLDER } from '@/app/guides/_components/guideIcons';
 import { GuideOffer, type GuideOfferKind } from '@/app/guides/_components/GuideOffer';
 import { GuideArticle } from '@/components/guides/GuideArticle';
+import { GoogleRatingBadge } from '@/components/marketing/GoogleRatingBadge';
 import { RelatedPages } from '@/components/marketing/RelatedPages';
 import StructuredDataScript from '@/components/seo/StructuredDataScript';
 import type { PublicSiteSettings } from '@/lib/api';
@@ -149,6 +150,7 @@ function ArticleView({ article, settings }: { article: Article; settings: Public
           { label: article.title },
         ]}
         tag={TOPIC[kind]}
+        aboveHeading={<GoogleRatingBadge className="mb-l" />}
         placeholder={GUIDE_PLACEHOLDER}
         backLink={{ href: '/guides', label: '← All guides' }}
       >

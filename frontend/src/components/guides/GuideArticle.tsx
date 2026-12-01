@@ -8,7 +8,6 @@ import type { ReactNode } from 'react';
 import { GuideAuthorBio, GuideByline } from '@/components/guides/GuideAuthor';
 import { GuideContents } from '@/components/guides/GuideContents';
 import { GuideTrail, type GuideTrailStep } from '@/components/guides/GuideTrail';
-import { GoogleRatingBadge } from '@/components/marketing/GoogleRatingBadge';
 import { formatDateLong } from '@/lib/formatting';
 import type { GuideImage, GuidePage } from '@/lib/guide';
 
@@ -42,15 +41,17 @@ function GuidePicture({ image, placeholder }: { image: GuideImage; placeholder: 
  * A guide: the heading, its tag, date, reading time and author beside its picture; then the standfirst, "The short
  * answer", the sections listed beside the text, the body, who wrote it, and a link back.
  *
- * Per-site, from the composition: the trail; the `tag` (optional: a site with no topics has none); the `placeholder`
- * mark for a guide with no picture; the back link; and `children`, the body itself, so a site keeps its own prose
- * blocks and whatever it puts between them (an offer box, a carousel). The related cards (`GuideCards`) and a
- * closing CTA follow this, in the composition.
+ * Per-site, from the composition: the trail; the `tag` (optional: a site with no topics has none); `aboveHeading`
+ * (optional: what a site shows between the trail and the heading, such as freethedesk's Google rating pill; never a
+ * heading itself); the `placeholder` mark for a guide with no picture; the back link; and `children`, the body
+ * itself, so a site keeps its own prose blocks and whatever it puts between them (an offer box, a carousel). The
+ * related cards (`GuideCards`) and a closing CTA follow this, in the composition.
  */
 export function GuideArticle({
   guide,
   trail,
   tag,
+  aboveHeading,
   placeholder,
   backLink,
   children,
@@ -58,6 +59,7 @@ export function GuideArticle({
   guide: GuidePage;
   trail: readonly GuideTrailStep[];
   tag?: string;
+  aboveHeading?: ReactNode;
   placeholder: ReactNode;
   backLink: { href: string; label: string };
   children: ReactNode;
@@ -70,7 +72,7 @@ export function GuideArticle({
         <div className="site-shell grid gap-2xl pt-xl pb-section-half lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:pt-section-half">
           <div>
             <GuideTrail trail={trail} />
-            <GoogleRatingBadge className="mb-l" />
+            {aboveHeading}
             <h1 className="m-0 text-title leading-[1.08] font-heavy tracking-[-0.045em] text-text-primary sm:text-display">
               {guide.heading}
             </h1>
