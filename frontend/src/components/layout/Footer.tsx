@@ -1,4 +1,4 @@
-import { FOOTER_NAVIGATION, OPENING_HOURS } from '@/lib/siteConfig';
+import { FOOTER_NAVIGATION, OPENING_HOURS, SUBURB_NAVIGATION } from '@/lib/siteConfig';
 import Eyebrow from '@/components/common/eyebrow';
 import { SiteFooter, type FooterColumn } from '@/components/layout/SiteFooter';
 import { Wordmark } from '@/components/Wordmark';
@@ -54,6 +54,7 @@ const COLUMNS: FooterColumn[] = [
     ),
   },
   { label: 'Explore', links: [...FOOTER_NAVIGATION] },
+  { label: 'Suburbs', links: [...SUBURB_NAVIGATION] },
   {
     label: 'Terms & policies',
     links: [

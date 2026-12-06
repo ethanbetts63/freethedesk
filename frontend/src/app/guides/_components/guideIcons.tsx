@@ -1,4 +1,4 @@
-import { BookOpen, Car, FileText, Globe, Search, Workflow } from 'lucide-react';
+import { BookOpen, Car, FileText, Globe, MapPin, Search, Workflow } from 'lucide-react';
 
 const ICON_CLASS = 'size-[48px] text-text-action';
 
@@ -17,5 +17,6 @@ export function guideIconFor(href: string) {
     return <Car className={ICON_CLASS} strokeWidth={1.25} />;
   if (href.startsWith('/portfolio')) return <FileText className={ICON_CLASS} strokeWidth={1.25} />;
   if (href.startsWith('/website')) return <Globe className={ICON_CLASS} strokeWidth={1.25} />;
+  if (href.startsWith('/web-design-')) return <MapPin className={ICON_CLASS} strokeWidth={1.25} />;
   return <BookOpen className={ICON_CLASS} strokeWidth={1.25} />;
 }

@@ -171,7 +171,7 @@ _STYLE = """<style>
 .ftd-foot__hours dt{font-weight:600;color:#405164}.ftd-foot__hours dd{margin:0;white-space:nowrap}
 .ftd-foot__legal{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:48px;padding-top:20px;border-top:1px solid #d3dbe4;font-size:.78rem;color:#718498}
 @media (min-width:640px){.ftd-foot__grid{grid-template-columns:1fr 1fr}.ftd-foot__brand{grid-column:1/-1}}
-@media (min-width:1024px){.ftd-foot__grid{grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr))}.ftd-foot__brand{grid-column:auto}.ftd-foot__col{gap:10px}.ftd-foot__col a,.ftd-foot__col>span{display:inline;min-height:0}.ftd-foot__legal{flex-direction:row;justify-content:space-between;align-items:center;gap:0}}
+@media (min-width:1024px){.ftd-foot__grid{grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr))}.ftd-foot__brand{grid-column:auto}.ftd-foot__col{gap:10px}.ftd-foot__col a,.ftd-foot__col>span{display:inline;min-height:0}.ftd-foot__legal{flex-direction:row;justify-content:space-between;align-items:center;gap:0}}
 </style>"""
 
 _PHONE_ICON = (
@@ -210,12 +210,12 @@ _ASK = (
 
 
 # The site's footer, as Footer.tsx sets it: the wordmark and the standing copy, how to reach us, where and when,
-# the pages, the terms, then the legal line. The lists mirror siteConfig.ts (FOOTER_NAVIGATION, OPENING_HOURS).
+# the pages, the suburb pages, the terms, then the legal line. The lists mirror siteConfig.ts (FOOTER_NAVIGATION,
+# SUBURB_NAVIGATION, OPENING_HOURS).
 _EXPLORE = (
     ("/website-development", "Website development"),
     ("/wordpress-web-design-perth", "WordPress website redesign"),
     ("/tradie-web-design-perth", "Tradie web design"),
-    ("/web-design-subiaco", "Web design Subiaco"),
     ("/seo", "SEO audits"),
     ("/automation", "Automation"),
     ("/dealers", "Dealerships"),
@@ -223,6 +223,13 @@ _EXPLORE = (
     ("/guides", "SEO &amp; website guides"),
     ("/affiliates", "Affiliate program"),
     ("/contact", "Contact"),
+)
+_SUBURBS = (
+    ("/web-design-inglewood", "Web design Inglewood"),
+    ("/web-design-kingsley", "Web design Kingsley"),
+    ("/web-design-mirrabooka", "Web design Mirrabooka"),
+    ("/web-design-noranda", "Web design Noranda"),
+    ("/web-design-subiaco", "Web design Subiaco"),
 )
 _TERMS = (
     ("/legal/privacy", "Privacy policy"),
@@ -252,6 +259,7 @@ def site_footer() -> str:
         '<b class="ftd-foot__eyebrow ftd-foot__eyebrow--later">Based in</b><span>Perth, Western Australia</span>'
         f'<b class="ftd-foot__eyebrow ftd-foot__eyebrow--later">Hours</b><dl class="ftd-foot__hours">{hours}</dl></div>'
         f'<div class="ftd-foot__col"><b class="ftd-foot__eyebrow">Explore</b>{_links(_EXPLORE)}</div>'
+        f'<div class="ftd-foot__col"><b class="ftd-foot__eyebrow">Suburbs</b>{_links(_SUBURBS)}</div>'
         f'<div class="ftd-foot__col"><b class="ftd-foot__eyebrow">Terms &amp; policies</b>{_links(_TERMS)}</div>'
         '</div><div class="ftd-foot__shell ftd-foot__legal">'
         f"<span>&copy; {date.today().year} freethedesk</span><span>ABN 11 493 753 896</span>"

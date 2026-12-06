@@ -2,7 +2,7 @@ import { SCOOTER_SHOP_GROWTH } from '@/lib/caseStudies';
 import type { ServicePrices } from '@/lib/servicePricing';
 import type { FaqItem } from '@/types/FaqItem';
 
-import { BUILT_SITE_LINK, HOW_IT_WORKS_FAQ, WEBSITE_PLANS } from './packages';
+import { BUILT_SITE_LINK, costFaq, HOW_IT_WORKS_FAQ, OWNERSHIP_FAQ, supportFaq } from './packages';
 import type { WebsitePageCopy } from './pageCopy';
 
 /**
@@ -85,8 +85,10 @@ export const WEBSITE_COPY: WebsitePageCopy = {
 
 /**
  * /web-design-subiaco: the same page for businesses in Subiaco. Only facts we can stand behind:
- * we are in Dianella and work across Perth, not in Subiaco. A trial of one suburb page, linked only
- * from the footer, so its search results can be read on their own before any more are made.
+ * we are in Dianella and work across Perth, not in Subiaco. It was the trial of one suburb page
+ * (2026-10-07), and keeps the website page's words with its hero and questions changed. The four
+ * northern-suburb pages that followed (owner, 2026-12-06) each have their own copy beside their
+ * page, and link here from their questions and the footer's suburb column.
  */
 export const SUBIACO_COPY: WebsitePageCopy = {
   ...WEBSITE_COPY,
@@ -119,13 +121,8 @@ export const SUBIACO_COPY: WebsitePageCopy = {
 
 /** A location page names its place in the cost question and adds its own questions straight after it. */
 function websiteFaqs(prices: ServicePrices, place: string, local: FaqItem[] = []): FaqItem[] {
-  const [basic, growth, complete] = WEBSITE_PLANS;
   return [
-    {
-      question: `How much does website design cost in ${place}?`,
-      answer: `Our web design prices are fixed: Basic is ${basic.price}, Growth ${growth.price} and Complete ${complete.price}. Online shops, bookings and connected tools are add-ons, quoted on a call before any work starts. Our guide to what a website costs in Perth sets these beside the ranges other Perth studios publish.`,
-      links: [{ phrase: 'what a website costs in Perth', href: '/website-cost-perth' }],
-    },
+    costFaq(place),
     ...local,
     HOW_IT_WORKS_FAQ,
     {
@@ -133,11 +130,7 @@ function websiteFaqs(prices: ServicePrices, place: string, local: FaqItem[] = []
       answer:
         'Basic is the whole site: home, a page for each service, about and contact, with an enquiry form on every page. Growth adds up to five suburb pages, three homepage variations, a page for each of your five best jobs and your Google Business Profile optimised. Complete adds five guides and an SEO audit at three months, with its fixes made.',
     },
-    {
-      question: 'Do I own the website?',
-      answer:
-        'Yes. The domain, hosting and Google accounts are held in your name, and once the site is paid for the code is yours to use, change and move, with or without us. Ask and we send you a copy.',
-    },
+    OWNERSHIP_FAQ,
     {
       question: 'What if I do not have a website yet?',
       answer:
@@ -148,10 +141,7 @@ function websiteFaqs(prices: ServicePrices, place: string, local: FaqItem[] = []
       answer:
         'No. Every old address is redirected to the page that replaces it, the titles and wording that already rank are kept, and your email is checked before and after the domain moves.',
     },
-    {
-      question: 'Do you offer website support and maintenance after launch?',
-      answer: `Yes. Faults reported in the first 30 days are fixed free. After that, website support, changes and maintenance are ${prices.hourlyRate} an hour, quoted before we start, with no monthly plan to sign.`,
-    },
+    supportFaq(prices),
     {
       question: 'Do you build e-commerce websites and booking systems?',
       answer:

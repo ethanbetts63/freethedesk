@@ -1,5 +1,10 @@
 import type { Plan } from '@/lib/plans';
-import { money, WEBSITE_PACKAGE_PRICES, type WebsitePackageCode } from '@/lib/servicePricing';
+import {
+  money,
+  WEBSITE_PACKAGE_PRICES,
+  type ServicePrices,
+  type WebsitePackageCode,
+} from '@/lib/servicePricing';
 import type { FaqItem } from '@/types/FaqItem';
 
 /** The three packages, by what the site does rather than how many pages it has (owner, 2026-11-21). */
@@ -60,3 +65,28 @@ export const HOW_IT_WORKS_FAQ: FaqItem = {
   answer:
     'It starts with a short call about what you do, where you work and the jobs you want more of. You pay half upfront, we build the site, and you review it on a private link, with one round of changes included. You pay the rest before it goes live on your own domain.',
 };
+
+/** What a website costs, asked the way the page's own place is searched. */
+export function costFaq(place: string): FaqItem {
+  const [basic, growth, complete] = WEBSITE_PLANS;
+  return {
+    question: `How much does website design cost in ${place}?`,
+    answer: `Our web design prices are fixed: Basic is ${basic.price}, Growth ${growth.price} and Complete ${complete.price}. Online shops, bookings and connected tools are add-ons, quoted on a call before any work starts. Our guide to what a website costs in Perth sets these beside the ranges other Perth studios publish.`,
+    links: [{ phrase: 'what a website costs in Perth', href: '/website-cost-perth' }],
+  };
+}
+
+/** Who holds the site once it is paid for: the same answer on the website page and every suburb page. */
+export const OWNERSHIP_FAQ: FaqItem = {
+  question: 'Do I own the website?',
+  answer:
+    'Yes. The domain, hosting and Google accounts are held in your name, and once the site is paid for the code is yours to use, change and move, with or without us. Ask and we send you a copy.',
+};
+
+/** What changes cost after launch, at the hourly rate the admin has set. */
+export function supportFaq(prices: ServicePrices): FaqItem {
+  return {
+    question: 'Do you offer website support and maintenance after launch?',
+    answer: `Yes. Faults reported in the first 30 days are fixed free. After that, website support, changes and maintenance are ${prices.hourlyRate} an hour, quoted before we start, with no monthly plan to sign.`,
+  };
+}

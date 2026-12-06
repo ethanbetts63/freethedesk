@@ -92,6 +92,56 @@ export const STATIC_PAGES = {
       areaServed: { type: 'Place', name: 'Subiaco, Western Australia' },
     },
   },
+  // Four northern suburbs whose searches had the fewest pages aimed at them (owner, 2026-12-06).
+  // Each page is written for its suburb; why is at the top of the Kingsley page's copy.
+  '/web-design-kingsley': {
+    updated: '2026-12-06',
+    label: 'Web design Kingsley',
+    title: 'Web Design Kingsley: Fixed-Price Websites',
+    description:
+      'Web design for Kingsley businesses: custom websites in three fixed-price packages, built to be found in Kingsley, Woodvale, Greenwood and the suburbs nearby.',
+    service: {
+      name: 'Web Design Kingsley',
+      serviceType: 'Web design and website development',
+      areaServed: { type: 'Place', name: 'Kingsley, Western Australia' },
+    },
+  },
+  '/web-design-mirrabooka': {
+    updated: '2026-12-06',
+    label: 'Web design Mirrabooka',
+    title: 'Web Design Mirrabooka: Fixed-Price Websites',
+    description:
+      'Web design for Mirrabooka businesses, by a team in the next suburb: custom websites in three fixed-price packages, built to be found in search and on the map.',
+    service: {
+      name: 'Web Design Mirrabooka',
+      serviceType: 'Web design and website development',
+      areaServed: { type: 'Place', name: 'Mirrabooka, Western Australia' },
+    },
+  },
+  '/web-design-inglewood': {
+    updated: '2026-12-06',
+    label: 'Web design Inglewood',
+    title: 'Web Design Inglewood: Fixed-Price Websites',
+    description:
+      'Web design for Inglewood businesses, on Beaufort Street and off it: custom websites in three fixed-price packages, with bookings and online shops as add-ons.',
+    service: {
+      name: 'Web Design Inglewood',
+      serviceType: 'Web design and website development',
+      areaServed: { type: 'Place', name: 'Inglewood, Western Australia' },
+    },
+  },
+  '/web-design-noranda': {
+    updated: '2026-12-06',
+    label: 'Web design Noranda',
+    title: 'Web Design Noranda: Fixed-Price Websites',
+    description:
+      'Web design for Noranda businesses, by a team next door in Dianella: custom websites in three fixed-price packages, built to be found by the people around you.',
+    service: {
+      name: 'Web Design Noranda',
+      serviceType: 'Web design and website development',
+      areaServed: { type: 'Place', name: 'Noranda, Western Australia' },
+    },
+  },
   '/wordpress-web-design-perth': {
     updated: '2026-11-26',
     label: 'WordPress website redesign',

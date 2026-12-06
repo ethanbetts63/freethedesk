@@ -37,6 +37,27 @@ const LINKS = {
     line: 'Websites for Perth tradies, built to bring in calls and quotes.',
     image: '/images/pages/tradie-web-design-perth.webp',
   },
+  // The suburb pages have no picture of their own, so their cards show the map pin.
+  kingsley: {
+    href: '/web-design-kingsley',
+    label: 'Web design Kingsley',
+    line: 'Websites for Kingsley businesses, found in the suburbs around it.',
+  },
+  mirrabooka: {
+    href: '/web-design-mirrabooka',
+    label: 'Web design Mirrabooka',
+    line: 'Websites for Mirrabooka businesses, built in the suburb next door.',
+  },
+  inglewood: {
+    href: '/web-design-inglewood',
+    label: 'Web design Inglewood',
+    line: 'Websites for Beaufort Street and the businesses behind it.',
+  },
+  noranda: {
+    href: '/web-design-noranda',
+    label: 'Web design Noranda',
+    line: 'Websites for Noranda businesses, at three fixed prices.',
+  },
   aiSeo: {
     href: '/ai-seo-perth',
     label: 'AI SEO',
@@ -171,6 +192,23 @@ const RELATED: Record<string, { title: string; links: readonly OwnKey[] }> = {
   '/web-design-subiaco': {
     title: 'Websites, WordPress redesigns, tradie websites and a case study',
     links: ['tradies', 'bloomprint'],
+  },
+  // The four northern-suburb pages link in a ring, so each is on two of the others' blocks.
+  '/web-design-kingsley': {
+    title: 'Websites, WordPress redesigns, Mirrabooka and Noranda',
+    links: ['mirrabooka', 'noranda'],
+  },
+  '/web-design-mirrabooka': {
+    title: 'Websites, WordPress redesigns, Noranda and Inglewood',
+    links: ['noranda', 'inglewood'],
+  },
+  '/web-design-noranda': {
+    title: 'Websites, WordPress redesigns, Inglewood and Kingsley',
+    links: ['inglewood', 'kingsley'],
+  },
+  '/web-design-inglewood': {
+    title: 'Websites, WordPress redesigns, Kingsley and Mirrabooka',
+    links: ['kingsley', 'mirrabooka'],
   },
   '/wordpress-web-design-perth': {
     title: 'New websites, WordPress costs, migration SEO and SEO audits',

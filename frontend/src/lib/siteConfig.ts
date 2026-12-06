@@ -46,8 +46,6 @@ export const FOOTER_NAVIGATION = [
   { href: '/website-development', label: 'Website development' },
   { href: '/wordpress-web-design-perth', label: 'WordPress website redesign' },
   { href: '/tradie-web-design-perth', label: 'Tradie web design' },
-  // A trial suburb page; the footer is its only link (2026-10-07).
-  { href: '/web-design-subiaco', label: 'Web design Subiaco' },
   { href: '/automation', label: 'Automation' },
   { href: '/dealers', label: 'Dealerships' },
   { href: '/licensing', label: 'Online licensing' },
@@ -56,6 +54,19 @@ export const FOOTER_NAVIGATION = [
   { href: '/contact', label: 'Contact' },
   // No Login row: the header's entry reads the session and says Log out when
   // there is one, and a second copy here would have to do the same.
+] as const;
+
+/**
+ * The suburb pages, in a footer column of their own. They are in no menu, so the footer is how
+ * every page links to them. Subiaco was the trial (2026-10-07); the four northern suburbs
+ * followed it (owner, 2026-12-06).
+ */
+export const SUBURB_NAVIGATION = [
+  { href: '/web-design-inglewood', label: 'Web design Inglewood' },
+  { href: '/web-design-kingsley', label: 'Web design Kingsley' },
+  { href: '/web-design-mirrabooka', label: 'Web design Mirrabooka' },
+  { href: '/web-design-noranda', label: 'Web design Noranda' },
+  { href: '/web-design-subiaco', label: 'Web design Subiaco' },
 ] as const;
 
 /**

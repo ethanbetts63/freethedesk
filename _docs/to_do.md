@@ -197,6 +197,34 @@ cards of `/website-development` and `/web-design-subiaco`, and a sentence in thr
 - Before-and-after crops of the redesigns sent to trades were left out: the website page's layout has no place for
   them.
 
+## Four suburb pages: what follows them (owner)
+
+Added 2026-12-06. `/web-design-kingsley`, `/web-design-mirrabooka`, `/web-design-inglewood` and
+`/web-design-noranda` are the website page's layout, each written for its own suburb. They were chosen from 28
+northern suburbs whose "web design <suburb>" results pages were read on 2026-12-06: Kingsley's first page had one
+page written for the suburb, the other three had two, and Joondalup's had eight. Web Wizards and The Web Shop hold
+those places with pages that share half or more of their wording between suburbs. How often people make these
+searches is not known: Google completes only "web design joondalup", and no Keyword Planner reading was taken.
+
+The four link to each other from a question and their related cards, and every page links to them from the
+footer's new "Suburbs" column, which also holds Subiaco.
+
+- After the deploy, ask Search Console to index the four pages.
+- Pull the backend on PythonAnywhere: the footer of the prospect reports and website samples
+  (`seo/utils/prospect_links.py`) gains the suburb column.
+- Read where each page sits for "web design <suburb>" in Search Console around 2027-01-17. The Subiaco page took
+  about five weeks to reach page two.
+- A Keyword Planner reading for the four searches would say whether anyone makes them.
+- The pages have no photo of their suburb, only the site's drawings. Jetblok, the newest site that ranks for these
+  searches, uses a local photo. One each of Kingsley Village, The Square, Beaufort Street and Hawaiian's Noranda
+  would do the same here.
+- Each page states local facts checked on 2026-12-06; the sources are at the top of its copy. Two can date: The
+  Square's "more than 100 stores" and the "more than a dozen" bus routes at Mirrabooka bus station.
+- No page claims a client in its suburb: the case study is Scooter Shop's and says so. Replace it with a local
+  site once one is live.
+- Ballajura is next on the list, with two pages aimed at it. Butler was left out: its name brings in unrelated
+  results.
+
 ## The Mac's virtualenv is behind the pinned platform package (found 2026-12-06)
 
 `venv` on the Mac has `freetheplatform` 0.37.1 and `requirements.txt` pins v0.41.0, so two tests in
