@@ -53,36 +53,6 @@ const LINKS = {
     line: 'Your Google Business Profile set up properly, paid once.',
     image: '/images/pages/google-business-profile-optimisation.webp',
   },
-  tradies: {
-    href: '/seo/tradies',
-    label: 'SEO for tradies',
-    line: 'SEO audits for plumbers, electricians and every trade.',
-    image: '/images/pages/seo-tradies.webp',
-  },
-  builders: {
-    href: '/seo/builders',
-    label: 'SEO for builders',
-    line: 'SEO audits for home builders and renovators.',
-    image: '/images/pages/seo-builders.webp',
-  },
-  healthClinics: {
-    href: '/seo/health-clinics',
-    label: 'SEO for health clinics',
-    line: 'SEO audits for physios, podiatrists and allied health.',
-    image: '/images/pages/seo-health-clinics.webp',
-  },
-  professionalServices: {
-    href: '/seo/professional-services',
-    label: 'SEO for professional services',
-    line: 'SEO audits for lawyers, accountants and brokers.',
-    image: '/images/pages/seo-professional-services.webp',
-  },
-  dealerships: {
-    href: '/seo/dealerships',
-    label: 'SEO for dealerships',
-    line: 'SEO audits for car, motorcycle, caravan and boat dealers.',
-  },
-
   sampleReport: {
     href: '/seo/sample-report',
     label: 'Sample SEO report',
@@ -211,27 +181,6 @@ const RELATED: Record<string, { title: string; links: readonly OwnKey[] }> = {
     title: 'Websites, WordPress redesigns, the sample report and profile optimisation',
     links: ['sampleReport', 'gbp'],
   },
-  '/seo/tradies': {
-    title: 'Websites, WordPress redesigns, SEO audits and another industry',
-    links: ['seo', 'builders'],
-  },
-  '/seo/builders': {
-    title: 'Websites, WordPress redesigns, SEO audits and another industry',
-    links: ['seo', 'tradies'],
-  },
-  '/seo/health-clinics': {
-    title: 'Websites, WordPress redesigns, SEO audits and another industry',
-    links: ['seo', 'professionalServices'],
-  },
-  '/seo/professional-services': {
-    title: 'Websites, WordPress redesigns, SEO audits and another industry',
-    links: ['seo', 'healthClinics'],
-  },
-  '/seo/dealerships': {
-    title: 'Websites, WordPress redesigns, SEO audits and dealer websites',
-    links: ['seo', 'dealers'],
-  },
-
   '/google-business-profile-optimisation': {
     title: 'Websites, WordPress redesigns, SEO audits and local search',
     links: ['seo', 'notShowing'],
@@ -245,8 +194,8 @@ const RELATED: Record<string, { title: string; links: readonly OwnKey[] }> = {
     links: ['seo', 'whatToAutomate'],
   },
   '/dealers': {
-    title: 'Websites, WordPress redesigns, dealership SEO and online licensing',
-    links: ['dealerships', 'licensing'],
+    title: 'Websites, WordPress redesigns, SEO audits and online licensing',
+    links: ['seo', 'licensing'],
   },
   '/licensing': {
     title: 'Websites, WordPress redesigns, Dealer Online and dealer websites',

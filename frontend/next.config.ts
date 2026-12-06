@@ -53,6 +53,13 @@ const nextConfig: NextConfig = {
         destination: '/legal/seo-audit-terms',
         permanent: true,
       },
+      // The five industry SEO pages, retired on 2026-12-06 (owner). Each was /seo in its trade's words, and
+      // Google showed them for /seo's own searches, so /seo answers those alone.
+      { source: '/seo/tradies', destination: '/seo', permanent: true },
+      { source: '/seo/builders', destination: '/seo', permanent: true },
+      { source: '/seo/health-clinics', destination: '/seo', permanent: true },
+      { source: '/seo/professional-services', destination: '/seo', permanent: true },
+      { source: '/seo/dealerships', destination: '/seo', permanent: true },
       // A prospect report's first links went out as /r/<business>-<token> (2026-11-04); the address is
       // /reports/ since 2026-11-07, and every link already sent or texted is sent on to it, query and all.
       { source: '/r/:key', destination: '/reports/:key', permanent: true },

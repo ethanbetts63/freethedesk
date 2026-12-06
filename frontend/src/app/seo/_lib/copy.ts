@@ -4,7 +4,7 @@ import type { FaqItem } from '@/types/FaqItem';
 import type { SeoPageCopy } from './pageCopy';
 import type { SeoAuditPrices } from './plans';
 
-/** The /seo page's words. The industry pages in `industries/` say the same for their trade. */
+/** The /seo page's words. */
 export const SEO_COPY: SeoPageCopy = {
   hero: {
     titleLines: ['SEO audit Perth:', 'technical, local and'],

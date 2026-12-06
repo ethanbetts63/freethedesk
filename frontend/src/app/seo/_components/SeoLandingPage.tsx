@@ -39,11 +39,7 @@ const casePoints = {
   bloomprint: ['City pages', 'Occasion pages', 'Search-led guides', 'Measured in Search Console'],
 } as const;
 
-/**
- * The /seo page, and each industry SEO page: the same sections in the same order, with the words
- * from `copy`. Each route is a short page that names its path and copy, so every page is a real
- * file the sitemap and crumb checks can find.
- */
+/** The /seo page: its sections in order, with the words from `copy`. */
 export async function SeoLandingPage({ path, copy }: { path: PagePath; copy: SeoPageCopy }) {
   // The questions quote the Business Profile job's price beside the audits'.
   const settings = await getSiteSettingsServer([
@@ -57,9 +53,7 @@ export async function SeoLandingPage({ path, copy }: { path: PagePath; copy: Seo
   const serviceOffers = plans.flatMap((plan) => {
     const offer = buildOneOffOffer({
       price: Number(settings[PRICE_FIELD[plan.code]]),
-      name: copy.packages.audience
-        ? `${plan.productName} for ${copy.packages.audience}`
-        : plan.productName,
+      name: plan.productName,
     });
     return offer ? [offer] : [];
   });

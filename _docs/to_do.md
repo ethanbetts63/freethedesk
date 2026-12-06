@@ -47,8 +47,7 @@ Started from a comparison of the top Perth SEO firms on 2026-11-15. All of them 
 5. **Google Ads optimisation (done-for-you).** Added by the owner. The Complete audit already reads the Ads account; this would do the work. It needs the free call to scope each account. Research rivals' Ads management prices the way the GBP price was researched.
 6. **Google rating on the site.** Show "5.0 on Google" (rating only, no review count) in the header and hero, linking to the Google reviews. otterair.com.au is the model. Freethedesk's rating was 5.0 from 3 reviews on 2026-11-15. The badge must stay true, so re-check the rating whenever a review arrives. Don't add AggregateRating markup for our own reviews: Google ignores self-serving review markup for a business.
 
-7. **Industry SEO pages.** `/seo/tradies`, `/seo/builders`, `/seo/health-clinics` and `/seo/professional-services`, remade 2026-11-16 as copies of /seo: the same components in the same order (`frontend/src/app/seo/_components/SeoLandingPage.tsx`), with only the words changed for the trade. Each page's words are in `frontend/src/app/seo/_lib/industries/`; /seo's are in `_lib/copy.ts`. A change to /seo's structure changes all five. Check each page's Search Console impressions about 8 weeks after deploy, before adding more. `/seo/dealerships` was added 2026-11-16; it has no picture for its related-pages card yet (`/images/pages/seo-dealerships.webp`, made as the other four were). Half the case-study sections show Bloomprint since 2026-11-16 (`BLOOMPRINT_GROWTH` in `frontend/src/lib/caseStudies.ts`: +150%, the month to 15 November against the month before). Its counts are small, so re-read Search Console before the figure is used again. The "68% in three months" on `/portfolio/bloomprint` couldn't be reproduced from the stored series (it starts 2 August 2026); confirm or replace it.
-8. **AI SEO and website migration SEO pages.** Owner's choice 2026-11-16, two of Net Search's ten SEO pages: the others are covered already, or are services freethedesk doesn't sell. What ranks in Perth, Melbourne and Sydney, and where freethedesk can differ, is in `_docs/service-page-research.md`.
+7. **AI SEO and website migration SEO pages.** Owner's choice 2026-11-16, two of Net Search's ten SEO pages: the others are covered already, or are services freethedesk doesn't sell. What ranks in Perth, Melbourne and Sydney, and where freethedesk can differ, is in `_docs/service-page-research.md`.
    - `/website-migration-seo-perth` built 2026-11-16 on the redesign page's sections. It sells the SEO audits (before a move, and after a drop) and points to redesigns for a move we build. No rival publishes a migration price: decide whether a move with the client's own developer gets a fixed price of its own (redirect map, launch checks, 90 days of Search Console checks), and swap it in as the page's package if so.
    - `/ai-seo-perth` built 2026-11-16 the same way, with the free AI readiness check above the hero. It sells the audits and says we write an llms.txt file "at a fixed price alongside the audit's other fixes"; set that price, or make llms.txt a line of its own, when you decide how it's sold.
    - Check both pages' Search Console impressions about 8 weeks after deploy.
@@ -64,7 +63,7 @@ Added 2026-11-15. Pull, then run `migrate`: core 0030 adds the `gbp` enquiry cho
 
 ## Deploy the Business Profile price setting (owner)
 
-Added 2026-11-26. Pull on PythonAnywhere, run `migrate` (core 0031 adds `gbp_optimisation_price`, $150) and reload, then tell Claude to push the held frontend commit (the page rebuild). Backend first: every push to main deploys the frontend to Vercel at once, and `/seo`, the five industry SEO pages and the Business Profile page refuse to render until the API returns the field. The same reload also brings in the two sample-email wording commits (2026-11-23 and 24). Delete this once the page shows $150 and the dashboard's site settings has a Business Profile optimisation card.
+Added 2026-11-26. Pull on PythonAnywhere, run `migrate` (core 0031 adds `gbp_optimisation_price`, $150) and reload, then tell Claude to push the held frontend commit (the page rebuild). Backend first: every push to main deploys the frontend to Vercel at once, and `/seo` and the Business Profile page refuse to render until the API returns the field. The same reload also brings in the two sample-email wording commits (2026-11-23 and 24). Delete this once the page shows $150 and the dashboard's site settings has a Business Profile optimisation card.
 
 ## Business Profile optimisation: decide the guarantee and how it is paid (owner)
 
@@ -154,3 +153,23 @@ Mailgun on `mail.freethedesk.com.au` is unchanged and still sends receipts, sign
   `.email`, `SampleUploadSerializer.project`).
 - `core/tests/view_tests/test_package_order_view.py::test_a_website_order_records_the_admin_price_and_half_due_now`:
   expects the staff alert at `staff@example.com` and gets the address in the local `.env`.
+
+## Industry SEO pages retired: watch the old addresses drop out (owner)
+
+Added 2026-12-06. `/seo/tradies`, `/seo/builders`, `/seo/health-clinics`, `/seo/professional-services` and
+`/seo/dealerships` are gone, and each address redirects to `/seo` (`frontend/next.config.ts`). They were copies of
+/seo in each trade's words, and the owner dropped the thread that built them (2026-11-15). In their first week in
+Search Console (16 to 22 November), 89 of their 97 showings were for /seo's own searches: for "seo audit perth",
+`/seo/professional-services` was shown 33 times and /seo 20.
+
+- A few weeks after the deploy, read "seo audit perth" by page in Search Console: /seo should be the only page
+  shown.
+- Remove the five redirects only once Search Console no longer has the old addresses.
+
+## Bloomprint's growth figures: re-read before they are used again
+
+Added 2026-11-16 under the industry SEO pages, kept when they went (2026-12-06). `/ai-seo-perth` quotes
+`BLOOMPRINT_GROWTH` (`frontend/src/lib/caseStudies.ts`: +150%, the month to 15 November against the month before).
+Its counts are small, so re-read Search Console before the figure is used again. The "68% in three months" on
+`/portfolio/bloomprint` couldn't be reproduced from the stored series (it starts 2 August 2026); confirm or replace
+it.

@@ -9,10 +9,7 @@ import type { SeoPageCopy } from '../_lib/pageCopy';
 import { buildSeoPlans } from '../_lib/plans';
 import { SeoSignupDialog } from './SeoSignupDialog';
 
-/**
- * The audits a customer can buy, each card opening the order form over the page. An industry page's
- * copy names its `audience` ("tradies") to title the cards for its trade; the audits are the same.
- */
+/** The audits a customer can buy, each card opening the order form over the page. */
 export function SeoPackages({
   settings,
   copy,
@@ -32,7 +29,7 @@ export function SeoPackages({
       lead="One written report, paid once. The three differ in what they read."
       plans={plans}
       kicker="Recommendations based on"
-      cardTitle={(plan) => `${plan.name} SEO audit${copy.audience ? ` for ${copy.audience}` : ''}`}
+      cardTitle={(plan) => `${plan.name} SEO audit`}
       onChoose={open}
     >
       <SeoSignupDialog

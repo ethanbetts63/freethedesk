@@ -165,67 +165,6 @@ export const STATIC_PAGES = {
       areaServed: { type: 'City', name: 'Perth' },
     },
   },
-  '/seo/tradies': {
-    updated: '2026-11-26',
-    label: 'Tradies',
-    title: 'SEO for Tradies Perth: Technical, Local & AI Search',
-    description:
-      "A written SEO report of your trade website: the local jobs you're losing on Google and what to fix. For plumbers, electricians and every trade.",
-    service: {
-      name: 'SEO for Tradies Perth',
-      serviceType: 'SEO audits and consulting',
-      areaServed: { type: 'City', name: 'Perth' },
-    },
-  },
-  '/seo/builders': {
-    updated: '2026-11-26',
-    label: 'Builders',
-    title: 'SEO for Builders Perth: Technical, Local & AI Search',
-    description:
-      "A written SEO report of your building website: the project searches you're losing and what to fix. For home builders, renovators and building trades.",
-    service: {
-      name: 'SEO for Builders Perth',
-      serviceType: 'SEO audits and consulting',
-      areaServed: { type: 'City', name: 'Perth' },
-    },
-  },
-  '/seo/health-clinics': {
-    updated: '2026-11-26',
-    label: 'Health clinics',
-    title: 'SEO for Health Clinics Perth: Local & AI Search',
-    description:
-      "A written SEO report of your clinic's website: the patient searches you're losing and what to fix. For physios, podiatrists, chiros and allied health.",
-    service: {
-      name: 'SEO for Health Clinics Perth',
-      serviceType: 'SEO audits and consulting',
-      areaServed: { type: 'City', name: 'Perth' },
-    },
-  },
-  '/seo/professional-services': {
-    updated: '2026-11-26',
-    label: 'Professional services',
-    title: 'SEO for Professional Services Perth: Local & AI Search',
-    description:
-      "A written SEO report of your firm's website: the client searches you're losing and what to fix. For lawyers, accountants, brokers and professional firms.",
-    service: {
-      name: 'SEO for Professional Services Perth',
-      serviceType: 'SEO audits and consulting',
-      areaServed: { type: 'City', name: 'Perth' },
-    },
-  },
-  '/seo/dealerships': {
-    updated: '2026-11-26',
-    label: 'Dealerships',
-    title: 'SEO for Dealerships Perth: Technical, Local & AI Search',
-    description:
-      "A written SEO report of your dealership's website: the stock and model searches you're losing and what to fix. For car, motorcycle, caravan and boat dealers.",
-    service: {
-      name: 'SEO for Dealerships Perth',
-      serviceType: 'SEO audits and consulting',
-      areaServed: { type: 'City', name: 'Perth' },
-    },
-  },
-
   '/seo/sample-report': {
     updated: '2026-11-16',
     label: 'Sample report',
