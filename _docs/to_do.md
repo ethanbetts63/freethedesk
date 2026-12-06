@@ -181,7 +181,6 @@ design perth". Read on 2026-12-06, that search had four advertisers, and two sit
 about five months old (CatalystHub and Enkindle). The page is linked from the Websites menu, the footer, the related
 cards of `/website-development` and `/web-design-subiaco`, and a sentence in three guides.
 
-- After the deploy, ask Search Console to index `/tradie-web-design-perth`.
 - Pull the backend on PythonAnywhere: the footer of the prospect reports and website samples
   (`seo/utils/prospect_links.py`) gains the page's link.
 - Google Ads (702-260-4011), Websites ad group: pause the eight Perth-wide keywords, add "tradie web design perth",
@@ -190,8 +189,8 @@ cards of `/website-development` and `/web-design-subiaco`, and a sentence in thr
 - Business Profile: decide whether the primary category becomes Website designer, with "Tradie website design"
   as a service.
 - The sample email to trades could link the page. Its wording changes only on the owner's word.
-- Read where the page sits for "tradie web design perth" in Search Console around 2027-01-17. The Subiaco page took
-  about five weeks to reach page two.
+- Read where the page sits for "tradie web design perth" in Search Console around 2027-01-17. Indexing was requested
+  on 2026-12-06, the day it went live. The Subiaco page took about five weeks to reach page two.
 - The page gives no build time, because no page of ours states one. Give a figure and it becomes a question there.
 - The page claims no trade client: its case study is Scooter Shop's and says so. Replace it with the first tradie
   site once one is live.
