@@ -1,6 +1,6 @@
 ---
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-06
 title: Small Business SEO in Perth: Four Things to Get Right First
 description: The four SEO basics a Perth small business should check first: page titles, headings, a page for each service and a properly set up Business Profile.
 takeaways:
@@ -93,4 +93,4 @@ Some things owners get sold early matter much less.
 7. You ask every customer for a review, and you reply.
 8. Your name, address and phone number match exactly on your website and your profile.
 
-If your site already exists and you are not sure how it measures up, an [SEO audit](/seo) checks these and more against your own Search Console data. If you are starting fresh, every [website we build](/website-development) has a page for each service and SEO foundations from launch, and the Growth package adds suburb pages and your Business Profile optimised. Our [website cost guide](/website-cost-perth) sets out the prices.
+If your site already exists and you are not sure how it measures up, an [SEO audit](/seo) checks these and more against your own Search Console data. If you are starting fresh, every [website we build](/website-development) has a page for each service and SEO foundations from launch, and the Growth package adds suburb pages and your Business Profile optimised. If you run a trade business, our [tradie web design](/tradie-web-design-perth) page sets those packages out for trades. Our [website cost guide](/website-cost-perth) sets out the prices.

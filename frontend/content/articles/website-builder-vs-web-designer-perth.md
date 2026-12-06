@@ -1,6 +1,6 @@
 ---
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-06
 title: Website Builder or Web Designer in Perth: How to Choose
 description: Wix, Squarespace, Shopify, WordPress or a custom-coded site: what each costs a Perth business, how fast each is, and when a builder stops being enough.
 takeaways:
@@ -97,4 +97,4 @@ It suits a business whose site has to bring in a steady flow of enquiries from s
 - **Already on a builder and it brings in enough work:** stay, and fix the page titles and service pages first.
 - **The site needs to win work from Google, be fast on a phone and be yours to move:** a custom build, or a well-built WordPress site if you are happy to pay for upkeep.
 
-If you have decided to hire someone, our guide to [choosing a web designer in Perth](/how-to-choose-a-web-designer-perth) covers what to ask. For our part, we build custom-coded sites with no plugins or page builder, in three fixed-price packages from $1,500 to $4,500, and the site is yours. You can see what each includes on our [website development page](/website-development).
+If you have decided to hire someone, our guide to [choosing a web designer in Perth](/how-to-choose-a-web-designer-perth) covers what to ask. For our part, we build custom-coded sites with no plugins or page builder, in three fixed-price packages from $1,500 to $4,500, and the site is yours. You can see what each includes on our [website development page](/website-development), or on our page of [websites for tradies](/tradie-web-design-perth) if you run a trade business.

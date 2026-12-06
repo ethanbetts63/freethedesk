@@ -173,3 +173,33 @@ Added 2026-11-16 under the industry SEO pages, kept when they went (2026-12-06).
 Its counts are small, so re-read Search Console before the figure is used again. The "68% in three months" on
 `/portfolio/bloomprint` couldn't be reproduced from the stored series (it starts 2 August 2026); confirm or replace
 it.
+
+## Tradie web design page: what follows it (owner)
+
+Added 2026-12-06. `/tradie-web-design-perth` is the website page's layout in a tradie's words, aimed at "tradie web
+design perth". Read on 2026-12-06, that search had four advertisers, and two sites on its first page that looked
+about five months old (CatalystHub and Enkindle). The page is linked from the Websites menu, the footer, the related
+cards of `/website-development` and `/web-design-subiaco`, and a sentence in three guides.
+
+- After the deploy, ask Search Console to index `/tradie-web-design-perth`.
+- Pull the backend on PythonAnywhere: the footer of the prospect reports and website samples
+  (`seo/utils/prospect_links.py`) gains the page's link.
+- Google Ads (702-260-4011), Websites ad group: pause the eight Perth-wide keywords, add "tradie web design perth",
+  "tradie websites perth", "tradie website design" and "websites for tradies" as phrase keywords, and point the ad
+  at the page. The budget stays at A$10 a day. Read the search terms and the call-back requests on 2026-12-20.
+- Business Profile: decide whether the primary category becomes Website designer, with "Tradie website design"
+  as a service.
+- The sample email to trades could link the page. Its wording changes only on the owner's word.
+- Read where the page sits for "tradie web design perth" in Search Console around 2027-01-17. The Subiaco page took
+  about five weeks to reach page two.
+- The page gives no build time, because no page of ours states one. Give a figure and it becomes a question there.
+- The page claims no trade client: its case study is Scooter Shop's and says so. Replace it with the first tradie
+  site once one is live.
+- Before-and-after crops of the redesigns sent to trades were left out: the website page's layout has no place for
+  them.
+
+## The Mac's virtualenv is behind the pinned platform package (found 2026-12-06)
+
+`venv` on the Mac has `freetheplatform` 0.37.1 and `requirements.txt` pins v0.41.0, so two tests in
+`seo/tests/view_tests/test_sample_outreach.py` fail there on `send() got an unexpected keyword argument 'plain'`.
+Reinstall the requirements.

@@ -214,6 +214,7 @@ _ASK = (
 _EXPLORE = (
     ("/website-development", "Website development"),
     ("/wordpress-web-design-perth", "WordPress website redesign"),
+    ("/tradie-web-design-perth", "Tradie web design"),
     ("/web-design-subiaco", "Web design Subiaco"),
     ("/seo", "SEO audits"),
     ("/automation", "Automation"),

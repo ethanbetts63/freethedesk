@@ -31,6 +31,12 @@ const LINKS = {
     line: 'Your WordPress site rebuilt to load faster and rank higher.',
     image: '/images/pages/website-redesign-perth.webp',
   },
+  tradies: {
+    href: '/tradie-web-design-perth',
+    label: 'Tradie web design',
+    line: 'Websites for Perth tradies, built to bring in calls and quotes.',
+    image: '/images/pages/tradie-web-design-perth.webp',
+  },
   aiSeo: {
     href: '/ai-seo-perth',
     label: 'AI SEO',
@@ -157,17 +163,22 @@ const RELATED: Record<string, { title: string; links: readonly OwnKey[] }> = {
     title: 'Websites, WordPress redesigns, SEO audits and a case study',
     links: ['seo', 'scooterShop'],
   },
+  // The case study section above this block already links Scooter Shop, so the card here is Bloomprint's.
   '/website-development': {
-    title: 'WordPress redesigns, SEO audits and case studies',
-    links: ['seo', 'bloomprint', 'scooterShop'],
+    title: 'WordPress redesigns, tradie websites, SEO audits and a case study',
+    links: ['tradies', 'seo', 'bloomprint'],
   },
   '/web-design-subiaco': {
-    title: 'Websites, WordPress redesigns and case studies',
-    links: ['bloomprint', 'scooterShop'],
+    title: 'Websites, WordPress redesigns, tradie websites and a case study',
+    links: ['tradies', 'bloomprint'],
   },
   '/wordpress-web-design-perth': {
     title: 'New websites, WordPress costs, migration SEO and SEO audits',
     links: ['wordpressCost', 'migration', 'seo'],
+  },
+  '/tradie-web-design-perth': {
+    title: 'Websites, WordPress redesigns, profile optimisation and choosing a designer',
+    links: ['gbp', 'chooseDesigner'],
   },
   '/ai-seo-perth': {
     title: 'Websites, WordPress redesigns, SEO audits and the AI search guide',

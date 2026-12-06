@@ -30,6 +30,7 @@ export const PRIMARY_NAVIGATION = [
     items: [
       { href: '/website-development', label: 'Website development' },
       { href: '/wordpress-web-design-perth', label: 'WordPress website redesign' },
+      { href: '/tradie-web-design-perth', label: 'Tradie web design' },
     ],
   },
   { href: '/automation', label: 'Automation' },
@@ -44,6 +45,7 @@ export const FOOTER_NAVIGATION = [
   { href: '/website-migration-seo-perth', label: 'Website migration SEO' },
   { href: '/website-development', label: 'Website development' },
   { href: '/wordpress-web-design-perth', label: 'WordPress website redesign' },
+  { href: '/tradie-web-design-perth', label: 'Tradie web design' },
   // A trial suburb page; the footer is its only link (2026-10-07).
   { href: '/web-design-subiaco', label: 'Web design Subiaco' },
   { href: '/automation', label: 'Automation' },

@@ -104,6 +104,18 @@ export const STATIC_PAGES = {
       areaServed: { type: 'City', name: 'Perth' },
     },
   },
+  '/tradie-web-design-perth': {
+    updated: '2026-12-06',
+    label: 'Tradie web design',
+    title: 'Tradie Web Design Perth: Fixed-Price Tradie Websites',
+    description:
+      'Tradie web design in Perth: websites for plumbers, electricians, builders and other trades, in three fixed-price packages built to bring in calls and quotes.',
+    service: {
+      name: 'Tradie Web Design Perth',
+      serviceType: 'Web design and website development for trade businesses',
+      areaServed: { type: 'City', name: 'Perth' },
+    },
+  },
   '/ai-seo-perth': {
     updated: '2026-11-26',
     label: 'AI SEO',

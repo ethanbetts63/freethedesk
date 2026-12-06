@@ -1,6 +1,6 @@
 ---
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-06
 title: How to Choose a Web Designer in Perth: What to Check
 description: What to decide before you get quotes, how to check a web designer's work, who should own your domain and logins, and the questions to ask every studio.
 takeaways:
@@ -115,4 +115,4 @@ A good studio will answer all eleven without fuss. If you already have a site an
 
 ## Where freethedesk fits
 
-We publish fixed prices for our three website packages on our [website development page](/website-development), paid half upfront and the rest before launch. The domain, hosting and Google accounts are held in your name, and once the site is paid for, the code is yours to use, change and move, with or without us. Ask us the eleven questions too.
+We publish fixed prices for our three website packages on our [website development page](/website-development), paid half upfront and the rest before launch. Trade businesses have their own page for the same packages, [tradie web design in Perth](/tradie-web-design-perth). The domain, hosting and Google accounts are held in your name, and once the site is paid for, the code is yours to use, change and move, with or without us. Ask us the eleven questions too.
