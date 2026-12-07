@@ -209,11 +209,11 @@ searches is not known: Google completes only "web design joondalup", and no Keyw
 The four link to each other from a question and their related cards, and every page links to them from the
 footer's new "Suburbs" column, which also holds Subiaco.
 
-- After the deploy, ask Search Console to index the four pages.
 - Pull the backend on PythonAnywhere: the footer of the prospect reports and website samples
   (`seo/utils/prospect_links.py`) gains the suburb column.
-- Read where each page sits for "web design <suburb>" in Search Console around 2027-01-17. The Subiaco page took
-  about five weeks to reach page two.
+- Read where each page sits for "web design <suburb>" in Search Console around 2027-01-17. Google indexed all four
+  on 2026-12-07 with no request made, finding them through the links between them. The Subiaco page took about
+  five weeks to reach page two.
 - A Keyword Planner reading for the four searches would say whether anyone makes them.
 - The pages have no photo of their suburb, only the site's drawings. Jetblok, the newest site that ranks for these
   searches, uses a local photo. One each of Kingsley Village, The Square, Beaufort Street and Hawaiian's Noranda
