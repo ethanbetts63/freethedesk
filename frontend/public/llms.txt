@@ -21,6 +21,9 @@ Perth-based, working primarily in Perth with clients in cities across Australia.
 ## Guides
 - [Guides and articles](https://www.freethedesk.com.au/guides): Practical guides for Perth businesses on websites, web applications, search visibility, automation and operational systems.
 
+## Open source
+- [SEO website redesign plugin](https://www.freethedesk.com.au/seo-website-redesign): A free, open-source Claude Code plugin (MIT licence) that rebuilds a website in React from its address on the user's own computer, keeping the business's facts and citing the study behind each SEO and UX change. Source: https://github.com/ethanbetts63/seo-website-redesign
+
 ## Company
 - [Contact](https://www.freethedesk.com.au/contact): Start a conversation about a website, web application, automation or SEO project, by form, phone or email.
 - [Privacy policy](https://www.freethedesk.com.au/legal/privacy)

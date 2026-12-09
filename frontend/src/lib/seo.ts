@@ -229,6 +229,48 @@ export function buildServiceSchema(options: {
   };
 }
 
+/**
+ * A free program we publish, for the page about it: the open-source plugin's (owner, 2026-12-09).
+ *
+ * Every property was checked on 2026-12-09: `applicationCategory`, `operatingSystem` and
+ * `softwareRequirements` are SoftwareApplication's own on schema.org; `offers`, `license`,
+ * `isAccessibleForFree`, `author` and `publisher` come from CreativeWork. Google's Software App
+ * documentation asks for `offers.price` of 0 for a free app, which is what this says. Its rich result
+ * also needs a rating or a review, and there are none to give: the node describes the program, and
+ * claims no rich result.
+ */
+export function buildSoftwareApplicationSchema(options: {
+  path: string;
+  name: string;
+  description: string;
+  operatingSystem: string;
+  softwareRequirements: string;
+  /** The licence's own page. */
+  license: string;
+  /** Where the program itself lives, such as its source repository. */
+  sameAs: readonly string[];
+}): object {
+  const url = absoluteUrl(options.path);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    '@id': `${url}#software`,
+    name: options.name,
+    description: options.description,
+    url,
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: options.operatingSystem,
+    softwareRequirements: options.softwareRequirements,
+    isAccessibleForFree: true,
+    license: options.license,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'AUD' },
+    author: { '@id': `${SITE_URL}/#organization` },
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    sameAs: [...options.sameAs],
+    mainEntityOfPage: { '@id': `${url}#webpage` },
+  };
+}
+
 /** Breadcrumb items from Home to `path`, inferred from the segments; `label` names the last crumb. */
 export function buildBreadcrumbItems(
   path: string,

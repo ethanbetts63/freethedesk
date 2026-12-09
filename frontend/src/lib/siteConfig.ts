@@ -50,6 +50,8 @@ export const FOOTER_NAVIGATION = [
   { href: '/dealers', label: 'Dealerships' },
   { href: '/licensing', label: 'Online licensing' },
   { href: '/guides', label: 'SEO & website guides' },
+  // In the footer alone, on every page (owner, 2026-12-09): a free tool, not a service to sell.
+  { href: '/seo-website-redesign', label: 'Website redesign plugin' },
   { href: '/affiliates', label: 'Affiliate program' },
   { href: '/contact', label: 'Contact' },
   // No Login row: the header's entry reads the session and says Log out when

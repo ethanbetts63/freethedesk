@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { ScrollCtaButton } from '@/components/common/ScrollCtaButton';
@@ -32,6 +33,13 @@ type HeroProps = {
   trustLine?: string;
   /** A marker after the hero for the page's floating button to watch (`showAfterId`). */
   endId?: string;
+  /**
+   * The clients' Google rating over the heading. Off only where the page is not about our work
+   * for clients: the plugin page, which sells nothing (owner, 2026-12-09).
+   */
+  showRating?: boolean;
+  /** Set between the lead and the buttons: the plugin page's install command. */
+  beforeActions?: ReactNode;
 };
 
 export function Hero({
@@ -46,6 +54,8 @@ export function Hero({
   secondaryNewTab = false,
   trustLine = 'Perth-based · clients across Australia',
   endId,
+  showRating = true,
+  beforeActions,
 }: HeroProps) {
   return (
     <>
@@ -72,7 +82,7 @@ export function Hero({
           CTAs render as buttons (ScrollCtaButton), so buttons need it as much as links. */}
         <div className="site-shell pointer-events-none py-3xl [&_a]:pointer-events-auto [&_button]:pointer-events-auto">
           <div>
-            <GoogleRatingBadge className="mb-xl" />
+            {showRating && <GoogleRatingBadge className="mb-xl" />}
             <h1 className="m-0 max-w-[1000px] text-balance text-hero leading-[0.87] font-heavy tracking-[-0.085em] text-text-primary [overflow-wrap:break-word] sm:[overflow-wrap:normal] lg:leading-[0.83]">
               {titleLines.map((line, index) => (
                 /* The trailing space collapses to nothing on screen, but it keeps
@@ -91,6 +101,7 @@ export function Hero({
             <p className="mt-xl mb-xl max-w-[420px] text-lead leading-relaxed text-text-muted lg:max-w-[570px]">
               {lead}
             </p>
+            {beforeActions ? <div className="mb-xl max-w-[760px]">{beforeActions}</div> : null}
             <div className="flex flex-wrap items-center gap-m [&>*]:w-full sm:gap-xl sm:[&>*]:w-auto">
               {/* Hero is at the top, so in-page links scroll down. */}
               <CtaButton

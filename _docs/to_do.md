@@ -8,6 +8,8 @@ Added 2026-10-26, still failing 2026-11-11. `frontend/scripts/check-forms.mjs` n
 
 Still failing 2026-11-26, now also naming `app/affiliate-portal/account/page.tsx` and `components/auth/VerifyEmailCodeForm.tsx` as unlisted forms. Because `check` stops at the first failure, two later checks also fail unseen: `check:tokens` (`src/components/dashboard/DateInput.tsx` uses `w-xl`, not a role-named width) and `check:report-styles` (`src/app/seo/sample-report/_styles/report.generated.css` is stale; run `npm run sync:report-styles`).
 
+All three still failing 2026-12-09, unchanged; `check:tokens` now also names `--surface-2` in that stale stylesheet.
+
 ## Pull the backend on PythonAnywhere (owner)
 
 Added 2026-11-12. `cdf72bd` makes the prospects page's "Link opened" column sortable; the sort is the server's (`ordering=opens`), so until the next pull the column sorts by date added instead. The same pull drops the unused prospect summary endpoint (`7b9c02c`) and stops counting the owner's own visits to a report link while signed in to the dashboard. No migration. Delete this once pulled and the column sorts by opens.
@@ -224,6 +226,27 @@ footer's new "Suburbs" column, which also holds Subiaco.
   site once one is live.
 - Ballajura is next on the list, with two pages aimed at it. Butler was left out: its name brings in unrelated
   results.
+
+## Website redesign plugin page: what follows it (owner)
+
+Added 2026-12-09. `/seo-website-redesign` is the page for the open-source Claude Code plugin, laid out the way plugin
+and developer-tool pages are: the install command first, then what it does, the evidence, how it works, how to
+start, the made-up example business, what it reads and where it goes, what it isn't, questions and support. It is
+linked from the footer's Explore column on every page, and listed in `llms.txt`. Its facts were read from the
+plugin's repository on 2026-12-09; the files are named at the top of its `_lib/copy.ts`.
+
+- The plugin's GitHub repository was private on 2026-12-09, and its `.claude-plugin/marketplace.json` and the
+  README's install section were not pushed. Until both are, the page's GitHub links answer 404 and its install
+  command fails.
+- In the plugin: set `homepage` in `.claude-plugin/plugin.json` to `https://www.freethedesk.com.au/seo-website-redesign`,
+  and say in the README what a run needs: Node.js 22 or later (`template/scripts/chrome.mjs` uses Node's built-in
+  WebSocket) and Google Chrome. Its README also says the usage hook "reads only those figures"; it also reads an
+  agent's opening prompt to find the project folder, though it records only the figures.
+- The footer of the prospect reports and website samples (`seo/utils/prospect_links.py`, `_EXPLORE`) does not carry
+  the link: whether prospects see a free redesign tool is the owner's call.
+- Request indexing in Search Console once the repository is public.
+- Read the page again when the plugin changes: the Openverse stock search (no step runs it yet), the new-site mode
+  and the legal pass (neither run on a real business yet) and the requirements are the lines most likely to date.
 
 ## The Mac's virtualenv is behind the pinned platform package (found 2026-12-06)
 
