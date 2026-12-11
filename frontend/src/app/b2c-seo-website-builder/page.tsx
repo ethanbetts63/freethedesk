@@ -59,7 +59,7 @@ const onDarkLinkClassName =
 
 function BodySection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section aria-labelledby={id} className="mt-2xl">
+    <section aria-labelledby={id} className="mt-2xl first:mt-0">
       <h2
         id={id}
         className="m-0 border-b border-border-default pb-xs text-title-sm leading-tight font-strong tracking-[-0.035em] text-text-primary"
@@ -261,7 +261,7 @@ function Questions() {
 /** The body: its sections beside the install panel. */
 function Body() {
   return (
-    <section className="py-section" aria-label="About the plugin">
+    <section className="pt-2xl pb-section" aria-label="About the plugin">
       <div className="site-shell grid items-start gap-2xl lg:grid-cols-[minmax(0,1fr)_minmax(0,0.5fr)] lg:gap-split">
         <div className="max-w-measure-wide min-w-0">
           <Steps />
