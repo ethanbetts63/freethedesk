@@ -588,8 +588,9 @@ export default function SeoWebsiteRedesignPage() {
         lead={HERO.lead}
         showRating={false}
         beforeActions={<HeroInstall />}
-        primaryHref="#how-it-works"
-        primaryLabel="See how it works"
+        primaryHref="https://previews.freethedesk.com.au/kentia-pools/"
+        primaryLabel="Sample output"
+        primaryNewTab
         secondaryHref={REPO_URL}
         secondaryLabel="View on GitHub"
         secondaryNewTab

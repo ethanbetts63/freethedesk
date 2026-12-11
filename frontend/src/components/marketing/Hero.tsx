@@ -26,6 +26,8 @@ type HeroProps = {
   lead: string;
   primaryHref: string;
   primaryLabel: string;
+  /** Open the primary link in a new tab, as `secondaryNewTab` does for the secondary one. */
+  primaryNewTab?: boolean;
   secondaryHref: string;
   secondaryLabel: string;
   /** Open the secondary link in a new tab: for a page the reader looks at and comes back from. */
@@ -49,6 +51,7 @@ export function Hero({
   lead,
   primaryHref,
   primaryLabel,
+  primaryNewTab = false,
   secondaryHref,
   secondaryLabel,
   secondaryNewTab = false,
@@ -108,6 +111,8 @@ export function Hero({
                 className="transition-[background,transform] duration-200 hover:-translate-y-0.5"
                 href={primaryHref}
                 direction={primaryHref.startsWith('#') ? 'down' : 'page'}
+                target={primaryNewTab ? '_blank' : undefined}
+                rel={primaryNewTab ? 'noopener noreferrer' : undefined}
                 size="large"
               >
                 {primaryLabel}

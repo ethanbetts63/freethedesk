@@ -37,7 +37,7 @@ export const INSTALL_STEPS = [
 export const REQUIREMENTS = 'Claude Code 2.1.275 or later, Node.js 22 or later, and Google Chrome';
 
 export const HERO = {
-  titleLines: ['SEO website redesign:'],
+  titleLines: ['b2c-seo-website-builder:'],
   accentTitle: 'a free Claude Code plugin',
   lead: "Give it a website's address and it rebuilds the site in React on your own computer: the same business, the same facts, and every SEO and UX change backed by a cited study.",
   trustLine: 'Free and open source · MIT licence · Runs on your computer',
