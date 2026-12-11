@@ -8,7 +8,6 @@ import { Hero, secondaryLinkClassName } from '@/components/marketing/Hero';
 import { PageSchema } from '@/components/PageSchema';
 import { SectionHeader } from '@/components/SectionHeader';
 import StructuredDataScript from '@/components/seo/StructuredDataScript';
-import { TrafficLights } from '@/components/visuals/chrome';
 import { SiteShot } from '@/components/visuals/SiteShot';
 import { focusRingClassName } from '@/lib/controlState';
 import { metadataFor, STATIC_PAGES } from '@/lib/pages';
@@ -138,35 +137,6 @@ function HeroInstall() {
   );
 }
 
-const INDENTS: Record<number, string> = { 0: '', 2: 'pl-m', 4: 'pl-xl' };
-
-function CheckOutput() {
-  return (
-    <figure className="m-0 overflow-hidden rounded-md border border-border-strong bg-surface-dark shadow-block-s">
-      <div className="flex h-[32px] items-center gap-2xs border-b border-border-on-dark px-s">
-        <TrafficLights tone="[&>i]:bg-border-on-dark-strong" />
-        <span className="mx-auto text-caption text-text-on-dark-subtle">Terminal</span>
-      </div>
-      <pre className="m-0 p-l text-caption leading-relaxed whitespace-normal text-text-on-dark-muted sm:text-body-sm">
-        <code className="[overflow-wrap:anywhere]">
-          <span className="block text-text-on-dark">$ {EVIDENCE.sample.command}</span>
-          {EVIDENCE.sample.output.map((line) => {
-            const indent = line.length - line.trimStart().length;
-            return (
-              <span key={line} className={cn('block', INDENTS[indent])}>
-                {line.trim()}
-              </span>
-            );
-          })}
-        </code>
-      </pre>
-      <figcaption className="sr-only">
-        One check from the plugin&apos;s catalogue, printed in full with its sources.
-      </figcaption>
-    </figure>
-  );
-}
-
 /** The number beside a step, as the live page's Flows numbers its steps. */
 function StepNumber({ n }: { n: number }) {
   return (
@@ -283,7 +253,6 @@ function Evidence() {
       {EVIDENCE.paragraphs.map((paragraph) => (
         <BodyText key={paragraph}>{paragraph}</BodyText>
       ))}
-      <CheckOutput />
       <div>
         <a className={secondaryLinkClassName} href={CATALOGUE_URL} {...outside}>
           Read all 104 checks <span aria-hidden="true">↗</span>

@@ -135,22 +135,6 @@ export const EVIDENCE = {
     "Every one of the plugin's 104 checks cites its sources, 339 links in all. Half of the checks cite a page of Google's own, and the other sources include published split tests, local search research and usability studies. Each check is graded high, medium or low by the strength of its evidence.",
     'A grade is a label, not a promise. Many of the strongest studies were run on large sites, so the plan names the checks each page rests on, and you can look any choice up.',
   ],
-  /** One check in full, word for word as `npm run checks -- h1-matches-title` prints it. */
-  sample: {
-    command: 'npm run checks -- h1-matches-title',
-    output: [
-      'h1-matches-title (high evidence, site)',
-      '  One H1 that says what the page is, close to the title',
-      '  Should: Each page has one visible, non-empty H1 naming what the page is, in mostly the same words as its title tag (the headline Google shows in results).',
-      '  Why: Google rewrites a third or more of titles and often builds them from the H1; when the two agree, it keeps yours.',
-      '  Measure: Search Console CTR on the changed pages; +4–12% clicks in split tests',
-      '  Sources:',
-      '    https://www.semrush.com/blog/seo-split-test-result-matching-the-h1-with-the-title-tag/',
-      '    https://ahrefs.com/blog/title-tags-study/',
-      '    https://zyppy.com/seo/google-title-rewrite-study/',
-      '    https://developers.google.com/search/docs/appearance/title-link',
-    ],
-  },
 } as const;
 
 export const ABOUT = {
