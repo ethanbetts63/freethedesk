@@ -46,10 +46,10 @@ export const metadata: Metadata = metadataFor(PATH);
  * Laid out after AgricIDaniel's tool pages (owner, 2026-12-11): the hero with the install; then,
  * beside a sticky install panel, the install and first run in two steps, one before and after, the
  * plugin's five beliefs, the evidence and the questions phrased as searches; then the install band.
- * Three animated scenes open their sections: the terminal the install, the agents the beliefs, and
- * the evidence the evidence; the before and after opens with its own images. The words and their
- * sources are in `_lib/copy.ts`. Free, so nothing here is for sale: no prices, no call-back form and
- * no rating badge.
+ * Three animated scenes: the terminal opens the install; the agents close the beliefs and the
+ * evidence closes the evidence, after all their text (owner, 2026-12-11); the before and after opens
+ * with its own images. The words and their sources are in `_lib/copy.ts`. Free, so nothing here is
+ * for sale: no prices, no call-back form and no rating badge.
  */
 
 const outside = { target: '_blank', rel: 'noopener noreferrer' } as const;
@@ -72,9 +72,9 @@ function BodySection({ id, title, children }: { id: string; title: string; child
 }
 
 /**
- * An animated scene that opens the section it illustrates, as the plugin's README opens the same
- * sections. The SVG is served as it is (next/image leaves an .svg unoptimized), so its CSS animation
- * runs in the <img>; the width and height hold its space, and it scales to the column.
+ * An animated scene that opens or closes the section it illustrates (see the page's header). The
+ * SVG is served as it is (next/image leaves an .svg unoptimized), so its CSS animation runs in the
+ * <img>; the width and height hold its space, and it scales to the column.
  */
 function Scene({ scene }: { scene: (typeof SCENES)[keyof typeof SCENES] }) {
   return (
@@ -171,16 +171,15 @@ function Steps() {
   );
 }
 
-/** The plugin's five beliefs, numbered and opened by the team scene: the owner's philosophy. */
+/** The plugin's five beliefs, numbered and closed by the team scene: the owner's philosophy. */
 function Principles() {
   return (
     <BodySection id={PRINCIPLES.id} title={PRINCIPLES.title}>
-      <Scene scene={SCENES.team} />
       <ol className="m-0 flex list-none flex-col p-0">
         {PRINCIPLES.items.map(([belief, detail], index) => (
           <li
             key={belief}
-            className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-m border-b border-border-default py-m first:pt-0 last:border-b-0"
+            className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-m border-b border-border-default py-m first:pt-0 last:border-b-0 last:pb-0"
           >
             <span
               aria-hidden="true"
@@ -197,6 +196,7 @@ function Principles() {
           </li>
         ))}
       </ol>
+      <Scene scene={SCENES.team} />
     </BodySection>
   );
 }
@@ -204,7 +204,6 @@ function Principles() {
 function Evidence() {
   return (
     <BodySection id={EVIDENCE.id} title={EVIDENCE.title}>
-      <Scene scene={SCENES.evidence} />
       {EVIDENCE.paragraphs.map((paragraph) => (
         <BodyText key={paragraph}>{paragraph}</BodyText>
       ))}
@@ -213,6 +212,7 @@ function Evidence() {
           Read all 104 checks <span aria-hidden="true">↗</span>
         </a>
       </div>
+      <Scene scene={SCENES.evidence} />
     </BodySection>
   );
 }
