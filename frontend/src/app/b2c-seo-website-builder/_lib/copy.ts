@@ -90,10 +90,6 @@ export const STEPS = {
       text: 'Run the one command. It asks whether you have a site to improve and takes you down the right path: a redesign from its address, or a new site from a few questions.',
       command: START_RUN,
     },
-    {
-      title: 'Look at the preview',
-      text: "It builds the main pages and stops, so you can look before more is spent. It ends with an estimate for the rest, and the one line that builds it.",
-    },
   ],
   shortcuts: {
     title: 'Know what you want? Skip the questions',

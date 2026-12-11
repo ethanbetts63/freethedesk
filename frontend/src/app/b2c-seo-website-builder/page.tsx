@@ -222,11 +222,9 @@ function Steps() {
               <p className="mt-2xs mb-0 text-body leading-relaxed text-text-secondary">
                 {step.text}
               </p>
-              {'command' in step ? (
-                <div className="mt-s">
-                  <CopyCommand command={step.command} />
-                </div>
-              ) : null}
+              <div className="mt-s">
+                <CopyCommand command={step.command} />
+              </div>
             </div>
           </li>
         ))}
