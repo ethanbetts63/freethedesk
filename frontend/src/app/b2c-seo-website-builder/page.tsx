@@ -176,7 +176,9 @@ function Body() {
     <section className="py-section" aria-label="About the plugin">
       <div className="site-shell grid items-start gap-2xl lg:grid-cols-[minmax(0,1fr)_minmax(0,0.5fr)] lg:gap-split">
         <div className="max-w-measure-wide min-w-0">
-          <p className="m-0 text-lead leading-[1.7] text-text-secondary">{INTRO}</p>
+          <LeadExample />
+
+          <p className="m-0 mt-2xl text-lead leading-[1.7] text-text-secondary">{INTRO}</p>
 
           <BodySection id={EVIDENCE.id} title={EVIDENCE.title}>
             {EVIDENCE.paragraphs.map((paragraph) => (
@@ -319,14 +321,51 @@ function ExampleSide({
   );
 }
 
+type ExampleItem = (typeof EXAMPLES.items)[number];
+
+/** An example's before and after side by side, as the companion report's cover sets them. */
+function ExamplePair({ item, className }: { item: ExampleItem; className?: string }) {
+  return (
+    <div className={cn('grid grid-cols-1 gap-xl md:grid-cols-2', className)}>
+      <ExampleSide label="Before" side={item.shots.before} />
+      <ExampleSide label="After" side={item.shots.after} />
+    </div>
+  );
+}
+
+/** The example that opens the body (owner, 2026-12-11): Kentia Pools alone, then the way to the rest. */
+const LEAD_EXAMPLE = EXAMPLES.items.find((item) => item.name === 'Kentia Pools') ?? EXAMPLES.items[0];
+
+function LeadExample() {
+  return (
+    <div>
+      <div role="group" aria-label={`${LEAD_EXAMPLE.name}, before and after`}>
+        <ExamplePair item={LEAD_EXAMPLE} />
+      </div>
+      <div className="mt-l">
+        <a className={secondaryLinkClassName} href={`#${EXAMPLES.id}`}>
+          See more before &amp; afters <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </div>
+  );
+}
+
 /**
- * The examples, under the hero as the plugin's README has them near its top: three made-up
- * businesses, each its before and after side by side, as the companion report's cover sets them.
+ * The examples, after the body, where the body's first example links: three made-up businesses,
+ * each its before and after side by side. No heading on show; the hidden one names the section.
  */
 function Examples() {
   return (
-    <section id={EXAMPLES.id} className="bg-surface-page py-section" aria-label="Examples">
+    <section
+      id={EXAMPLES.id}
+      className="bg-surface-page py-section"
+      aria-labelledby={`${EXAMPLES.id}-title`}
+    >
       <div className="site-shell">
+        <h2 id={`${EXAMPLES.id}-title`} className="sr-only">
+          Before and after examples
+        </h2>
         <div className="flex flex-col gap-3xl">
           {EXAMPLES.items.map((item) => (
             <article key={item.name} aria-label={item.name}>
@@ -341,10 +380,7 @@ function Examples() {
                   <strong className="font-strong text-text-primary">After:</strong> {item.after}
                 </p>
               </div>
-              <div className="mt-l grid grid-cols-1 gap-xl md:grid-cols-2">
-                <ExampleSide label="Before" side={item.shots.before} />
-                <ExampleSide label="After" side={item.shots.after} />
-              </div>
+              <ExamplePair item={item} className="mt-l" />
             </article>
           ))}
         </div>
@@ -597,8 +633,8 @@ export default function SeoWebsiteRedesignPage() {
         trustLine={HERO.trustLine}
       />
 
-      <Examples />
       <Body />
+      <Examples />
       <Example />
       <Flows />
 
