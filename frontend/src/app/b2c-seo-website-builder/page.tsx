@@ -34,7 +34,6 @@ import {
   SAMPLE_OUTPUT_URL,
   SCENES,
   STARTS,
-  STATS,
   STEPS,
   SUPPORT,
 } from './_lib/copy';
@@ -45,7 +44,7 @@ export const metadata: Metadata = metadataFor(PATH);
 
 /*
  * Laid out after AgricIDaniel's tool pages (owner, 2026-12-11): the hero with the install; then,
- * beside a sticky install panel, the install and first run in three steps, the numbers,
+ * beside a sticky install panel, the install and first run in two steps,
  * one before and after, the plugin's five beliefs, the evidence, the questions phrased as searches,
  * and a plain "About" paragraph; then the install band. Four animated scenes open their sections
  * as in the README: the terminal the install, the photos the before and after, the evidence the
@@ -149,23 +148,6 @@ function StepNumber({ n }: { n: number }) {
   );
 }
 
-/** The commands that skip the start's questions, for a reader who knows what they want. */
-function Shortcuts({ className }: { className?: string }) {
-  return (
-    <div className={cn('border-l-2 border-border-strong pl-m', className)}>
-      <h3 className="m-0 text-body font-strong text-text-primary">{STEPS.shortcuts.title}</h3>
-      <ul className="m-0 mt-s flex list-none flex-col gap-s p-0">
-        {STEPS.shortcuts.items.map(([name, command]) => (
-          <li key={command}>
-            <p className="m-0 mb-2xs text-body-sm text-text-muted">{name}</p>
-            <CopyCommand command={command} />
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 function Steps() {
   return (
     <BodySection id={STEPS.id} title={STEPS.title}>
@@ -186,34 +168,7 @@ function Steps() {
           </li>
         ))}
       </ol>
-      <Shortcuts />
     </BodySection>
-  );
-}
-
-/** The numbers band, as a row of tiles in the body's column, dated. */
-function Stats() {
-  return (
-    <section aria-label="The plugin in numbers" className="mt-2xl">
-      <dl className="m-0 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-border-default bg-border-default sm:grid-cols-5">
-        {STATS.items.map(([figure, label]) => (
-          <div
-            key={label}
-            className="flex flex-col-reverse justify-end gap-3xs bg-surface-tint p-m last:col-span-2 sm:last:col-span-1"
-          >
-            <dt className="text-label font-strong tracking-label-tight text-text-muted uppercase">
-              {label}
-            </dt>
-            <dd className="m-0 text-title-sm leading-none font-strong tracking-[-0.035em] text-text-primary">
-              {figure}
-            </dd>
-          </div>
-        ))}
-      </dl>
-      <p className="m-0 mt-xs text-body-sm text-text-muted">
-        <time dateTime={STATS.checked.dateTime}>{STATS.checked.label}</time>
-      </p>
-    </section>
   );
 }
 
@@ -320,7 +275,6 @@ function Body() {
       <div className="site-shell grid items-start gap-2xl lg:grid-cols-[minmax(0,1fr)_minmax(0,0.5fr)] lg:gap-split">
         <div className="max-w-measure-wide min-w-0">
           <Steps />
-          <Stats />
           <BodySection id="before-and-after" title="What does a redesign look like?">
             <Scene scene={SCENES.photos} />
             <LeadExample />
@@ -468,7 +422,6 @@ function InstallBand() {
                 {STARTS.main.name}
               </h3>
               <CopyCommand command={STARTS.main.command} />
-              <Shortcuts className="mt-l" />
             </div>
           </div>
         </div>

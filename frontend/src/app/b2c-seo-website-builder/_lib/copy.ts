@@ -16,26 +16,11 @@ export const CATALOGUE_URL = `${REPO_URL}/blob/main/references/catalogue.json`;
 export const LICENCE_URL = `${REPO_URL}/blob/main/LICENSE`;
 
 /**
- * The plugin's commands, each named once here, by the names the owner chose on 2026-12-11
- * (were :preview, :redesign and :new-site).
+ * The command to start with, by the name the owner chose on 2026-12-11 (was :redesign): on its own
+ * it asks whether there is a site to improve, then its address and whether to stop at a preview, or
+ * with no site goes to the new-site build (commands/rebuild-site.md, "Neither").
  */
-export const COMMANDS = {
-  preview: '/b2c-seo-website-builder:preview-rebuild-site',
-  redesign: '/b2c-seo-website-builder:rebuild-site',
-  newSite: '/b2c-seo-website-builder:build-new-site',
-} as const;
-
-/**
- * The command to start with: on its own it asks whether there is a site to improve, then its
- * address and whether to stop at a preview, or with no site goes to the new-site build
- * (commands/rebuild-site.md, "Neither"). The others skip those questions.
- */
-export const START_RUN = COMMANDS.redesign;
-
-/** The commands as a reader pastes them, with an example address and folder. */
-export const PREVIEW_RUN = `${COMMANDS.preview} https://your-site.com`;
-export const REDESIGN_RUN = `${COMMANDS.redesign} /path/to/preview-folder`;
-export const NEW_SITE_RUN = COMMANDS.newSite;
+export const START_RUN = '/b2c-seo-website-builder:rebuild-site';
 
 /** The one-line install, as the plugin's README gives it. */
 export const INSTALL_COMMAND =
@@ -105,14 +90,6 @@ export const STEPS = {
       command: START_RUN,
     },
   ],
-  shortcuts: {
-    title: 'Know what you want? Skip the questions',
-    items: [
-      ['A preview of a site you have', PREVIEW_RUN],
-      ['A new site, for a business with none', NEW_SITE_RUN],
-      ['The rest of a preview, from its folder', REDESIGN_RUN],
-    ],
-  },
 } as const;
 
 /* references/catalogue.json counted 2026-12-11; the preview's time is the owner's figure; LICENSE. */
@@ -246,7 +223,7 @@ export const INSTALL = {
   lead: 'Run the one line in Claude Code, or add the marketplace first.',
 } as const;
 
-/** The install band's start: the one command; the shortcuts under it are the steps' own. */
+/** The install band's start: the one command. */
 export const STARTS = {
   main: { name: 'Start here: it asks what you need', command: START_RUN },
 } as const;
