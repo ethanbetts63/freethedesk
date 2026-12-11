@@ -160,6 +160,11 @@ function Steps() {
             <div className="min-w-0 flex-1 pt-3xs">
               <h3 className="m-0 text-lead font-strong text-text-primary">{step.title}</h3>
               <p className="mt-2xs mb-0 text-body leading-relaxed text-text-secondary">
+                {'ask' in step ? (
+                  <>
+                    Ask Claude: <em>{step.ask}</em>.{' '}
+                  </>
+                ) : null}
                 {step.text}
               </p>
               <div className="mt-s">

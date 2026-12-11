@@ -16,11 +16,12 @@ export const CATALOGUE_URL = `${REPO_URL}/blob/main/references/catalogue.json`;
 export const LICENCE_URL = `${REPO_URL}/blob/main/LICENSE`;
 
 /**
- * The command to start with, by the name the owner chose on 2026-12-11 (was :redesign): on its own
- * it asks whether there is a site to improve, then its address and whether to stop at a preview, or
- * with no site goes to the new-site build (commands/rebuild-site.md, "Neither").
+ * The command to start with, renamed build-site on 2026-12-12 (was :rebuild-site, :redesign before
+ * that): on its own it asks whether there is a site to improve, then its address and whether to stop
+ * at a preview, or with no site goes to the new-site steps (commands/build-site.md, "Neither").
+ * Claude also starts it when asked in plain words, such as the step's "redesign https://your-site.com".
  */
-export const START_RUN = '/b2c-seo-website-builder:rebuild-site';
+export const START_RUN = '/b2c-seo-website-builder:build-site';
 
 /** The one-line install, as the plugin's README gives it. */
 export const INSTALL_COMMAND =
@@ -71,7 +72,7 @@ export const SCENES = {
 } as const;
 
 /*
- * commands/rebuild-site.md: with no address it asks the questions; the preview builds the main pages (the preview page cap, 10 by default) and
+ * commands/build-site.md: with no address it asks the questions; the preview builds the main pages (the preview page cap, 10 by default) and
  * serves them on the person's machine; "Carry on from a preview" keeps the preview's work and fact-
  * checks every page. About 20 minutes is the owner's figure.
  */
@@ -82,7 +83,8 @@ export const STEPS = {
     { title: 'Install', text: 'One line in Claude Code.', command: INSTALL_COMMAND },
     {
       title: 'Start it',
-      text: 'Run the one command. It asks whether you have a site to improve and takes you down the right path: a redesign from its address, or a new site from a few questions.',
+      ask: 'redesign https://your-site.com',
+      text: 'Or run the command directly. Without an address, it asks whether you have a site to improve and takes you down the right path: a redesign from its address, or a new site from a few questions.',
       command: START_RUN,
     },
   ],
@@ -273,7 +275,7 @@ export const PRINCIPLES = {
     ],
     [
       'The fundamentals are enough.',
-      "Google wants sites that are clear and useful, and it has spent years getting better at telling the difference. Clear means a page for each service, in the words people search. Useful means the answer, the price and the phone number are easy to find.",
+      'Google wants sites that are clear and useful, and it has spent years getting better at telling the difference. Clear means a page for each service, in the words people search. Useful means the answer, the price and the phone number are easy to find.',
     ],
     [
       'In business, boring is better.',
