@@ -58,7 +58,7 @@ const SCENE_DIR = '/images/b2c-seo-website-builder/scenes';
 export const SCENES = {
   terminal: {
     src: `${SCENE_DIR}/05-terminal.svg`,
-    alt: 'Animated scene: /b2c-seo-website-builder:rebuild-site is typed in a terminal and asks whether there is an existing website. The answer is an address, each step (capture, photos, reviews, plan, write, build, hand-over) reports done, and a browser beside it builds the preview of a made-up plumber’s home page section by section until the preview is ready.',
+    alt: 'Animated scene: /b2c-seo-website-builder:build-site is typed in a terminal and asks whether there is an existing website. The answer is an address, each step (capture, photos, reviews, plan, write, build, hand-over) reports done, and a browser beside it builds the preview of a made-up plumber’s home page section by section until the preview is ready.',
   },
   team: {
     src: `${SCENE_DIR}/03-team.svg`,
