@@ -5,12 +5,24 @@ import { useState } from 'react';
 import { focusRingClassName } from '@/lib/controlState';
 import { cn } from '@/lib/utils';
 
+/** On the page it is a dark strip; on a dark panel it takes a border so its edge still shows. */
+const TONE = {
+  page: '',
+  onDark: 'border border-border-on-dark-strong',
+} as const;
+
 /**
  * A command to paste into Claude Code, set as a terminal line with a copy button beside it. The
  * command wraps at its spaces on a phone rather than scrolling, so all of it can be read before it
  * is copied. The affiliate portal's CopyValue is the same idea on a light panel.
  */
-export function CopyCommand({ command }: { command: string }) {
+export function CopyCommand({
+  command,
+  tone = 'page',
+}: {
+  command: string;
+  tone?: keyof typeof TONE;
+}) {
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
@@ -25,7 +37,12 @@ export function CopyCommand({ command }: { command: string }) {
   };
 
   return (
-    <div className="flex min-h-[var(--tap-min)] items-stretch overflow-hidden rounded-xs bg-surface-dark text-text-on-dark">
+    <div
+      className={cn(
+        'flex min-h-[var(--tap-min)] items-stretch overflow-hidden rounded-xs bg-surface-dark text-text-on-dark',
+        TONE[tone],
+      )}
+    >
       <code className="min-w-0 flex-1 self-center px-m py-s text-body-sm leading-relaxed [overflow-wrap:anywhere]">
         {command}
       </code>
