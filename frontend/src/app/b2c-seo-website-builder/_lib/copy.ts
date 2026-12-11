@@ -76,6 +76,33 @@ export const DEMO = {
 } as const;
 
 /*
+ * The animated scenes the owner chose on 2026-12-11 (redesigns/examples/scenes), each opening the
+ * section it illustrates, as the plugin's README opens the same sections with them. SVGs served as
+ * they are, so their CSS animation runs; the business in them is made up. The terminal's last step
+ * reads "hand-over" here, not "fact-check": a preview has no fact check (README, "How a run works").
+ */
+const SCENE_DIR = '/images/b2c-seo-website-builder/scenes';
+
+export const SCENES = {
+  terminal: {
+    src: `${SCENE_DIR}/05-terminal.svg`,
+    alt: 'Animated scene: /b2c-seo-website-builder:rebuild-site is typed in a terminal and asks whether there is an existing website. The answer is an address, each step (capture, photos, reviews, plan, write, build, hand-over) reports done, and a browser beside it builds the preview of a made-up plumber’s home page section by section until the preview is ready.',
+  },
+  team: {
+    src: `${SCENE_DIR}/03-team.svg`,
+    alt: 'Animated scene: six agents, photos, reviews, plan, write, build and fact-check, each fill in their part of a site wireframe in turn: the photos, the five-star reviews word for word, the site map and redirects, the pages written from the business’s own words, the build at phone and desktop widths, and every claim tied back.',
+  },
+  photos: {
+    src: `${SCENE_DIR}/09-photos.svg`,
+    alt: 'Animated scene: a camera character looks at each of a made-up plumber’s old photos in turn, keeps the sharp team photo and a real job, skips the logo, a stock photo and a blurry one, and places the best as the new page’s hero photo.',
+  },
+  evidence: {
+    src: `${SCENE_DIR}/10-evidence.svg`,
+    alt: 'Animated scene: a page is built block by block, and as each block lands a citation tag from a stack of study cards pins to it: clear labels, a call button up top, real reviews, plain service names, hours and area, and contact on every page. Six blocks, six sources pinned.',
+  },
+} as const;
+
+/*
  * commands/rebuild-site.md: with no address it asks the questions; the preview builds the main pages (the preview page cap, 10 by default) and
  * serves them on the person's machine; "Carry on from a preview" keeps the preview's work and fact-
  * checks every page. About 20 minutes is the owner's figure.

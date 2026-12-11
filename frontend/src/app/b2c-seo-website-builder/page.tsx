@@ -34,6 +34,7 @@ import {
   REPO_URL,
   REQUIREMENTS,
   SAMPLE_OUTPUT_URL,
+  SCENES,
   STARTS,
   STATS,
   STEPS,
@@ -48,9 +49,11 @@ export const metadata: Metadata = metadataFor(PATH);
  * Laid out after AgricIDaniel's tool pages (owner, 2026-12-11): the hero with the install; then,
  * beside a sticky install panel, a demo, the install and first run in three steps, the numbers,
  * one before and after, the plugin's five beliefs, the evidence, the questions phrased as searches,
- * and a plain "About" paragraph; then the install band. The words and their sources are in
- * `_lib/copy.ts`. Free, so nothing here is for sale: no prices, no call-back form and no rating
- * badge.
+ * and a plain "About" paragraph; then the install band. Four animated scenes open their sections
+ * as in the README: the terminal the install, the photos the before and after, the evidence the
+ * evidence, and the agents the About paragraph, which says what a run does. The words and their
+ * sources are in `_lib/copy.ts`. Free, so nothing here is for sale: no prices, no call-back form and
+ * no rating badge.
  */
 
 const outside = { target: '_blank', rel: 'noopener noreferrer' } as const;
@@ -69,6 +72,26 @@ function BodySection({ id, title, children }: { id: string; title: string; child
       </h2>
       <div className="mt-m flex flex-col gap-m">{children}</div>
     </section>
+  );
+}
+
+/**
+ * An animated scene that opens the section it illustrates, as the plugin's README opens the same
+ * sections. The SVG is served as it is (next/image leaves an .svg unoptimized), so its CSS animation
+ * runs in the <img>; the width and height hold its space, and it scales to the column.
+ */
+function Scene({ scene }: { scene: (typeof SCENES)[keyof typeof SCENES] }) {
+  return (
+    <Image
+      src={scene.src}
+      alt={scene.alt}
+      width={1200}
+      height={420}
+      unoptimized
+      loading="lazy"
+      sizes="(min-width: 1024px) 55vw, 100vw"
+      className="block h-auto w-full"
+    />
   );
 }
 
@@ -213,6 +236,7 @@ function Shortcuts({ className }: { className?: string }) {
 function Steps() {
   return (
     <BodySection id={STEPS.id} title={STEPS.title}>
+      <Scene scene={SCENES.terminal} />
       <ol className="m-0 flex list-none flex-col gap-l p-0">
         {STEPS.items.map((step, index) => (
           <li key={step.title} className="flex items-start gap-s">
@@ -292,6 +316,7 @@ function Principles() {
 function Evidence() {
   return (
     <BodySection id={EVIDENCE.id} title={EVIDENCE.title}>
+      <Scene scene={SCENES.evidence} />
       {EVIDENCE.paragraphs.map((paragraph) => (
         <BodyText key={paragraph}>{paragraph}</BodyText>
       ))}
@@ -350,6 +375,7 @@ function Questions() {
 function About() {
   return (
     <BodySection id={ABOUT.id} title={ABOUT.title}>
+      <Scene scene={SCENES.team} />
       <BodyText>{ABOUT.text}</BodyText>
     </BodySection>
   );
@@ -365,6 +391,7 @@ function Body() {
           <Steps />
           <Stats />
           <BodySection id="before-and-after" title="What does a redesign look like?">
+            <Scene scene={SCENES.photos} />
             <LeadExample />
           </BodySection>
           <Principles />
@@ -438,7 +465,8 @@ function ExamplePair({ item, className }: { item: ExampleItem; className?: strin
   );
 }
 
-const LEAD_EXAMPLE = EXAMPLES.items.find((item) => item.name === 'Kentia Pools') ?? EXAMPLES.items[0];
+const LEAD_EXAMPLE =
+  EXAMPLES.items.find((item) => item.name === 'Kentia Pools') ?? EXAMPLES.items[0];
 
 function LeadExample() {
   return (
