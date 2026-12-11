@@ -75,6 +75,29 @@ export const SCENES = {
 } as const;
 
 /*
+ * The first section, the owner's call on 2026-12-11: what a run does, opened by the team scene. From
+ * README.md, "How a run works" (the stages, the look at phone and desktop width, the hand-over that
+ * opens the site, the fact check in the full build only) and agents/photos.md and agents/reviews.md.
+ */
+export const HOW = {
+  id: 'how-it-works',
+  title: 'How does it work?',
+  lead: 'A run makes a project folder on your computer and works through it in steps, each with its own agent.',
+  items: [
+    ['Capture', "Saves every page's words, images and documents, and finds the logo."],
+    ['Photos', 'Looks at each image once and notes what it is fit for.'],
+    ['Reviews', "Keeps the business's five-star Google reviews, word for word."],
+    ['Plan', 'Decides the pages, the addresses and redirects, and where every form ends up.'],
+    ['Write', "Writes the pages from the business's own words."],
+    [
+      'Build',
+      'Builds the site, runs the checks, then looks at it at phone and desktop width and fixes what it sees.',
+    ],
+  ],
+  end: "Then it opens the preview in your browser. The full build adds a fact check that ties every claim to the original's words.",
+} as const;
+
+/*
  * commands/rebuild-site.md: with no address it asks the questions; the preview builds the main pages (the preview page cap, 10 by default) and
  * serves them on the person's machine; "Carry on from a preview" keeps the preview's work and fact-
  * checks every page. About 20 minutes is the owner's figure.

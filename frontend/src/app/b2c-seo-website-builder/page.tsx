@@ -22,6 +22,7 @@ import {
   EXAMPLES,
   FAQS,
   HERO,
+  HOW,
   INSTALL,
   INSTALL_COMMAND,
   INSTALL_STEPS,
@@ -44,11 +45,11 @@ export const metadata: Metadata = metadataFor(PATH);
 
 /*
  * Laid out after AgricIDaniel's tool pages (owner, 2026-12-11): the hero with the install; then,
- * beside a sticky install panel, the install and first run in two steps,
+ * beside a sticky install panel, how a run works, the install and first run in two steps,
  * one before and after, the plugin's five beliefs, the evidence, the questions phrased as searches,
  * and a plain "About" paragraph; then the install band. Four animated scenes open their sections
- * as in the README: the terminal the install, the photos the before and after, the evidence the
- * evidence, and the agents the About paragraph, which says what a run does. The words and their
+ * as in the README: the agents how a run works, the terminal the install, the photos the before and
+ * after, and the evidence the evidence. The words and their
  * sources are in `_lib/copy.ts`. Free, so nothing here is for sale: no prices, no call-back form and
  * no rating badge.
  */
@@ -258,11 +259,28 @@ function Questions() {
   );
 }
 
+/** What a run does, first: the team scene, then its steps in order. */
+function HowItWorks() {
+  return (
+    <BodySection id={HOW.id} title={HOW.title}>
+      <Scene scene={SCENES.team} />
+      <BodyText>{HOW.lead}</BodyText>
+      <ol className="m-0 flex list-none flex-col gap-xs p-0">
+        {HOW.items.map(([step, text]) => (
+          <li key={step} className="text-body leading-relaxed text-text-secondary">
+            <strong className="font-strong text-text-primary">{step}.</strong> {text}
+          </li>
+        ))}
+      </ol>
+      <BodyText>{HOW.end}</BodyText>
+    </BodySection>
+  );
+}
+
 /** The plain summary at the foot of the body, in the words people search for the plugin by. */
 function About() {
   return (
     <BodySection id={ABOUT.id} title={ABOUT.title}>
-      <Scene scene={SCENES.team} />
       <BodyText>{ABOUT.text}</BodyText>
     </BodySection>
   );
@@ -274,6 +292,7 @@ function Body() {
     <section className="py-section" aria-label="About the plugin">
       <div className="site-shell grid items-start gap-2xl lg:grid-cols-[minmax(0,1fr)_minmax(0,0.5fr)] lg:gap-split">
         <div className="max-w-measure-wide min-w-0">
+          <HowItWorks />
           <Steps />
           <BodySection id="before-and-after" title="What does a redesign look like?">
             <Scene scene={SCENES.photos} />
