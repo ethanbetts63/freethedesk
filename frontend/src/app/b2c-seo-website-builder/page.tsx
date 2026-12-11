@@ -50,7 +50,7 @@ export const metadata: Metadata = metadataFor(PATH);
 /*
  * Laid out after AgricIDaniel's tool pages (owner, 2026-12-11): the hero with the install; then,
  * beside a sticky install panel, a demo, the install and first run in three steps, the numbers,
- * the plugin's five beliefs, one before and after, the evidence, the questions phrased as searches,
+ * one before and after, the plugin's five beliefs, the evidence, the questions phrased as searches,
  * a last call back up to the install and a plain "About" paragraph; then the install band. The
  * words and their sources are in `_lib/copy.ts`. Free, so nothing here is for sale: no prices, no
  * call-back form and no rating badge.
@@ -363,10 +363,10 @@ function Body() {
           <Demo />
           <Steps />
           <Stats />
-          <Principles />
           <BodySection id="before-and-after" title="What does a redesign look like?">
             <LeadExample />
           </BodySection>
+          <Principles />
           <Evidence />
           <Questions />
           <Closing />
