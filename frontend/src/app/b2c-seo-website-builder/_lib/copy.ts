@@ -1,22 +1,34 @@
 import type { FaqItem } from '@/types/FaqItem';
 
 /*
- * The open-source plugin's page (owner, 2026-12-09). Every fact here was read from the plugin's own
- * repository on 2026-12-09 (README.md, ROADMAP.md, .claude-plugin/plugin.json, commands/, agents/,
- * hooks/, scripts/ and template/scripts/), not from memory: change a line only after checking the
- * plugin again. No prices, no client or prospect names, and no claim about results: the plugin
- * cannot back one, and its own README calls a grade a label, not a promise.
- *
- * Laid out as a service page in the plugin's own pattern, and worded to carry the owner's philosophy
- * (owner, 2026-12-10; redesigns/.notes/plugin-philosophy.md): every rule sourced, a website as query
- * to click and click to customer, the fundamentals first, two ways in that both stop at a preview.
- * Each fact added that day was read from the plugin again; the file named is beside it.
+ * The open-source plugin's page, in the layout the owner agreed on 2026-12-11 (draft B, after
+ * AgricIDaniel's tool pages). Every fact here was read from the plugin's own repository that day
+ * (README.md, ROADMAP.md, commands/*.md, agents/*.md, template/docs/components.md,
+ * references/catalogue.json), not from memory: change a line only after checking the plugin again.
+ * The preview's "about 20 minutes" is the owner's figure. No prices, no client or prospect names,
+ * and no claim about results: the plugin cannot back one, and its README calls a grade a label, not
+ * a promise.
  */
 
 export const REPO_URL = 'https://github.com/freethedesk/b2c-seo-website-builder';
 export const ISSUES_URL = `${REPO_URL}/issues`;
 export const CATALOGUE_URL = `${REPO_URL}/blob/main/references/catalogue.json`;
 export const LICENCE_URL = `${REPO_URL}/blob/main/LICENSE`;
+
+/**
+ * The plugin's commands, each named once here, by the names the owner chose on 2026-12-11
+ * (were :preview, :redesign and :new-site).
+ */
+export const COMMANDS = {
+  preview: '/b2c-seo-website-builder:preview-rebuild-site',
+  redesign: '/b2c-seo-website-builder:rebuild-site',
+  newSite: '/b2c-seo-website-builder:build-new-site',
+} as const;
+
+/** The commands as a reader pastes them, with an example address and folder. */
+export const PREVIEW_RUN = `${COMMANDS.preview} https://your-site.com`;
+export const REDESIGN_RUN = `${COMMANDS.redesign} /path/to/preview-folder`;
+export const NEW_SITE_RUN = COMMANDS.newSite;
 
 /** The one-line install, as the plugin's README gives it. */
 export const INSTALL_COMMAND =
@@ -28,12 +40,6 @@ export const INSTALL_STEPS = [
   '/plugin install b2c-seo-website-builder@b2c-seo-website-builder',
 ] as const;
 
-/**
- * What it needs, here and in the page's SoftwareApplication node, so the two agree. Claude Code's
- * version is the README's. Node 22 is read from the code, not the README: the screenshot and
- * capture scripts drive Chrome through Node's built-in WebSocket (template/scripts/chrome.mjs),
- * which Node turned on by default in version 22.
- */
 export const REQUIREMENTS = 'Claude Code 2.1.275 or later, Node.js 22 or later, and Google Chrome';
 
 export const HERO = {
@@ -43,29 +49,72 @@ export const HERO = {
   trustLine: 'Free and open source · MIT licence',
 } as const;
 
-/** The body's opening, before its first heading. */
-export const INTRO =
-  'There are no SEO secrets. Google publishes its Search documentation, and SEO firms have published studies for years. This plugin builds on that public evidence, and cites it for every rule it follows.';
-
-/** The panel beside the body, as a service page's call panel: three reassurances, then the install. */
+/** The sticky panel beside the body: what the plugin is, what a run gives you first, then the install. */
 export const PANEL = {
-  title: 'Try it on a site',
-  points: ['Free, MIT licence', 'Runs on your computer', 'Stops at a preview for you to approve'],
+  eyebrow: 'Free Claude Code plugin',
+  title: 'URL to local preview in ~20mins',
+} as const;
+
+/** The anchor on the hero's install command, where the closing call to action scrolls. */
+export const HERO_INSTALL_ID = 'install-command';
+
+/** The demo slot: a placeholder until the clip is recorded. The poster is the Kentia Pools after. */
+export const DEMO = {
+  id: 'demo',
+  title: 'Watch a run, start to finish',
+  placeholder: 'Demo clip to record: a run in the terminal, ending on the finished site',
+  poster: {
+    src: '/images/b2c-seo-website-builder/kentia-pools-after-desktop.webp',
+    alt: 'Kentia Pools, a made-up business, as the plugin rebuilt its home page',
+    width: 1200,
+    height: 844,
+  },
 } as const;
 
 /*
- * references/catalogue.json, counted 2026-12-10: 104 checks, every one with sources (339 links),
- * 52 of them citing a Google host (developers.google.com, support.google.com, research.google.com,
- * blog.google, web.dev). Other tools cite sources too, so nothing here says this one alone does.
+ * commands/rebuild-site.md: the preview builds the main pages (the preview page cap, 10 by default) and
+ * serves them on the person's machine; "Carry on from a preview" keeps the preview's work and fact-
+ * checks every page. About 20 minutes is the owner's figure.
  */
+export const STEPS = {
+  id: 'install-and-run',
+  title: 'How do you install and run it?',
+  items: [
+    { title: 'Install', text: 'One line in Claude Code.', command: INSTALL_COMMAND },
+    {
+      title: 'Preview a site',
+      text: "Give it a site's address. In about 20 minutes its main pages, up to 10, run on your own computer.",
+      command: PREVIEW_RUN,
+    },
+    {
+      title: 'Build the rest',
+      text: "Give it the preview's folder. It writes the other pages and fact-checks every page against the original.",
+      command: REDESIGN_RUN,
+    },
+  ],
+} as const;
+
+/* references/catalogue.json counted 2026-12-11; the preview's time is the owner's figure; LICENSE. */
+export const STATS = {
+  checked: { label: 'Checked 11 Dec 2026', dateTime: '2026-12-11' },
+  items: [
+    ['104', 'checks'],
+    ['339', 'sources'],
+    ['52', 'cite Google'],
+    ['~20 min', 'preview'],
+    ['Free', 'MIT licence'],
+  ],
+} as const;
+
+/* references/catalogue.json, counted 2026-12-11: 104 checks, 339 source links, 52 checks citing a Google host. */
 export const EVIDENCE = {
   id: 'sourced',
-  title: "Every rule has a source. You don't need to trust us.",
+  title: 'How does it decide what to change?',
   paragraphs: [
-    "Every one of the plugin's 104 rules cites its sources, more than 300 links in all. Half of them cite a page of Google's own, and the other sources include published split tests, local search research and usability studies. Each rule is graded high, medium or low by the strength of its evidence.",
+    "Every one of the plugin's 104 checks cites its sources, 339 links in all. Half of the checks cite a page of Google's own, and the other sources include published split tests, local search research and usability studies. Each check is graded high, medium or low by the strength of its evidence.",
     'A grade is a label, not a promise. Many of the strongest studies were run on large sites, so the plan names the checks each page rests on, and you can look any choice up.',
   ],
-  /** One check in full, word for word as `npm run checks -- h1-matches-title` prints it from the catalogue. */
+  /** One check in full, word for word as `npm run checks -- h1-matches-title` prints it. */
   sample: {
     command: 'npm run checks -- h1-matches-title',
     output: [
@@ -83,186 +132,23 @@ export const EVIDENCE = {
   },
 } as const;
 
-/*
- * agents/plan.md ("The service gap", "Pick the money pages", "The enquiry form", "The home page"),
- * agents/write.md rules 5, 6 and 8, template/docs/components.md ("On a phone", "Reviews"),
- * references/style.md ("a professional, modern site") and the catalogue's page-per-service,
- * keyword-in-headings, real-photos, trust-points and buttons-clear.
- */
-export const TWO_THINGS = {
-  id: 'two-things',
-  title: 'A website does two things',
-  lead: 'It gets the click from a search, then turns the click into a customer. The plugin builds for both.',
-  items: [
-    [
-      'Query to click: SEO',
-      'A page for each service, titled and headed in the words people search, with enough on it to be useful. Keywords worked in where they read naturally, never stuffed.',
-    ],
-    [
-      'Click to customer: UX',
-      "Plain words, and the next step always in reach: call and book on every page, and an enquiry form at the foot of every service page. Reviews and the business's own photos up front. The look only has to be professional.",
-    ],
-  ],
+export const FINAL_CTA = {
+  title: 'Try it on a site you know.',
+  text: 'One line installs it. One more starts a preview.',
+  button: 'Copy the install command',
 } as const;
 
-/*
- * template/src/lib/business.ts (`live.searchConsole`, `live.analyticsId`) and template/docs/components.md
- * ("Measuring", "Preview or live"): the Search Console tag goes in once the site is live; with a GA4
- * ID every page loads Google's tag and sends call, email, booking, enquiry and other events. The
- * plugin reading that data back is still "later" on ROADMAP.md, so the words say the site measures,
- * not that the plugin improves it.
- */
-export const FUNDAMENTALS = {
-  id: 'fundamentals',
-  title: 'The fundamentals first, then your own data',
-  paragraphs: [
-    "Most small businesses don't need clever keyword work. They need the basics of SEO and UX done well, on every page.",
-    'The site is set up to measure from day one. Add your Search Console tag and your GA4 ID and it carries them: presses on call, email and booking, and every sent enquiry, reach GA4 as events. Then you can improve it from real data.',
-  ],
-} as const;
-
-/*
- * agents/plan.md (a check fails a plan that loses a page or a job), template/docs/components.md
- * ("The host's redirects", "The going-live guide"), agents/fact-check.md, agents/legal.md.
- */
-export const WHAT_YOU_GET = {
-  id: 'what-you-get',
-  title: 'What a build gives you',
-  items: [
-    'Every page and every job the old site did. A check fails a plan that loses one.',
-    "A redirect for every old address, written in Cloudflare's format.",
-    "A fact check that ties every claim on the new site to the business's own words.",
-    'A Next.js, React, Tailwind and TypeScript project that builds to plain HTML, yours to edit.',
-    'A going-live guide written for that site: Cloudflare, the domain, its email records and Search Console.',
-    'If you want one, a legal pass that lists concerns with their sources. It is not legal advice.',
-  ],
-} as const;
-
-/** The licence, the README's requirements, and what a run reaches for (checked 2026-12-09, below). */
-export const FREE = {
-  id: 'free',
-  title: 'Free, and it runs on your computer',
-  paragraphs: [
-    'The code is MIT licensed, and the catalogue and the other references are CC BY 4.0. It runs in your own Claude Code, so the only cost is the usage a run takes from your plan. Nothing is sent to freethedesk.',
-  ],
-  more: 'Everything a run reaches for',
-} as const;
-
-/*
- * What it reaches for, checked against the code on 2026-12-09:
- * - the site: template/scripts/capture/ (fetch, and headless Chrome through scripts/chrome.mjs);
- * - competitors, profiles and reviews: commands/build-new-site.md step 3-4 and commands/rebuild-site.md step 9,
- *   in a browser Claude Code can use (Claude in Chrome for the competitor searches);
- * - Openverse: template/scripts/stock.mjs, which no step runs yet (ROADMAP.md, "To decide");
- * - fonts: next/font/google in the template's layout, and template/scripts/wordmark.mjs with no logo;
- * - the legal pass: agents/legal.md (WebSearch, WebFetch) and template/scripts/legal-source.mjs;
- * - the token record: hooks/hooks.json and scripts/agent-usage.mjs, which append to the project's
- *   run-agents.jsonl. It reads an agent's opening prompt only to find the project folder.
- * No script names a FreeTheDesk address.
- */
-export const PRIVACY = {
-  fetches: [
-    [
-      'The site you are redesigning',
-      'Its pages, images and documents, read by scripts on your machine. A hidden copy of Chrome also opens its pages, apart from groups such as posts, to read what their own scripts draw.',
-    ],
-    [
-      'Local competitors, in new-site mode',
-      'Google searches in your own Chrome, through Claude in Chrome, to find three businesses that rank for what you do. Their sites are then read, up to 40 pages each, for structure only: which pages they have and what each covers, never their words, claims or photos.',
-    ],
-    [
-      "The business's own profiles",
-      "If Claude Code can use a browser, the business's Google Business Profile for its rating and newest reviews, and in new-site mode its social pages. Reviews are skipped for regulated health businesses.",
-    ],
-    [
-      'An open image library, on trial',
-      'The toolkit can search Openverse for CC0 and public-domain photos, anonymously, with no account. No step runs it on its own yet.',
-    ],
-    [
-      'Packages and fonts',
-      'Software packages from npm when a project starts, and fonts from Google Fonts when the site is built. The finished site serves its fonts itself.',
-    ],
-    [
-      'Laws and regulators, in the legal pass',
-      "Only if you say yes to it: official legislation registers and regulators' guidance in the business's country, each saved as a dated copy. It searches the web to find them, and quotes only official sources.",
-    ],
-  ],
-  /** What Claude reads goes through the person's own account: in any Claude Code session. */
-  claude:
-    'What Claude reads during a run, the captured pages included, goes to Anthropic under your own account, as in any Claude Code session.',
-} as const;
-
-/*
- * commands/preview-rebuild-site.md (steps 1-11: it ends with the estimate and the offer to carry on),
- * commands/build-new-site.md (step 8: "Ask them to approve it or say what to change"), commands/rebuild-site.md
- * ("Carry on from a preview": the estimate again once the groups are chosen; the log at the finish).
- */
-export const FLOWS = {
-  title: 'Two ways in.',
-  accentTitle: 'Both stop at a preview.',
-  lead: 'Start from a site you have, or from nothing. Either way it builds the main pages first and stops, so you can look before more tokens are spent.',
-  ways: [
-    {
-      name: 'Upgrade a site',
-      command: '/b2c-seo-website-builder:preview-rebuild-site https://your-site.com',
-      steps: [
-        'Reads the site and builds its main pages.',
-        'Stops with the preview and an estimate for the rest.',
-        "The rebuild-site command builds the rest, keeping the preview's work.",
-      ],
-    },
-    {
-      name: 'Build from scratch',
-      command: '/b2c-seo-website-builder:build-new-site',
-      steps: [
-        'Asks a few questions and finds three local competitors that rank, for you to approve.',
-        'Stops with the preview, for you to approve or change.',
-        'The full build carries on from it.',
-      ],
-    },
-  ],
-  estimate:
-    "The preview ends with an estimate of the full build's tokens and time, from what the preview itself used. The full build revises it once the groups of pages to build are chosen, and at the end shows what it used beside the estimate.",
-} as const;
-
-/**
- * The live demo, a made-up landscaping business, once it is published at
- * https://previews.freethedesk.com.au/<slug>/. Empty until then, and the example section shows
- * the template's own example alone.
- */
-export const DEMO_URL = 'https://previews.freethedesk.com.au/quenda-landscapes/';
-
-export const EXAMPLE = {
-  title: 'Professional,',
-  accentTitle: 'not flashy',
-  paragraphs: [
-    'Example Plumbing & Gas is a made-up business that ships with the plugin. This is its home page as the plugin builds it, on a desktop and a phone.',
-    "A redesign keeps this tested layout and puts in the business's own words, photos and colours.",
-  ],
-  url: 'localhost:4400',
-  /** Shown with its link only once DEMO_URL is set. */
-  demo: {
-    label: 'Click through a live demo',
-    note: 'A made-up landscaping business, built with the plugin.',
-  },
-  desktop: {
-    src: '/images/b2c-seo-website-builder/example-home-desktop.webp',
-    alt: 'The made-up Example Plumbing & Gas home page on a desktop: a heading, call and quote buttons, and a placeholder where a photo goes',
-    width: 1440,
-    height: 900,
-  },
-  phone: {
-    src: '/images/b2c-seo-website-builder/example-home-phone.webp',
-    alt: 'The same home page on a phone, with call and quote buttons along the bottom',
-    width: 780,
-    height: 1688,
-  },
+export const ABOUT = {
+  id: 'about',
+  title: 'About b2c-seo-website-builder',
+  text: "b2c-seo-website-builder is a free, open source Claude Code plugin for SEO website redesign. Give it a website's address and it captures the site, plans a new one and builds it on your computer as a Next.js, React, Tailwind and TypeScript project, with every SEO and UX change following a sourced check from a catalogue of 104. For a business with no site, it works as a website builder that starts from the owner's answers. It is not a website cloner: it keeps the business's content and facts and rebuilds the rest. It is made for service businesses first, MIT licensed, by FreeTheDesk, a web and SEO studio in Perth, Western Australia.",
 } as const;
 
 /** Where the examples are hosted: the after at `<slug>/`, the before at `<slug>-before/`. */
 const PREVIEWS = 'https://previews.freethedesk.com.au';
 
-/** One example's side, as the page shows it: the home page on a desktop and a phone. */
+export const SAMPLE_OUTPUT_URL = `${PREVIEWS}/kentia-pools/`;
+
 function shots(slug: string, side: 'before' | 'after', name: string) {
   const path = side === 'before' ? `${slug}-before` : slug;
   return {
@@ -284,9 +170,8 @@ function shots(slug: string, side: 'before' | 'after', name: string) {
 }
 
 /*
- * Three made-up businesses, each a dated site and the plugin's redesign of it, as the plugin's
- * README shows them (its "See it in action"). What each before has wrong is read from the before's
- * own notes (redesigns/examples/<name>-before/README.md); what each after does, from its home page.
+ * Three made-up businesses, each a dated site and the plugin's redesign of it, as the plugin's README
+ * shows them. The page shows Kentia Pools; the others stay listed for when it shows more.
  */
 export const EXAMPLES = {
   id: 'examples',
@@ -327,53 +212,81 @@ export const EXAMPLES = {
   ],
 } as const;
 
-/* Three to five questions, as the plugin's service pages have: the ones the body doesn't answer. */
+/* The questions phrased the way people search them. */
 export const FAQS: FaqItem[] = [
   {
-    question: 'Will the new site rank better?',
+    question: 'Will an AI website redesign rank better on Google?',
     answer:
       "Nobody can promise that, and the plugin doesn't. Each change follows a check with its sources and a grade for its evidence. Your Search Console figures, before and after, are how you'll know.",
   },
   {
-    question: 'Is it finished?',
+    question: 'How long does a website redesign take with Claude Code?',
     answer:
-      "No, it's early. Every step is built, but it has been run on only a few sites, and the new-site mode and the legal pass not yet on a real business. It's for service businesses first; shops that sell online are on its roadmap.",
+      "A preview of a site's main pages takes about 20 minutes. Before the full build starts, it prints its own estimate of the tokens and time the rest will take.",
   },
   {
-    question: 'Is it a website cloner?',
+    question: 'Can Claude Code clone a website?',
     answer:
-      'No. A cloner copies a site as it is, problems included. This keeps the content and the facts and changes the rest.',
+      'Not with this plugin. A cloner copies a site as it is, problems included. This keeps the content and the facts and changes the rest.',
   },
   {
-    question: 'How do I update it?',
+    question: 'How do I update a Claude Code plugin?',
     answer:
       'Turn on auto-update for its marketplace in /plugin, or run /plugin marketplace update b2c-seo-website-builder, then /reload-plugins.',
   },
   {
-    question: 'Who makes it?',
+    question: 'Who makes b2c-seo-website-builder?',
     answer:
       'We are freethedesk, a web and SEO studio in Perth, Western Australia. It began as the pipeline we use to rebuild sites for local businesses, and we opened it up so anyone running Claude Code can use it.',
   },
 ];
 
-/** The closing band: the install, as a service page closes on its enquiry form. */
 export const INSTALL = {
   title: 'Install it,',
   accentTitle: 'then start a preview',
   lead: 'Run the one line in Claude Code, or add the marketplace first.',
 } as const;
 
-/** The three commands to start from, as the README gives them. */
 export const STARTS = [
-  { name: 'Upgrade a site', command: '/b2c-seo-website-builder:preview-rebuild-site https://your-site.com' },
-  { name: 'Build from scratch', command: '/b2c-seo-website-builder:build-new-site' },
-  {
-    name: 'Build the rest of a preview',
-    command: '/b2c-seo-website-builder:rebuild-site /path/to/preview',
-  },
+  { name: 'Upgrade a site', command: PREVIEW_RUN },
+  { name: 'Build from scratch', command: NEW_SITE_RUN },
+  { name: 'Build the rest of a preview', command: REDESIGN_RUN },
 ] as const;
 
 export const SUPPORT = {
   title: 'Found a bug?',
   body: 'Open an issue on GitHub with what you ran and what happened. For anything else, get in touch.',
+} as const;
+
+/*
+ * The five beliefs, the owner's philosophy (redesigns/.notes/plugin-philosophy.md), in words the
+ * live page already checked against the plugin (agents/plan.md, agents/write.md,
+ * template/docs/components.md, references/style.md, the catalogue). Other tools cite sources too,
+ * so none says this one alone does.
+ */
+export const PRINCIPLES = {
+  id: 'beliefs',
+  title: 'What does the plugin believe?',
+  items: [
+    [
+      'There are no SEO secrets.',
+      "Google publishes its Search documentation, and SEO firms have published studies for years. Every one of the plugin's 104 checks cites its sources.",
+    ],
+    [
+      'A website does two things.',
+      'It gets the click from a search, then turns the click into a customer. Each page is built for both: a page per service in the words people search, and the call, the booking and the enquiry always in reach.',
+    ],
+    [
+      'The fundamentals are enough.',
+      "Most small businesses don't need clever keyword work. They need the basics of SEO and UX done well on every page, then their own Search Console and GA4 data to improve from.",
+    ],
+    [
+      'In business, boring is better.',
+      "The look only has to be professional. Every site is built from the same tested components, with the business's own words, photos and colours.",
+    ],
+    [
+      'Look before you spend.',
+      'It builds the main pages first and stops, with an estimate for the rest. You approve the preview before more tokens are spent.',
+    ],
+  ],
 } as const;
