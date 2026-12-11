@@ -19,7 +19,6 @@ import { CopyCommand } from './_components/CopyCommand';
 import {
   ABOUT,
   CATALOGUE_URL,
-  DEMO,
   EVIDENCE,
   EXAMPLES,
   FAQS,
@@ -47,7 +46,7 @@ export const metadata: Metadata = metadataFor(PATH);
 
 /*
  * Laid out after AgricIDaniel's tool pages (owner, 2026-12-11): the hero with the install; then,
- * beside a sticky install panel, a demo, the install and first run in three steps, the numbers,
+ * beside a sticky install panel, the install and first run in three steps, the numbers,
  * one before and after, the plugin's five beliefs, the evidence, the questions phrased as searches,
  * and a plain "About" paragraph; then the install band. Four animated scenes open their sections
  * as in the README: the terminal the install, the photos the before and after, the evidence the
@@ -165,42 +164,6 @@ function CheckOutput() {
         One check from the plugin&apos;s catalogue, printed in full with its sources.
       </figcaption>
     </figure>
-  );
-}
-
-/**
- * The demo slot, right under the hero as AgricIDaniel's pages have it: a 16:9 frame with the
- * Kentia Pools after as its poster, labelled as the clip still to record. Swap in a <video> once
- * the clip exists.
- */
-function Demo() {
-  return (
-    <section aria-labelledby={DEMO.id}>
-      <h2 id={DEMO.id} className="sr-only">
-        {DEMO.title}
-      </h2>
-      <figure className="relative m-0 aspect-video overflow-hidden rounded-md border-2 border-dashed border-action-primary bg-surface-dark shadow-block-s">
-        <Image
-          src={DEMO.poster.src}
-          alt={DEMO.poster.alt}
-          width={DEMO.poster.width}
-          height={DEMO.poster.height}
-          sizes="(min-width: 1024px) 55vw, 100vw"
-          className="h-full w-full object-cover object-top opacity-40"
-        />
-        <figcaption className="absolute inset-0 flex flex-col items-center justify-center gap-s p-l text-center">
-          <span
-            aria-hidden="true"
-            className="flex size-14 items-center justify-center rounded-circle bg-action-primary text-lead text-text-on-dark"
-          >
-            ▶
-          </span>
-          <span className="max-w-[440px] rounded-xs bg-surface-dark px-m py-xs text-body-sm font-strong text-text-on-dark">
-            {DEMO.placeholder}
-          </span>
-        </figcaption>
-      </figure>
-    </section>
   );
 }
 
@@ -387,7 +350,6 @@ function Body() {
     <section className="py-section" aria-label="About the plugin">
       <div className="site-shell grid items-start gap-2xl lg:grid-cols-[minmax(0,1fr)_minmax(0,0.5fr)] lg:gap-split">
         <div className="max-w-measure-wide min-w-0">
-          <Demo />
           <Steps />
           <Stats />
           <BodySection id="before-and-after" title="What does a redesign look like?">

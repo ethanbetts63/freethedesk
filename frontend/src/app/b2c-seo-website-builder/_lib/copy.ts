@@ -62,19 +62,6 @@ export const PANEL = {
   title: 'URL to local preview in ~20mins',
 } as const;
 
-/** The demo slot: a placeholder until the clip is recorded. The poster is the Kentia Pools after. */
-export const DEMO = {
-  id: 'demo',
-  title: 'Watch a run, start to finish',
-  placeholder: 'Demo clip to record: a run in the terminal, ending on the finished site',
-  poster: {
-    src: '/images/b2c-seo-website-builder/kentia-pools-after-desktop.webp',
-    alt: 'Kentia Pools, a made-up business, as the plugin rebuilt its home page',
-    width: 1200,
-    height: 844,
-  },
-} as const;
-
 /*
  * The animated scenes the owner chose on 2026-12-11 (redesigns/examples/scenes), each opening the
  * section it illustrates, as the plugin's README opens the same sections with them. SVGs served as
