@@ -31,6 +31,8 @@ export const PRIMARY_NAVIGATION = [
       { href: '/website-development', label: 'Website development' },
       { href: '/wordpress-web-design-perth', label: 'WordPress website redesign' },
       { href: '/tradie-web-design-perth', label: 'Tradie web design' },
+      // In the Websites menu too (owner, 2026-12-11).
+      { href: '/b2c-seo-website-builder', label: 'Claude plugin' },
     ],
   },
   { href: '/automation', label: 'Automation' },
@@ -50,7 +52,7 @@ export const FOOTER_NAVIGATION = [
   { href: '/dealers', label: 'Dealerships' },
   { href: '/licensing', label: 'Online licensing' },
   { href: '/guides', label: 'SEO & website guides' },
-  // In the footer alone, on every page (owner, 2026-12-09): a free tool, not a service to sell.
+  // A free tool, not a service to sell (owner, 2026-12-09); also in the Websites menu since 2026-12-11.
   { href: '/b2c-seo-website-builder', label: 'Website redesign plugin' },
   { href: '/affiliates', label: 'Affiliate program' },
   { href: '/contact', label: 'Contact' },
