@@ -151,7 +151,7 @@ export const FREE = {
 /*
  * What it reaches for, checked against the code on 2026-12-09:
  * - the site: template/scripts/capture/ (fetch, and headless Chrome through scripts/chrome.mjs);
- * - competitors, profiles and reviews: commands/new-site.md step 3-4 and commands/redesign.md step 9,
+ * - competitors, profiles and reviews: commands/build-new-site.md step 3-4 and commands/rebuild-site.md step 9,
  *   in a browser Claude Code can use (Claude in Chrome for the competitor searches);
  * - Openverse: template/scripts/stock.mjs, which no step runs yet (ROADMAP.md, "To decide");
  * - fonts: next/font/google in the template's layout, and template/scripts/wordmark.mjs with no logo;
@@ -193,8 +193,8 @@ export const PRIVACY = {
 } as const;
 
 /*
- * commands/preview.md (steps 1-11: it ends with the estimate and the offer to carry on),
- * commands/new-site.md (step 8: "Ask them to approve it or say what to change"), commands/redesign.md
+ * commands/preview-rebuild-site.md (steps 1-11: it ends with the estimate and the offer to carry on),
+ * commands/build-new-site.md (step 8: "Ask them to approve it or say what to change"), commands/rebuild-site.md
  * ("Carry on from a preview": the estimate again once the groups are chosen; the log at the finish).
  */
 export const FLOWS = {
@@ -204,16 +204,16 @@ export const FLOWS = {
   ways: [
     {
       name: 'Upgrade a site',
-      command: '/b2c-seo-website-builder:preview https://your-site.com',
+      command: '/b2c-seo-website-builder:preview-rebuild-site https://your-site.com',
       steps: [
         'Reads the site and builds its main pages.',
         'Stops with the preview and an estimate for the rest.',
-        "The redesign command builds the rest, keeping the preview's work.",
+        "The rebuild-site command builds the rest, keeping the preview's work.",
       ],
     },
     {
       name: 'Build from scratch',
-      command: '/b2c-seo-website-builder:new-site',
+      command: '/b2c-seo-website-builder:build-new-site',
       steps: [
         'Asks a few questions and finds three local competitors that rank, for you to approve.',
         'Stops with the preview, for you to approve or change.',
@@ -365,11 +365,11 @@ export const INSTALL = {
 
 /** The three commands to start from, as the README gives them. */
 export const STARTS = [
-  { name: 'Upgrade a site', command: '/b2c-seo-website-builder:preview https://your-site.com' },
-  { name: 'Build from scratch', command: '/b2c-seo-website-builder:new-site' },
+  { name: 'Upgrade a site', command: '/b2c-seo-website-builder:preview-rebuild-site https://your-site.com' },
+  { name: 'Build from scratch', command: '/b2c-seo-website-builder:build-new-site' },
   {
     name: 'Build the rest of a preview',
-    command: '/b2c-seo-website-builder:redesign /path/to/preview',
+    command: '/b2c-seo-website-builder:rebuild-site /path/to/preview',
   },
 ] as const;
 
