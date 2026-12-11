@@ -189,17 +189,40 @@ export const EXAMPLES = {
   ],
 } as const;
 
-/* The questions phrased the way people search them. */
+/*
+ * The questions phrased the way people search them. The first two answers are the owner's words
+ * (2026-12-11), the preview's 20 minutes and 12M tokens his figures. The next three were checked
+ * against the plugin that day: agents/plan.md ("Same addresses", "Nothing disappears"), the
+ * redirects in Cloudflare's format and LAUNCH.md (README, "What you get"); agents/fact-check.md and
+ * README's "How a run works" (the fact check is the full build's only, and a thin page's general
+ * explanation is not a claim); template/docs/capture.md ("What a page's scripts draw": Squarespace,
+ * Wix and Duda pages read in a hidden Chrome).
+ */
 export const FAQS: FaqItem[] = [
   {
     question: 'Will an AI website redesign rank better on Google?',
     answer:
-      "Nobody can promise that, and the plugin doesn't. Each change follows a check with its sources and a grade for its evidence. Your Search Console figures, before and after, are how you'll know.",
+      "Probably, but it can't be guaranteed. A lot goes into rankings beyond the website itself. The plugin makes the changes the evidence supports, each with its sources, and your Search Console figures before and after will tell you how much they helped.",
   },
   {
     question: 'How long does a website redesign take with Claude Code?',
     answer:
-      "A preview of a site's main pages takes about 20 minutes. Before the full build starts, it prints its own estimate of the tokens and time the rest will take.",
+      "Expect a preview to take about 20 minutes and around 12M tokens, mostly cache reads. The full build depends on the size of the site. When the preview stops, it estimates the full build's tokens and time from your site's page count and its own progress so far. Around 50 minutes is common.",
+  },
+  {
+    question: 'Will redesigning my website lose my Google rankings?',
+    answer:
+      "It's built not to, though nobody can promise rankings. Pages keep their addresses, a check fails any plan that loses a page, and every address that changes gets a redirect to its new page, ready to set up at your host when the site goes live.",
+  },
+  {
+    question: 'Does it make things up?',
+    answer:
+      "It's built not to. It writes from the business's own words, and the full build's fact check ties every claim on the new site back to the original. What it can't tie back is fixed or listed for the business to confirm. The preview has no fact check yet, and a thin page may get a general explanation of its subject, which promises nothing about the business.",
+  },
+  {
+    question: 'Does it work on WordPress, Wix or Squarespace sites?',
+    answer:
+      "Yes. It captures any public site from its address, whatever it's built on. Where a builder like Wix or Squarespace draws parts of a page with scripts, the capture reads that page in a hidden Chrome, as a visitor sees it. The new site is a Next.js project of its own, not a theme for the old platform.",
   },
   {
     question: 'How do I update a Claude Code plugin?',

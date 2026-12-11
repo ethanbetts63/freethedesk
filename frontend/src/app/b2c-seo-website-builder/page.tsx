@@ -54,8 +54,10 @@ export const metadata: Metadata = metadataFor(PATH);
 
 const outside = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
-const onDarkLinkClassName =
-  'inline-flex min-h-[var(--tap-min)] items-center gap-s border-b border-text-on-dark py-2xs text-body font-heavy text-text-on-dark sm:min-h-0';
+const supportLinkClassName = cn(
+  'inline-flex min-h-[var(--tap-min)] items-center gap-s border-b border-text-primary py-2xs text-body font-heavy text-text-primary sm:min-h-0',
+  focusRingClassName,
+);
 
 function BodySection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
@@ -261,7 +263,7 @@ function Questions() {
 /** The body: its sections beside the install panel. */
 function Body() {
   return (
-    <section className="pt-2xl pb-section" aria-label="About the plugin">
+    <section className="py-2xl" aria-label="About the plugin">
       <div className="site-shell grid items-start gap-2xl lg:grid-cols-[minmax(0,1fr)_minmax(0,0.5fr)] lg:gap-split">
         <div className="max-w-measure-wide min-w-0">
           <Steps />
@@ -352,12 +354,17 @@ function LeadExample() {
   );
 }
 
+/**
+ * The install band, the owner's choice of 2026-12-11 ("centred"): a pale tinted band, everything on
+ * one centred column: the heading and lead, the commands at the reading measure, and the needs and
+ * the bug note as quiet lines below a rule.
+ */
 function InstallBand() {
   return (
-    <section id="install" className="py-section" aria-labelledby="install-title">
+    <section id="install" className="pb-section" aria-labelledby="install-title">
       <div className="site-shell">
-        <div className="grid grid-cols-1 gap-xl rounded-md bg-surface-dark p-l text-text-on-dark sm:p-xl lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-2xl lg:p-2xl">
-          <div className="min-w-0">
+        <div className="rounded-md border border-border-default bg-surface-tint px-l py-2xl sm:px-xl">
+          <div className="mx-auto max-w-measure-wide text-center">
             <SectionHeader
               eyebrow="Install"
               title={INSTALL.title}
@@ -365,31 +372,15 @@ function InstallBand() {
               size="display-sm"
               titleBreak="always"
               titleId="install-title"
-              onDark
+              titleClassName="text-center"
+              eyebrowClassName="text-center"
             />
-            <p className="mt-ml mb-0 max-w-[440px] text-lead leading-[1.7] text-text-on-dark-muted">
+            <p className="mx-auto mt-ml mb-0 max-w-[440px] text-lead leading-[1.7] text-text-muted">
               {INSTALL.lead}
             </p>
-            <p className="mt-m mb-0 max-w-[440px] text-body leading-relaxed text-text-on-dark-muted">
-              <strong className="font-strong text-text-on-dark">You need</strong> {REQUIREMENTS}.
-            </p>
-            <div className="mt-xl border-t border-border-on-dark pt-l">
-              <h3 className="m-0 text-lead font-strong text-text-on-dark">{SUPPORT.title}</h3>
-              <p className="mt-xs mb-0 max-w-[440px] text-body leading-relaxed text-text-on-dark-muted">
-                {SUPPORT.body}
-              </p>
-              <div className="mt-l flex flex-wrap items-center gap-x-l gap-y-s">
-                <a className={onDarkLinkClassName} href={ISSUES_URL} {...outside}>
-                  Open an issue <span aria-hidden="true">↗</span>
-                </a>
-                <Link className={onDarkLinkClassName} href="/contact">
-                  Contact us <span aria-hidden="true">→</span>
-                </Link>
-              </div>
-            </div>
           </div>
 
-          <div className="min-w-0 rounded-md bg-surface-page p-m text-text-secondary sm:p-xl">
+          <div className="mx-auto mt-xl max-w-measure-wide">
             <Eyebrow size="sm" tone="muted">
               In Claude Code, run
             </Eyebrow>
@@ -399,18 +390,36 @@ function InstallBand() {
             <p className="mt-m mb-xs text-body-sm text-text-muted">Or the marketplace first:</p>
             <div className="flex flex-col gap-xs">
               {INSTALL_STEPS.map((command) => (
-                <CopyCommand key={command} command={command} />
+                <CopyCommand key={command} command={command} tone="light" />
               ))}
             </div>
 
-            <div className="mt-xl border-t border-border-default pt-l">
-              <Eyebrow size="sm" tone="muted">
+            <div className="mt-xl">
+              <Eyebrow size="sm" tone="brand">
                 Then start with
               </Eyebrow>
-              <h3 className="m-0 mt-m mb-xs text-body font-strong text-text-primary">
+              <h3 className="m-0 mt-2xs mb-xs text-body font-strong text-text-primary">
                 {STARTS.main.name}
               </h3>
               <CopyCommand command={STARTS.main.command} />
+            </div>
+          </div>
+
+          <div className="mx-auto mt-2xl flex max-w-measure-wide flex-col items-center gap-s border-t border-border-strong pt-l text-center">
+            <p className="mb-0 text-body leading-relaxed text-text-muted">
+              <strong className="font-strong text-text-primary">You need</strong> {REQUIREMENTS}.
+            </p>
+            <p className="m-0 text-body leading-relaxed text-text-muted">
+              <strong className="font-strong text-text-primary">{SUPPORT.title}</strong>{' '}
+              {SUPPORT.body}
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-x-l gap-y-s">
+              <a className={supportLinkClassName} href={ISSUES_URL} {...outside}>
+                Open an issue <span aria-hidden="true">↗</span>
+              </a>
+              <Link className={supportLinkClassName} href="/contact">
+                Contact us <span aria-hidden="true">→</span>
+              </Link>
             </div>
           </div>
         </div>
