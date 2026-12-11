@@ -12,6 +12,9 @@ type Node = {
   radius: number;
   tone: 'light' | 'dark';
   phase: number;
+  // Sign of the slow wobble on each axis, flipped when a wall bounce meets it pushing outward.
+  wobbleX: number;
+  wobbleY: number;
 };
 
 export type NetworkFieldColors = {
@@ -65,6 +68,8 @@ export function NetworkField({ colors = DEFAULT_NETWORK_COLORS }: { colors?: Net
       radius: index % 11 === 0 ? 4.2 : index % 4 === 0 ? 2.8 : 1.8,
       tone: index % 5 === 0 ? 'dark' : 'light',
       phase: Math.random() * Math.PI * 2,
+      wobbleX: 1,
+      wobbleY: 1,
     }));
   }, []);
 
@@ -108,6 +113,8 @@ export function NetworkField({ colors = DEFAULT_NETWORK_COLORS }: { colors?: Net
 
       const cursor = pointer.current;
       list.forEach((node) => {
+        let wobbleX = 0;
+        let wobbleY = 0;
         const pointerDistance = Math.hypot(node.x - cursor.x, node.y - cursor.y);
         if (cursor.active && pointerDistance < POINTER_RADIUS) {
           const clamped = Math.max(pointerDistance, EVENT_HORIZON);
@@ -130,25 +137,34 @@ export function NetworkField({ colors = DEFAULT_NETWORK_COLORS }: { colors?: Net
           node.y += node.vy;
           node.vx *= 0.996;
           node.vy *= 0.996;
-          node.vx += Math.sin(time * 0.00016 + node.phase) * 0.0008;
-          node.vy += Math.cos(time * 0.00014 + node.phase) * 0.0008;
+          wobbleX = Math.sin(time * 0.00016 + node.phase) * 0.0008 * node.wobbleX;
+          wobbleY = Math.cos(time * 0.00014 + node.phase) * 0.0008 * node.wobbleY;
+          node.vx += wobbleX;
+          node.vy += wobbleY;
         }
 
+        // A bounce mirrors the wobble as well as the velocity. Flipping only the velocity
+        // left the wobble pushing the node back into the wall for many seconds, which
+        // emptied a strip along each edge and piled nodes up just inside it.
         if (node.x < 0) {
           node.x = 0;
           node.vx = Math.abs(node.vx);
+          if (wobbleX < 0) node.wobbleX = -node.wobbleX;
         }
         if (node.x > width) {
           node.x = width;
           node.vx = -Math.abs(node.vx);
+          if (wobbleX > 0) node.wobbleX = -node.wobbleX;
         }
         if (node.y < 0) {
           node.y = 0;
           node.vy = Math.abs(node.vy);
+          if (wobbleY < 0) node.wobbleY = -node.wobbleY;
         }
         if (node.y > height) {
           node.y = height;
           node.vy = -Math.abs(node.vy);
+          if (wobbleY > 0) node.wobbleY = -node.wobbleY;
         }
 
         const pulse = reduceMotion ? 1 : 1 + Math.sin(time * 0.0015 + node.phase) * 0.16;
