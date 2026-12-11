@@ -39,7 +39,7 @@ export const REQUIREMENTS = 'Claude Code 2.1.275 or later, Node.js 22 or later, 
 export const HERO = {
   titleLines: ['b2c-seo-website-builder:'],
   accentTitle: 'a free Claude Code plugin',
-  lead: "Give it any website's URL or business idea and Claude Code redesigns it as a fast Next.js website. The same business and facts, rebuilt cohesively using tested components, optimized for SEO and UX, every change backed by a cited study. Built for easy deployment.",
+  lead: "Give Claude any website's URL or business idea and Claude Code redesigns it as a fast Next.js website. The same business and facts, rebuilt cohesively using tested components, optimized for SEO and UX, every change backed by a cited study. Built for easy deployment.",
   trustLine: 'Free and open source · MIT licence · Runs on your computer',
 } as const;
 
