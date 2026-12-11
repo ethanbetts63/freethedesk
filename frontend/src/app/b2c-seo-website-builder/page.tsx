@@ -27,6 +27,7 @@ import {
   INSTALL_STEPS,
   ISSUES_URL,
   LICENCE_URL,
+  OPENER,
   PANEL,
   PRINCIPLES,
   REPO_URL,
@@ -46,10 +47,12 @@ export const metadata: Metadata = metadataFor(PATH);
  * Laid out after AgricIDaniel's tool pages (owner, 2026-12-11): the hero with the install; then,
  * beside a sticky install panel, the install and first run in two steps, one before and after, the
  * plugin's five beliefs, the evidence and the questions phrased as searches; then the install band.
- * Three animated scenes: the terminal opens the install; the agents close the beliefs and the
- * evidence closes the evidence, after all their text (owner, 2026-12-11); the before and after opens
- * with its own images. The words and their sources are in `_lib/copy.ts`. Free, so nothing here is
- * for sale: no prices, no call-back form and no rating badge.
+ * The body opens with the plugin README's opener, word for word, under its own scene (owner,
+ * 2026-12-12). Four animated scenes: the opener's opens it; the terminal opens the install; the
+ * agents close the beliefs and the evidence closes the evidence, after all their text (owner,
+ * 2026-12-11); the before and after opens with its own images. The words and their sources are in
+ * `_lib/copy.ts`. Free, so nothing here is for sale: no prices, no call-back form and no rating
+ * badge.
  */
 
 const outside = { target: '_blank', rel: 'noopener noreferrer' } as const;
@@ -178,6 +181,43 @@ function Steps() {
   );
 }
 
+/** Text with the README's inline code (a pair of backticks) drawn as code. */
+function WithCode({ text }: { text: string }) {
+  return text
+    .split('`')
+    .map((part, index) =>
+      index % 2 === 1 ? (
+        <code key={part} className="font-mono text-text-primary">
+          {part}
+        </code>
+      ) : (
+        part
+      ),
+    );
+}
+
+/** The plugin README's opener, word for word: its scene, what it is and what it does. */
+function Opener() {
+  return (
+    <BodySection id={OPENER.id} title={OPENER.title}>
+      <Scene scene={SCENES.opener} />
+      <BodyText>{OPENER.paragraph}</BodyText>
+      <div>
+        <BodyText>{OPENER.listLead}</BodyText>
+        <ul className="m-0 mt-s flex list-disc flex-col gap-xs pl-l text-body leading-[1.75] text-text-secondary marker:text-action-primary">
+          {OPENER.items.map(([label, text]) => (
+            <li key={label}>
+              <strong className="font-strong text-text-primary">{label}</strong>{' '}
+              <WithCode text={text} />
+            </li>
+          ))}
+        </ul>
+      </div>
+      <BodyText>{OPENER.closing}</BodyText>
+    </BodySection>
+  );
+}
+
 /** The plugin's five beliefs, numbered and closed by the team scene: the owner's philosophy. */
 function Principles() {
   return (
@@ -271,6 +311,7 @@ function Body() {
     <section className="py-2xl" aria-label="About the plugin">
       <div className="site-shell grid items-start gap-2xl lg:grid-cols-[minmax(0,1fr)_minmax(0,0.5fr)] lg:gap-split">
         <div className="max-w-measure-wide min-w-0">
+          <Opener />
           <Steps />
           <BodySection id={BEFORE_AFTER.id} title={BEFORE_AFTER.title}>
             <BodyText>{BEFORE_AFTER.lead}</BodyText>

@@ -65,10 +65,52 @@ export const SCENES = {
     src: `${SCENE_DIR}/03-team.svg`,
     alt: 'Animated scene: six agents, photos, reviews, plan, write, build and fact-check, each fill in their part of a site wireframe in turn: the photos, the five-star reviews word for word, the site map and redirects, the pages written from the business’s own words, the build at phone and desktop widths, and every claim tied back.',
   },
+  opener: {
+    src: `${SCENE_DIR}/14b-opener-journey-ranked.svg`,
+    alt: 'Animated scene: a customer searches for a plumber, scrolls past five competitors to the old site’s vague result and leaves at its popup; after the rebuild, the new result is first and the visit ends in a call.',
+  },
   evidence: {
     src: `${SCENE_DIR}/10-evidence.svg`,
     alt: 'Animated scene: a page is built block by block, and as each block lands a citation tag from a stack of study cards pins to it: clear labels, a call button up top, real reviews, plain service names, hours and area, and contact on every page. Six blocks, six sources pinned.',
   },
+} as const;
+
+/*
+ * The plugin README's opener, word for word (owner, 2026-12-12): its 14b scene, the paragraph, the
+ * six things it does on every page and the count line. The nav links and badges stay README-only.
+ * A pair of backticks marks code, as in the README.
+ */
+export const OPENER = {
+  id: 'what-it-does',
+  title: 'What does it do?',
+  paragraph:
+    "b2c-seo-website-builder is a free Claude Code plugin. Input any website's URL or business idea and Claude Code builds an SEO and UX optimized website. The same business and facts, rebuilt cohesively using tested components. Every change is backed by a cited study.",
+  listLead: 'It does what a good web designer and SEO would, on every page:',
+  items: [
+    [
+      'Search.',
+      'A page for each service, titled and headed in the words people search, with clean addresses, a working sitemap and business markup.',
+    ],
+    [
+      'Customers.',
+      "The call, booking or enquiry on a phone's first screen, short forms, clear buttons, prices where they can be shown, and real reviews linked to their source.",
+    ],
+    [
+      'Phones and speed.',
+      'Pages that fit a phone, with tap targets big enough for thumbs, images that load lazily, and Core Web Vitals checked.',
+    ],
+    [
+      'Local search.',
+      'The same name, address and phone everywhere, the service area set, and the street address on the site where customers can visit.',
+    ],
+    ['AI search.', 'AI crawlers allowed, facts AI tools can read correctly, and an `llms.txt`.'],
+    [
+      'Facts.',
+      "Every claim on the new site tied back to the business's own words by the full build's fact check.",
+    ],
+  ],
+  closing:
+    'And much more. Its 8 specialist agents base their decisions on 104 checks that cite 339 sources.',
 } as const;
 
 /*
