@@ -239,7 +239,7 @@ export const STATIC_PAGES = {
   '/b2c-seo-website-builder': {
     updated: '2026-12-11',
     label: 'Website redesign plugin',
-    title: 'SEO Website Redesign: Free Claude Code Plugin',
+    title: 'b2c-seo-website-builder: Free Claude Code Plugin for SEO Website Redesigns',
     description:
       'A free, open-source Claude Code plugin that rebuilds a website in React from its address, with every SEO and UX change backed by a cited study.',
   },
