@@ -237,7 +237,7 @@ export const STATIC_PAGES = {
   // The open-source Claude Code plugin (owner, 2026-12-09). Free, so no `service`: its own
   // SoftwareApplication node is emitted by the page. At the plugin's own name since 2026-12-11.
   '/b2c-seo-website-builder': {
-    updated: '2026-12-11',
+    updated: '2026-12-12',
     label: 'Website redesign plugin',
     title: 'b2c-seo-website-builder: Free Claude Code Plugin for SEO Website Redesigns',
     description:

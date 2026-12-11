@@ -106,7 +106,7 @@ export const EVIDENCE = {
   title: 'How does it decide what to change?',
   paragraphs: [
     "Every one of the plugin's 104 checks cites its sources, 339 links in all. Half of the checks cite a page of Google's own, and the other sources include published split tests, local search research and usability studies. Each check is graded high, medium or low by the strength of its evidence.",
-    'A grade is a label, not a promise. Many of the strongest studies were run on large sites, so the plan names the checks each page rests on, and you can look any choice up.',
+    'Grades describe the evidence, not your results. The plan names the checks behind each page, so any choice can be traced back to its source.',
   ],
 } as const;
 
@@ -190,8 +190,9 @@ export const EXAMPLES = {
 } as const;
 
 /*
- * The questions phrased the way people search them. The first two answers are the owner's words
- * (2026-12-11), the preview's 20 minutes and 12M tokens his figures. The next three were checked
+ * The questions phrased the way people search them. The rankings and timing answers are the owner's
+ * words (2026-12-11), the preview's 20 minutes and 12M tokens his figures; the rankings question
+ * sits second-last (owner, 2026-12-12). The three after timing were checked
  * against the plugin that day: agents/plan.md ("Same addresses", "Nothing disappears"), the
  * redirects in Cloudflare's format and LAUNCH.md (README, "What you get"); agents/fact-check.md and
  * README's "How a run works" (the fact check is the full build's only, and a thin page's general
@@ -199,11 +200,6 @@ export const EXAMPLES = {
  * Wix and Duda pages read in a hidden Chrome).
  */
 export const FAQS: FaqItem[] = [
-  {
-    question: 'Will an AI website redesign rank better on Google?',
-    answer:
-      "Probably, but it can't be guaranteed. A lot goes into rankings beyond the website itself. The plugin makes the changes the evidence supports, each with its sources, and your Search Console figures before and after will tell you how much they helped.",
-  },
   {
     question: 'How long does a website redesign take with Claude Code?',
     answer:
@@ -228,6 +224,11 @@ export const FAQS: FaqItem[] = [
     question: 'How do I update a Claude Code plugin?',
     answer:
       'Turn on auto-update for its marketplace in /plugin, or run /plugin marketplace update b2c-seo-website-builder, then /reload-plugins.',
+  },
+  {
+    question: 'Will an AI website redesign rank better on Google?',
+    answer:
+      "Probably, but it can't be guaranteed. A lot goes into rankings beyond the website itself. The plugin makes the changes the evidence supports, each with its sources, and your Search Console figures before and after will tell you how much they helped.",
   },
   {
     question: 'Who makes b2c-seo-website-builder?',
@@ -272,7 +273,7 @@ export const PRINCIPLES = {
     ],
     [
       'The fundamentals are enough.',
-      "Google wants sites that are clear and useful, and it has spent years getting better at telling the difference. Clear means a page for each service, in the words people search. Useful means the answer, the price and the phone number are easy to find. Get that right and there's nothing left to hack.",
+      "Google wants sites that are clear and useful, and it has spent years getting better at telling the difference. Clear means a page for each service, in the words people search. Useful means the answer, the price and the phone number are easy to find.",
     ],
     [
       'In business, boring is better.',
