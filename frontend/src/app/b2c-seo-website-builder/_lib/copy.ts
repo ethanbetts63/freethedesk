@@ -267,7 +267,7 @@ export const FAQS: FaqItem[] = [
   {
     question: 'How do I update a Claude Code plugin?',
     answer:
-      'Turn on auto-update for its marketplace in /plugin, or run /plugin marketplace update b2c-seo-website-builder, then /reload-plugins.',
+      'Turn on auto-update for its marketplace in /plugin, or select the marketplace there and choose Update marketplace, then run /reload-plugins.',
   },
   {
     question: 'Will an AI website redesign rank better on Google?',
