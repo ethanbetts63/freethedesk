@@ -17,6 +17,7 @@ import { cn } from '@/lib/utils';
 import { CopyCommand } from './_components/CopyCommand';
 import {
   ABOUT,
+  BEFORE_AFTER,
   CATALOGUE_URL,
   EVIDENCE,
   EXAMPLES,
@@ -47,9 +48,9 @@ export const metadata: Metadata = metadataFor(PATH);
  * Laid out after AgricIDaniel's tool pages (owner, 2026-12-11): the hero with the install; then,
  * beside a sticky install panel, how a run works, the install and first run in two steps,
  * one before and after, the plugin's five beliefs, the evidence, the questions phrased as searches,
- * and a plain "About" paragraph; then the install band. Four animated scenes open their sections
- * as in the README: the agents how a run works, the terminal the install, the photos the before and
- * after, and the evidence the evidence. The words and their
+ * and a plain "About" paragraph; then the install band. Three animated scenes open their sections
+ * as in the README: the agents how a run works, the terminal the install, and the evidence the
+ * evidence; the before and after opens with its own images. The words and their
  * sources are in `_lib/copy.ts`. Free, so nothing here is for sale: no prices, no call-back form and
  * no rating badge.
  */
@@ -294,8 +295,7 @@ function Body() {
         <div className="max-w-measure-wide min-w-0">
           <HowItWorks />
           <Steps />
-          <BodySection id="before-and-after" title="What does a redesign look like?">
-            <Scene scene={SCENES.photos} />
+          <BodySection id={BEFORE_AFTER.id} title={BEFORE_AFTER.title}>
             <LeadExample />
           </BodySection>
           <Principles />

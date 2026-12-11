@@ -64,10 +64,6 @@ export const SCENES = {
     src: `${SCENE_DIR}/03-team.svg`,
     alt: 'Animated scene: six agents, photos, reviews, plan, write, build and fact-check, each fill in their part of a site wireframe in turn: the photos, the five-star reviews word for word, the site map and redirects, the pages written from the business’s own words, the build at phone and desktop widths, and every claim tied back.',
   },
-  photos: {
-    src: `${SCENE_DIR}/09-photos.svg`,
-    alt: 'Animated scene: a camera character looks at each of a made-up plumber’s old photos in turn, keeps the sharp team photo and a real job, skips the logo, a stock photo and a blurry one, and places the best as the new page’s hero photo.',
-  },
   evidence: {
     src: `${SCENE_DIR}/10-evidence.svg`,
     alt: 'Animated scene: a page is built block by block, and as each block lands a citation tag from a stack of study cards pins to it: clear labels, a call button up top, real reviews, plain service names, hours and area, and contact on every page. Six blocks, six sources pinned.',
@@ -141,6 +137,12 @@ export const ABOUT = {
   id: 'about',
   title: 'About b2c-seo-website-builder',
   text: "b2c-seo-website-builder is a free, open source Claude Code plugin for SEO website redesign. Give it a website's address and it captures the site, plans a new one and builds it on your computer as a Next.js, React, Tailwind and TypeScript project, with every SEO and UX change following a sourced check from a catalogue of 104. For a business with no site, it works as a website builder that starts from the owner's answers. It is not a website cloner: it keeps the business's content and facts and rebuilds the rest. It is made for service businesses first, MIT licensed, by FreeTheDesk, a web and SEO studio in Perth, Western Australia.",
+} as const;
+
+/** The before and after's heading, the owner's words on 2026-12-11. */
+export const BEFORE_AFTER = {
+  id: 'before-and-after',
+  title: 'Want to click through a live before and after?',
 } as const;
 
 /** Where the examples are hosted: the after at `<slug>/`, the before at `<slug>-before/`. */
