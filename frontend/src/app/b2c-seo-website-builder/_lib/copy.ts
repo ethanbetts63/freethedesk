@@ -267,8 +267,6 @@ function shots(slug: string, side: 'before' | 'after', name: string) {
   const path = side === 'before' ? `${slug}-before` : slug;
   return {
     href: `${PREVIEWS}/${path}/`,
-    /** The befores are not live yet (owner, 2026-12-11): no link to them until they are. */
-    linked: side === 'after',
     url: `previews.freethedesk.com.au/${path}`,
     desktop: {
       src: `/images/b2c-seo-website-builder/${slug}-${side}-desktop.webp`,
@@ -292,9 +290,6 @@ function shots(slug: string, side: 'before' | 'after', name: string) {
  */
 export const EXAMPLES = {
   id: 'examples',
-  title: 'Three old sites,',
-  accentTitle: 'redesigned',
-  lead: "Three made-up businesses, each with a dated website of the kind the plugin is for. The before is the old site; the after is the plugin's redesign of it: the same business, the same facts.",
   items: [
     {
       name: 'Gaffer Locksmiths',

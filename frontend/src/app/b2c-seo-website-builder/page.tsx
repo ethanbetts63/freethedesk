@@ -312,11 +312,9 @@ function ExampleSide({
           }
         />
       </div>
-      {side.linked ? (
-        <a className={cn(secondaryLinkClassName, 'mt-m')} href={side.href} {...outside}>
-          Open the {label.toLowerCase()} <span aria-hidden="true">↗</span>
-        </a>
-      ) : null}
+      <a className={cn(secondaryLinkClassName, 'mt-m')} href={side.href} {...outside}>
+        Open the {label.toLowerCase()} <span aria-hidden="true">↗</span>
+      </a>
     </div>
   );
 }
@@ -327,25 +325,9 @@ function ExampleSide({
  */
 function Examples() {
   return (
-    <section
-      id={EXAMPLES.id}
-      className="bg-surface-tint py-section"
-      aria-labelledby={`${EXAMPLES.id}-title`}
-    >
+    <section id={EXAMPLES.id} className="bg-surface-page py-section" aria-label="Examples">
       <div className="site-shell">
-        <div className="max-w-[860px]">
-          <SectionHeader
-            eyebrow="Examples"
-            title={EXAMPLES.title}
-            accentTitle={EXAMPLES.accentTitle}
-            size="display-md"
-            titleId={`${EXAMPLES.id}-title`}
-          />
-          <p className="mt-l mb-0 max-w-[720px] text-lead leading-[1.75] text-text-muted">
-            {EXAMPLES.lead}
-          </p>
-        </div>
-        <div className="mt-2xl flex flex-col gap-3xl">
+        <div className="flex flex-col gap-3xl">
           {EXAMPLES.items.map((item) => (
             <article key={item.name} aria-label={item.name}>
               <h3 className="m-0 text-title-sm leading-tight font-strong tracking-[-0.035em] text-text-primary">
