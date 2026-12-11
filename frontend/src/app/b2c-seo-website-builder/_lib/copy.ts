@@ -71,29 +71,6 @@ export const SCENES = {
 } as const;
 
 /*
- * The first section, the owner's call on 2026-12-11: what a run does, opened by the team scene. From
- * README.md, "How a run works" (the stages, the look at phone and desktop width, the hand-over that
- * opens the site, the fact check in the full build only) and agents/photos.md and agents/reviews.md.
- */
-export const HOW = {
-  id: 'how-it-works',
-  title: 'How does it work?',
-  lead: 'A run makes a project folder on your computer and works through it in steps, each with its own agent.',
-  items: [
-    ['Capture', "Saves every page's words, images and documents, and finds the logo."],
-    ['Photos', 'Looks at each image once and notes what it is fit for.'],
-    ['Reviews', "Keeps the business's five-star Google reviews, word for word."],
-    ['Plan', 'Decides the pages, the addresses and redirects, and where every form ends up.'],
-    ['Write', "Writes the pages from the business's own words."],
-    [
-      'Build',
-      'Builds the site, runs the checks, then looks at it at phone and desktop width and fixes what it sees.',
-    ],
-  ],
-  end: "Then it opens the preview in your browser. The full build adds a fact check that ties every claim to the original's words.",
-} as const;
-
-/*
  * commands/rebuild-site.md: with no address it asks the questions; the preview builds the main pages (the preview page cap, 10 by default) and
  * serves them on the person's machine; "Carry on from a preview" keeps the preview's work and fact-
  * checks every page. About 20 minutes is the owner's figure.
@@ -133,16 +110,15 @@ export const EVIDENCE = {
   ],
 } as const;
 
-export const ABOUT = {
-  id: 'about',
-  title: 'About b2c-seo-website-builder',
-  text: "b2c-seo-website-builder is a free, open source Claude Code plugin for SEO website redesign. Give it a website's address and it captures the site, plans a new one and builds it on your computer as a Next.js, React, Tailwind and TypeScript project, with every SEO and UX change following a sourced check from a catalogue of 104. For a business with no site, it works as a website builder that starts from the owner's answers. It is not a website cloner: it keeps the business's content and facts and rebuilds the rest. It is made for service businesses first, MIT licensed, by FreeTheDesk, a web and SEO studio in Perth, Western Australia.",
-} as const;
-
-/** The before and after's heading, the owner's words on 2026-12-11. */
+/**
+ * The before and after's heading, the owner's words on 2026-12-11, and its lead. The disclosure is
+ * the previews' own banner: "Kentia Pools is a made-up business, shown as a demonstration. Its
+ * reviews are samples."
+ */
 export const BEFORE_AFTER = {
   id: 'before-and-after',
   title: 'Want to click through a live before and after?',
+  lead: 'Both sites are live: open the before and the after below and click around. Kentia Pools is a made-up business, shown as a demonstration, and its reviews are samples.',
 } as const;
 
 /** Where the examples are hosted: the after at `<slug>/`, the before at `<slug>-before/`. */

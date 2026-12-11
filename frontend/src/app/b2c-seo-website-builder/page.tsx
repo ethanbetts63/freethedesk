@@ -16,14 +16,12 @@ import { cn } from '@/lib/utils';
 
 import { CopyCommand } from './_components/CopyCommand';
 import {
-  ABOUT,
   BEFORE_AFTER,
   CATALOGUE_URL,
   EVIDENCE,
   EXAMPLES,
   FAQS,
   HERO,
-  HOW,
   INSTALL,
   INSTALL_COMMAND,
   INSTALL_STEPS,
@@ -46,11 +44,10 @@ export const metadata: Metadata = metadataFor(PATH);
 
 /*
  * Laid out after AgricIDaniel's tool pages (owner, 2026-12-11): the hero with the install; then,
- * beside a sticky install panel, how a run works, the install and first run in two steps,
- * one before and after, the plugin's five beliefs, the evidence, the questions phrased as searches,
- * and a plain "About" paragraph; then the install band. Three animated scenes open their sections
- * as in the README: the agents how a run works, the terminal the install, and the evidence the
- * evidence; the before and after opens with its own images. The words and their
+ * beside a sticky install panel, the install and first run in two steps, one before and after, the
+ * plugin's five beliefs, the evidence and the questions phrased as searches; then the install band.
+ * Three animated scenes open their sections: the terminal the install, the agents the beliefs, and
+ * the evidence the evidence; the before and after opens with its own images. The words and their
  * sources are in `_lib/copy.ts`. Free, so nothing here is for sale: no prices, no call-back form and
  * no rating badge.
  */
@@ -174,10 +171,11 @@ function Steps() {
   );
 }
 
-/** The plugin's five beliefs, numbered: the owner's philosophy, said plainly. */
+/** The plugin's five beliefs, numbered and opened by the team scene: the owner's philosophy. */
 function Principles() {
   return (
     <BodySection id={PRINCIPLES.id} title={PRINCIPLES.title}>
+      <Scene scene={SCENES.team} />
       <ol className="m-0 flex list-none flex-col p-0">
         {PRINCIPLES.items.map(([belief, detail], index) => (
           <li
@@ -260,48 +258,20 @@ function Questions() {
   );
 }
 
-/** What a run does, first: the team scene, then its steps in order. */
-function HowItWorks() {
-  return (
-    <BodySection id={HOW.id} title={HOW.title}>
-      <Scene scene={SCENES.team} />
-      <BodyText>{HOW.lead}</BodyText>
-      <ol className="m-0 flex list-none flex-col gap-xs p-0">
-        {HOW.items.map(([step, text]) => (
-          <li key={step} className="text-body leading-relaxed text-text-secondary">
-            <strong className="font-strong text-text-primary">{step}.</strong> {text}
-          </li>
-        ))}
-      </ol>
-      <BodyText>{HOW.end}</BodyText>
-    </BodySection>
-  );
-}
-
-/** The plain summary at the foot of the body, in the words people search for the plugin by. */
-function About() {
-  return (
-    <BodySection id={ABOUT.id} title={ABOUT.title}>
-      <BodyText>{ABOUT.text}</BodyText>
-    </BodySection>
-  );
-}
-
 /** The body: its sections beside the install panel. */
 function Body() {
   return (
     <section className="py-section" aria-label="About the plugin">
       <div className="site-shell grid items-start gap-2xl lg:grid-cols-[minmax(0,1fr)_minmax(0,0.5fr)] lg:gap-split">
         <div className="max-w-measure-wide min-w-0">
-          <HowItWorks />
           <Steps />
           <BodySection id={BEFORE_AFTER.id} title={BEFORE_AFTER.title}>
+            <BodyText>{BEFORE_AFTER.lead}</BodyText>
             <LeadExample />
           </BodySection>
           <Principles />
           <Evidence />
           <Questions />
-          <About />
         </div>
 
         <aside
