@@ -3,7 +3,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
-import { CtaButton } from '@/components/CtaButton';
 import Eyebrow from '@/components/common/eyebrow';
 import { Hero, secondaryLinkClassName } from '@/components/marketing/Hero';
 import { PageSchema } from '@/components/PageSchema';
@@ -24,9 +23,7 @@ import {
   EVIDENCE,
   EXAMPLES,
   FAQS,
-  FINAL_CTA,
   HERO,
-  HERO_INSTALL_ID,
   INSTALL,
   INSTALL_COMMAND,
   INSTALL_STEPS,
@@ -51,9 +48,9 @@ export const metadata: Metadata = metadataFor(PATH);
  * Laid out after AgricIDaniel's tool pages (owner, 2026-12-11): the hero with the install; then,
  * beside a sticky install panel, a demo, the install and first run in three steps, the numbers,
  * one before and after, the plugin's five beliefs, the evidence, the questions phrased as searches,
- * a last call back up to the install and a plain "About" paragraph; then the install band. The
- * words and their sources are in `_lib/copy.ts`. Free, so nothing here is for sale: no prices, no
- * call-back form and no rating badge.
+ * and a plain "About" paragraph; then the install band. The words and their sources are in
+ * `_lib/copy.ts`. Free, so nothing here is for sale: no prices, no call-back form and no rating
+ * badge.
  */
 
 const outside = { target: '_blank', rel: 'noopener noreferrer' } as const;
@@ -107,13 +104,10 @@ function InstallPanel() {
   );
 }
 
-/** The hero's install, with the anchor the closing call to action scrolls back to. */
+/** The install command under the hero's lead, where a developer tool's page puts it. */
 function HeroInstall() {
   return (
-    <div
-      id={HERO_INSTALL_ID}
-      className="flex scroll-mt-[calc(var(--header-height-lg)+var(--space-l))] flex-col gap-xs"
-    >
+    <div className="flex flex-col gap-xs">
       <Eyebrow size="sm" tone="muted">
         Install in Claude Code
       </Eyebrow>
@@ -199,6 +193,23 @@ function StepNumber({ n }: { n: number }) {
   );
 }
 
+/** The commands that skip the start's questions, for a reader who knows what they want. */
+function Shortcuts({ className }: { className?: string }) {
+  return (
+    <div className={cn('border-l-2 border-border-strong pl-m', className)}>
+      <h3 className="m-0 text-body font-strong text-text-primary">{STEPS.shortcuts.title}</h3>
+      <ul className="m-0 mt-s flex list-none flex-col gap-s p-0">
+        {STEPS.shortcuts.items.map(([name, command]) => (
+          <li key={command}>
+            <p className="m-0 mb-2xs text-body-sm text-text-muted">{name}</p>
+            <CopyCommand command={command} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function Steps() {
   return (
     <BodySection id={STEPS.id} title={STEPS.title}>
@@ -208,14 +219,19 @@ function Steps() {
             <StepNumber n={index + 1} />
             <div className="min-w-0 flex-1 pt-3xs">
               <h3 className="m-0 text-lead font-strong text-text-primary">{step.title}</h3>
-              <p className="mt-2xs mb-s text-body leading-relaxed text-text-secondary">
+              <p className="mt-2xs mb-0 text-body leading-relaxed text-text-secondary">
                 {step.text}
               </p>
-              <CopyCommand command={step.command} />
+              {'command' in step ? (
+                <div className="mt-s">
+                  <CopyCommand command={step.command} />
+                </div>
+              ) : null}
             </div>
           </li>
         ))}
       </ol>
+      <Shortcuts />
     </BodySection>
   );
 }
@@ -332,25 +348,12 @@ function Questions() {
   );
 }
 
-/** The closing call to action, back up to the hero's install command, then the summary paragraph. */
-function Closing() {
+/** The plain summary at the foot of the body, in the words people search for the plugin by. */
+function About() {
   return (
-    <>
-      <div className="mt-2xl rounded-md bg-surface-dark p-l text-text-on-dark sm:p-xl">
-        <p className="m-0 text-title-sm leading-tight font-strong tracking-[-0.035em] text-text-on-dark">
-          {FINAL_CTA.title}
-        </p>
-        <p className="mt-xs mb-l text-body leading-relaxed text-text-on-dark-muted">
-          {FINAL_CTA.text}
-        </p>
-        <CtaButton href={`#${HERO_INSTALL_ID}`} direction="up" appearance="light">
-          {FINAL_CTA.button}
-        </CtaButton>
-      </div>
-      <BodySection id={ABOUT.id} title={ABOUT.title}>
-        <BodyText>{ABOUT.text}</BodyText>
-      </BodySection>
-    </>
+    <BodySection id={ABOUT.id} title={ABOUT.title}>
+      <BodyText>{ABOUT.text}</BodyText>
+    </BodySection>
   );
 }
 
@@ -369,7 +372,7 @@ function Body() {
           <Principles />
           <Evidence />
           <Questions />
-          <Closing />
+          <About />
         </div>
 
         <aside
@@ -504,16 +507,11 @@ function InstallBand() {
               <Eyebrow size="sm" tone="muted">
                 Then start with
               </Eyebrow>
-              <ul className="m-0 mt-m flex list-none flex-col gap-m p-0">
-                {STARTS.map((start) => (
-                  <li key={start.name}>
-                    <h3 className="m-0 mb-xs text-body font-strong text-text-primary">
-                      {start.name}
-                    </h3>
-                    <CopyCommand command={start.command} />
-                  </li>
-                ))}
-              </ul>
+              <h3 className="m-0 mt-m mb-xs text-body font-strong text-text-primary">
+                {STARTS.main.name}
+              </h3>
+              <CopyCommand command={STARTS.main.command} />
+              <Shortcuts className="mt-l" />
             </div>
           </div>
         </div>

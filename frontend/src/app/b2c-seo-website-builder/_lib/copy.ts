@@ -25,6 +25,13 @@ export const COMMANDS = {
   newSite: '/b2c-seo-website-builder:build-new-site',
 } as const;
 
+/**
+ * The command to start with: on its own it asks whether there is a site to improve, then its
+ * address and whether to stop at a preview, or with no site goes to the new-site build
+ * (commands/rebuild-site.md, "Neither"). The others skip those questions.
+ */
+export const START_RUN = COMMANDS.redesign;
+
 /** The commands as a reader pastes them, with an example address and folder. */
 export const PREVIEW_RUN = `${COMMANDS.preview} https://your-site.com`;
 export const REDESIGN_RUN = `${COMMANDS.redesign} /path/to/preview-folder`;
@@ -55,9 +62,6 @@ export const PANEL = {
   title: 'URL to local preview in ~20mins',
 } as const;
 
-/** The anchor on the hero's install command, where the closing call to action scrolls. */
-export const HERO_INSTALL_ID = 'install-command';
-
 /** The demo slot: a placeholder until the clip is recorded. The poster is the Kentia Pools after. */
 export const DEMO = {
   id: 'demo',
@@ -72,7 +76,7 @@ export const DEMO = {
 } as const;
 
 /*
- * commands/rebuild-site.md: the preview builds the main pages (the preview page cap, 10 by default) and
+ * commands/rebuild-site.md: with no address it asks the questions; the preview builds the main pages (the preview page cap, 10 by default) and
  * serves them on the person's machine; "Carry on from a preview" keeps the preview's work and fact-
  * checks every page. About 20 minutes is the owner's figure.
  */
@@ -82,16 +86,23 @@ export const STEPS = {
   items: [
     { title: 'Install', text: 'One line in Claude Code.', command: INSTALL_COMMAND },
     {
-      title: 'Preview a site',
-      text: "Give it a site's address. In about 20 minutes its main pages, up to 10, run on your own computer.",
-      command: PREVIEW_RUN,
+      title: 'Start it',
+      text: 'Run the one command. It asks whether you have a site to improve and takes you down the right path: a redesign from its address, or a new site from a few questions.',
+      command: START_RUN,
     },
     {
-      title: 'Build the rest',
-      text: "Give it the preview's folder. It writes the other pages and fact-checks every page against the original.",
-      command: REDESIGN_RUN,
+      title: 'Look at the preview',
+      text: "It builds the main pages and stops, so you can look before more is spent. It ends with an estimate for the rest, and the one line that builds it.",
     },
   ],
+  shortcuts: {
+    title: 'Know what you want? Skip the questions',
+    items: [
+      ['A preview of a site you have', PREVIEW_RUN],
+      ['A new site, for a business with none', NEW_SITE_RUN],
+      ['The rest of a preview, from its folder', REDESIGN_RUN],
+    ],
+  },
 } as const;
 
 /* references/catalogue.json counted 2026-12-11; the preview's time is the owner's figure; LICENSE. */
@@ -130,12 +141,6 @@ export const EVIDENCE = {
       '    https://developers.google.com/search/docs/appearance/title-link',
     ],
   },
-} as const;
-
-export const FINAL_CTA = {
-  title: 'Try it on a site you know.',
-  text: 'One line installs it. One more starts a preview.',
-  button: 'Copy the install command',
 } as const;
 
 export const ABOUT = {
@@ -247,11 +252,10 @@ export const INSTALL = {
   lead: 'Run the one line in Claude Code, or add the marketplace first.',
 } as const;
 
-export const STARTS = [
-  { name: 'Upgrade a site', command: PREVIEW_RUN },
-  { name: 'Build from scratch', command: NEW_SITE_RUN },
-  { name: 'Build the rest of a preview', command: REDESIGN_RUN },
-] as const;
+/** The install band's start: the one command; the shortcuts under it are the steps' own. */
+export const STARTS = {
+  main: { name: 'Start here: it asks what you need', command: START_RUN },
+} as const;
 
 export const SUPPORT = {
   title: 'Found a bug?',
