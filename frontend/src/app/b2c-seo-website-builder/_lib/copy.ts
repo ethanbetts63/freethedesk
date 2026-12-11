@@ -202,11 +202,6 @@ export const FAQS: FaqItem[] = [
       "A preview of a site's main pages takes about 20 minutes. Before the full build starts, it prints its own estimate of the tokens and time the rest will take.",
   },
   {
-    question: 'Can Claude Code clone a website?',
-    answer:
-      'Not with this plugin. A cloner copies a site as it is, problems included. This keeps the content and the facts and changes the rest.',
-  },
-  {
     question: 'How do I update a Claude Code plugin?',
     answer:
       'Turn on auto-update for its marketplace in /plugin, or run /plugin marketplace update b2c-seo-website-builder, then /reload-plugins.',
@@ -246,23 +241,23 @@ export const PRINCIPLES = {
   items: [
     [
       'There are no SEO secrets.',
-      "Google publishes its Search documentation, and SEO firms have published studies for years. Every one of the plugin's 104 checks cites its sources.",
+      "What works is already public. Google's own Search documentation sets the rules, and published studies and split tests measure much of the rest: from SearchPilot, Semrush and Ahrefs on search, Nielsen Norman Group and Baymard on usability, and peer-reviewed papers. Each of the 104 checks links to its sources.",
     ],
     [
-      'A website does two things.',
-      'It gets the click from a search, then turns the click into a customer. Each page is built for both: a page per service in the words people search, and the call, the booking and the enquiry always in reach.',
+      'A website has two jobs.',
+      'Get the click from a search, then turn it into a customer. Most small business sites manage one at best: a page Google never shows, or traffic that leaves without calling. The plugin uses numerous documented strategies so that every page is built for both.',
     ],
     [
       'The fundamentals are enough.',
-      "Most small businesses don't need clever keyword work. They need the basics of SEO and UX done well on every page, then their own Search Console and GA4 data to improve from.",
+      "Google wants sites that are clear and useful, and it has spent years getting better at telling the difference. Clear means a page for each service, in the words people search. Useful means the answer, the price and the phone number are easy to find. Get that right and there's nothing left to hack.",
     ],
     [
       'In business, boring is better.',
-      "The look only has to be professional. Every site is built from the same tested components, with the business's own words, photos and colours.",
+      "A small to medium-sized business doesn't need a site that wins design awards. It needs a professional aesthetic that conveys trust and gets out of the way. The plugin customises a generic toolbox of options to fit the brand, text and images of the business.",
     ],
     [
       'Look before you spend.',
-      'It builds the main pages first and stops, with an estimate for the rest. You approve the preview before more tokens are spent.',
+      "The plugin builds the main pages first, up to ten, and stops. That's your chance to click through, tell it what's wrong, and see a token and time estimate for the rest. Your changes go into the plan before the full build spends anything.",
     ],
   ],
 } as const;
