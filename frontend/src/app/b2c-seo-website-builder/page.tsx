@@ -24,6 +24,7 @@ import {
   DEMO_URL,
   EVIDENCE,
   EXAMPLE,
+  EXAMPLES,
   FAQS,
   FLOWS,
   FREE,
@@ -273,6 +274,103 @@ function Body() {
   );
 }
 
+/** One side of an example: its label, the home page as the reports show a site, and its link. */
+function ExampleSide({
+  label,
+  side,
+}: {
+  label: string;
+  side: (typeof EXAMPLES.items)[number]['shots']['before' | 'after'];
+}) {
+  return (
+    <div className="min-w-0">
+      <Eyebrow size="sm" tone="muted">
+        {label}
+      </Eyebrow>
+      {/* Room under the window for the phone's overhang, as the case studies leave it. */}
+      <div className="mt-xs pb-xl sm:pb-2xl">
+        <SiteShot
+          url={side.url}
+          caption={side.desktop.alt}
+          desktop={
+            <Image
+              src={side.desktop.src}
+              alt={side.desktop.alt}
+              width={side.desktop.width}
+              height={side.desktop.height}
+              sizes="(min-width: 768px) 45vw, 100vw"
+            />
+          }
+          phone={
+            <Image
+              src={side.phone.src}
+              alt={side.phone.alt}
+              width={side.phone.width}
+              height={side.phone.height}
+              sizes="(min-width: 768px) 12vw, 25vw"
+            />
+          }
+        />
+      </div>
+      {side.linked ? (
+        <a className={cn(secondaryLinkClassName, 'mt-m')} href={side.href} {...outside}>
+          Open the {label.toLowerCase()} <span aria-hidden="true">↗</span>
+        </a>
+      ) : null}
+    </div>
+  );
+}
+
+/**
+ * The examples, under the hero as the plugin's README has them near its top: three made-up
+ * businesses, each its before and after side by side, as the companion report's cover sets them.
+ */
+function Examples() {
+  return (
+    <section
+      id={EXAMPLES.id}
+      className="bg-surface-tint py-section"
+      aria-labelledby={`${EXAMPLES.id}-title`}
+    >
+      <div className="site-shell">
+        <div className="max-w-[860px]">
+          <SectionHeader
+            eyebrow="Examples"
+            title={EXAMPLES.title}
+            accentTitle={EXAMPLES.accentTitle}
+            size="display-md"
+            titleId={`${EXAMPLES.id}-title`}
+          />
+          <p className="mt-l mb-0 max-w-[720px] text-lead leading-[1.75] text-text-muted">
+            {EXAMPLES.lead}
+          </p>
+        </div>
+        <div className="mt-2xl flex flex-col gap-3xl">
+          {EXAMPLES.items.map((item) => (
+            <article key={item.name} aria-label={item.name}>
+              <h3 className="m-0 text-title-sm leading-tight font-strong tracking-[-0.035em] text-text-primary">
+                {item.name}
+              </h3>
+              <div className="mt-s grid max-w-[1100px] grid-cols-1 gap-xs text-body leading-relaxed text-text-secondary md:grid-cols-2 md:gap-xl">
+                <p className="m-0">
+                  <strong className="font-strong text-text-primary">Before:</strong> {item.before}
+                </p>
+                <p className="m-0">
+                  <strong className="font-strong text-text-primary">After:</strong> {item.after}
+                </p>
+              </div>
+              <div className="mt-l grid grid-cols-1 gap-xl md:grid-cols-2">
+                <ExampleSide label="Before" side={item.shots.before} />
+                <ExampleSide label="After" side={item.shots.after} />
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /** The example, as a service page's split block: the words beside the picture, and the live demo once it is up. */
 function Example() {
   return (
@@ -516,6 +614,7 @@ export default function SeoWebsiteRedesignPage() {
         trustLine={HERO.trustLine}
       />
 
+      <Examples />
       <Body />
       <Example />
       <Flows />

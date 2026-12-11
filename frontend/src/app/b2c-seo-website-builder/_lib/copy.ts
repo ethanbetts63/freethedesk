@@ -259,6 +259,79 @@ export const EXAMPLE = {
   },
 } as const;
 
+/** Where the examples are hosted: the after at `<slug>/`, the before at `<slug>-before/`. */
+const PREVIEWS = 'https://previews.freethedesk.com.au';
+
+/** One example's side, as the page shows it: the home page on a desktop and a phone. */
+function shots(slug: string, side: 'before' | 'after', name: string) {
+  const path = side === 'before' ? `${slug}-before` : slug;
+  return {
+    href: `${PREVIEWS}/${path}/`,
+    /** The befores are not live yet (owner, 2026-12-11): no link to them until they are. */
+    linked: side === 'after',
+    url: `previews.freethedesk.com.au/${path}`,
+    desktop: {
+      src: `/images/b2c-seo-website-builder/${slug}-${side}-desktop.webp`,
+      alt: `${name}'s home page ${side === 'before' ? 'before the redesign' : 'as the plugin rebuilt it'}, on a desktop`,
+      width: 1200,
+      height: 844,
+    },
+    phone: {
+      src: `/images/b2c-seo-website-builder/${slug}-${side}-phone.webp`,
+      alt: 'The same home page on a phone',
+      width: 780,
+      height: 1688,
+    },
+  } as const;
+}
+
+/*
+ * Three made-up businesses, each a dated site and the plugin's redesign of it, as the plugin's
+ * README shows them (its "See it in action"). What each before has wrong is read from the before's
+ * own notes (redesigns/examples/<name>-before/README.md); what each after does, from its home page.
+ */
+export const EXAMPLES = {
+  id: 'examples',
+  title: 'Three old sites,',
+  accentTitle: 'redesigned',
+  lead: "Three made-up businesses, each with a dated website of the kind the plugin is for. The before is the old site; the after is the plugin's redesign of it: the same business, the same facts.",
+  items: [
+    {
+      name: 'Gaffer Locksmiths',
+      before:
+        'Hand-coded pages, key facts baked into images, a wall of text beside a sidebar form, and a phone layout that runs off the side.',
+      after:
+        'What it does and where in the headline, the call and the enquiry first, and the police licence beside the photo.',
+      shots: {
+        before: shots('gaffer-locksmiths', 'before', 'Gaffer Locksmiths'),
+        after: shots('gaffer-locksmiths', 'after', 'Gaffer Locksmiths'),
+      },
+    },
+    {
+      name: 'Rushwater Trees and Stumps',
+      before:
+        'A bought WordPress theme with 25 stylesheets, text over a busy photo, a mega menu of about 40 tree species, and service cards that stay blank until the visitor moves the mouse.',
+      after:
+        'The services and the area in the headline, a call and a quote button, and the photo left to speak for itself.',
+      shots: {
+        before: shots('rushwater-trees-and-stumps', 'before', 'Rushwater Trees and Stumps'),
+        after: shots('rushwater-trees-and-stumps', 'after', 'Rushwater Trees and Stumps'),
+      },
+    },
+    {
+      name: 'Kentia Pools',
+      before:
+        "A slogan for a headline on every page, a shop's 'Log in' and 'Cart is empty' in a pool builder's header, and no phone layout at all.",
+      after:
+        'What it builds and where in the headline, a quote and a call button, and a layout made for a phone.',
+      shots: {
+        before: shots('kentia-pools', 'before', 'Kentia Pools'),
+        after: shots('kentia-pools', 'after', 'Kentia Pools'),
+      },
+    },
+  ],
+} as const;
+
 /* Three to five questions, as the plugin's service pages have: the ones the body doesn't answer. */
 export const FAQS: FaqItem[] = [
   {
