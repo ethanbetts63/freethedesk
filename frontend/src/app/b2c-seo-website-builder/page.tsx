@@ -45,7 +45,7 @@ import {
   WHAT_YOU_GET,
 } from './_lib/copy';
 
-const PATH = '/seo-website-redesign';
+const PATH = '/b2c-seo-website-builder';
 
 export const metadata: Metadata = metadataFor(PATH);
 

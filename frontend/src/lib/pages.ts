@@ -235,9 +235,9 @@ export const STATIC_PAGES = {
       'A sample SEO report for an invented Perth plumber: ranked fixes with cost and impact, what each change did, and the questions its data answers.',
   },
   // The open-source Claude Code plugin (owner, 2026-12-09). Free, so no `service`: its own
-  // SoftwareApplication node is emitted by the page.
-  '/seo-website-redesign': {
-    updated: '2026-12-10',
+  // SoftwareApplication node is emitted by the page. At the plugin's own name since 2026-12-11.
+  '/b2c-seo-website-builder': {
+    updated: '2026-12-11',
     label: 'Website redesign plugin',
     title: 'SEO Website Redesign: Free Claude Code Plugin',
     description:

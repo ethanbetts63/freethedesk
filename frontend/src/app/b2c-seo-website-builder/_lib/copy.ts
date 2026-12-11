@@ -246,13 +246,13 @@ export const EXAMPLE = {
     note: 'A made-up landscaping business, built with the plugin.',
   },
   desktop: {
-    src: '/images/seo-website-redesign/example-home-desktop.webp',
+    src: '/images/b2c-seo-website-builder/example-home-desktop.webp',
     alt: 'The made-up Example Plumbing & Gas home page on a desktop: a heading, call and quote buttons, and a placeholder where a photo goes',
     width: 1440,
     height: 900,
   },
   phone: {
-    src: '/images/seo-website-redesign/example-home-phone.webp',
+    src: '/images/b2c-seo-website-builder/example-home-phone.webp',
     alt: 'The same home page on a phone, with call and quote buttons along the bottom',
     width: 780,
     height: 1688,

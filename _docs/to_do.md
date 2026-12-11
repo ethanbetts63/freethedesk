@@ -229,7 +229,8 @@ footer's new "Suburbs" column, which also holds Subiaco.
 
 ## Website redesign plugin page: what follows it (owner)
 
-Added 2026-12-09. `/seo-website-redesign` is the page for the open-source Claude Code plugin, laid out the way plugin
+Added 2026-12-09. `/b2c-seo-website-builder` (until 2026-12-11 `/seo-website-redesign`, which now redirects to it)
+is the page for the open-source Claude Code plugin, laid out the way plugin
 and developer-tool pages are: the install command first, then what it does, the evidence, how it works, how to
 start, the made-up example business, what it reads and where it goes, what it isn't, questions and support. It is
 linked from the footer's Explore column on every page, and listed in `llms.txt`. Its facts were read from the
@@ -238,13 +239,14 @@ plugin's repository on 2026-12-09; the files are named at the top of its `_lib/c
 - The plugin's GitHub repository was private on 2026-12-09, and its `.claude-plugin/marketplace.json` and the
   README's install section were not pushed. Until both are, the page's GitHub links answer 404 and its install
   command fails.
-- In the plugin: set `homepage` in `.claude-plugin/plugin.json` to `https://www.freethedesk.com.au/seo-website-redesign`,
+- In the plugin: set `homepage` in `.claude-plugin/plugin.json` to `https://www.freethedesk.com.au/b2c-seo-website-builder`,
   and say in the README what a run needs: Node.js 22 or later (`template/scripts/chrome.mjs` uses Node's built-in
   WebSocket) and Google Chrome. Its README also says the usage hook "reads only those figures"; it also reads an
   agent's opening prompt to find the project folder, though it records only the figures.
 - The footer of the prospect reports and website samples (`seo/utils/prospect_links.py`, `_EXPLORE`) does not carry
   the link: whether prospects see a free redesign tool is the owner's call.
-- Request indexing in Search Console once the repository is public.
+- Request indexing of `/b2c-seo-website-builder` in Search Console once the repository is public, and inspect
+  `/seo-website-redesign` there for the redirect (2026-12-11).
 - Read the page again when the plugin changes: the Openverse stock search (no step runs it yet), the new-site mode
   and the legal pass (neither run on a real business yet) and the requirements are the lines most likely to date.
 

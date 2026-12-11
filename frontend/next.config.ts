@@ -44,6 +44,13 @@ const nextConfig: NextConfig = {
         destination: '/wordpress-web-design-perth',
         permanent: true,
       },
+      // The plugin's page took the plugin's name on 2026-12-11 (owner). Before the trailing-slash rule, so
+      // /seo-website-redesign, with a slash or anything under it, is one hop.
+      {
+        source: '/seo-website-redesign/:path*',
+        destination: '/b2c-seo-website-builder',
+        permanent: true,
+      },
       { source: '/dealers/signup', destination: '/licensing#signup', permanent: true },
       { source: '/work/:path*', destination: '/portfolio/:path*', permanent: true },
       // Retired on 2026-10-14; every price is on the homepage mosaic and its service page.
