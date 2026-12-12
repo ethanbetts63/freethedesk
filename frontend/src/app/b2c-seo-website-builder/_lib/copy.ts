@@ -82,7 +82,7 @@ export const SCENES = {
  */
 export const OPENER = {
   id: 'what-it-does',
-  title: 'What does it do?',
+  title: 'What does this SEO website builder do?',
   paragraph:
     "b2c-seo-website-builder is a free Claude Code plugin. Input any website's URL or business idea and Claude Code builds an SEO and UX optimized website. The same business and facts, rebuilt cohesively using tested components. Every change is backed by a cited study.",
   listLead: 'It does what a good web designer and SEO would, on every page:',
@@ -120,7 +120,7 @@ export const OPENER = {
  */
 export const STEPS = {
   id: 'install-and-run',
-  title: 'How do you install and run it?',
+  title: 'How do you install the Claude Code plugin?',
   items: [
     { title: 'Install', text: 'One line in Claude Code.', command: INSTALL_COMMAND },
     {
@@ -147,7 +147,7 @@ export const STATS = {
 /* references/catalogue.json, counted 2026-12-11: 104 checks, 339 source links, 52 checks citing a Google host. */
 export const EVIDENCE = {
   id: 'sourced',
-  title: 'How does it decide what to change?',
+  title: 'What research backs each SEO and UX change?',
   paragraphs: [
     "Every one of the plugin's 104 checks cites its sources, 339 links in all. Half of the checks cite a page of Google's own, and the other sources include published split tests, local search research and usability studies. Each check is graded high, medium or low by the strength of its evidence.",
     'Grades describe the evidence, not your results. The plan names the checks behind each page, so any choice can be traced back to its source.',
@@ -161,7 +161,7 @@ export const EVIDENCE = {
  */
 export const BEFORE_AFTER = {
   id: 'before-and-after',
-  title: 'Want to click through a live before and after?',
+  title: 'Want to click through a live website redesign?',
   lead: 'Both sites are live: open the before and the after below and click around. Kentia Pools is a made-up business, shown as a demonstration, and its reviews are samples.',
 } as const;
 
@@ -255,7 +255,7 @@ export const FAQS: FaqItem[] = [
       "It's built not to, though nobody can promise rankings. Pages keep their addresses, a check fails any plan that loses a page, and every address that changes gets a redirect to its new page, ready to set up at your host when the site goes live.",
   },
   {
-    question: 'Does it make things up?',
+    question: 'Will the AI make up facts about my business?',
     answer:
       "It's built not to. It writes from the business's own words, and the full build's fact check ties every claim on the new site back to the original. What it can't tie back is fixed or listed for the business to confirm. The preview has no fact check yet, and a thin page may get a general explanation of its subject, which promises nothing about the business.",
   },
@@ -293,7 +293,7 @@ export const STARTS = {
 } as const;
 
 export const SUPPORT = {
-  title: 'Found a bug?',
+  title: 'Found a bug in the plugin?',
   body: 'Open an issue on GitHub with what you ran and what happened. For anything else, get in touch.',
 } as const;
 
@@ -305,7 +305,7 @@ export const SUPPORT = {
  */
 export const PRINCIPLES = {
   id: 'beliefs',
-  title: 'What does the plugin believe?',
+  title: 'What does the plugin believe about SEO and UX?',
   items: [
     [
       'There are no SEO secrets.',

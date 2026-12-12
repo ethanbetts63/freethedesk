@@ -278,7 +278,7 @@ const FAQ_SCHEMA = {
 /** The questions in the body's column, drawn as the site's FAQ band draws them. */
 function Questions() {
   return (
-    <BodySection id="questions" title="Common questions">
+    <BodySection id="questions" title="Common questions about AI website redesigns">
       <StructuredDataScript structuredData={FAQ_SCHEMA} />
       <div className="-mt-m">
         {FAQS.map((item) => (
