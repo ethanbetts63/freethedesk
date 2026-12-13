@@ -157,13 +157,13 @@ export const EVIDENCE = {
 
 /**
  * The before and after's heading, the owner's words on 2026-12-11, and its lead. The disclosure is
- * the previews' own banner: "Kentia Pools is a made-up business, shown as a demonstration. Its
- * reviews are samples."
+ * the owner's on 2026-12-13, as the after's own banner gives it: Kentia Pools is an anonymised
+ * version of a real business's website, rebuilt by the plugin, and its reviews are anonymised too.
  */
 export const BEFORE_AFTER = {
   id: 'before-and-after',
   title: 'Want to click through a live website redesign?',
-  lead: 'Both sites are live: open the before and the after below and click around. Kentia Pools is a made-up business, shown as a demonstration, and its reviews are samples.',
+  lead: "Both sites are live: open the before and the after below and click around. Kentia Pools is an anonymised version of a real business's website. The after was built by the plugin directly from that site, and its reviews are anonymised too.",
 } as const;
 
 /** Where the examples are hosted: the after at `<slug>/`, the before at `<slug>-before/`. */
@@ -192,8 +192,8 @@ function shots(slug: string, side: 'before' | 'after', name: string) {
 }
 
 /*
- * Three made-up businesses, each a dated site and the plugin's redesign of it, as the plugin's README
- * shows them. The page shows Kentia Pools; the others stay listed for when it shows more.
+ * Three example businesses (Kentia Pools an anonymised real one), each a dated site and the
+ * plugin's redesign of it, as the plugin's README shows them. The page shows Kentia Pools; the others stay listed for when it shows more.
  */
 export const EXAMPLES = {
   id: 'examples',
