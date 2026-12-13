@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Last updated: 24 October 2026
+Last updated: 13 December 2026
 
 ## 1. About this policy
 
@@ -133,23 +133,43 @@ Our public website also uses three analytics tools. The signed-in portals and da
 - **Microsoft Clarity** records how you move through a page: clicks, scrolling, mouse movement and the page as you saw it. It sets cookies to link the pages of one visit. You can block it by blocking cookies from clarity.ms in your browser, or with a content blocker.
 - **Vercel Analytics** counts page requests without cookies, using information such as the page, the referring site, your device type and your country.
 
-## 11. Access and correction
+## 11. The b2c-seo-website-builder plugin
+
+b2c-seo-website-builder is an open-source plugin for Claude Code that redesigns a website or builds a new one. This section covers the plugin only. It runs on your own computer, inside Claude Code, under your own Claude account.
+
+**We receive nothing from it.** The plugin has no account with us, collects no telemetry and sends nothing to freethedesk. We cannot see who uses it, the sites it works on or anything it produces.
+
+When you run it, the plugin fetches, at your request:
+
+- the pages, images and documents of the website you name and, for a new website, of the competitors' websites you approve;
+- the business's public Google profile and its reviews, read in your own Chrome browser;
+- place data from OpenStreetMap, to which it sends the business's address and the names of the suburbs it serves, and nothing about you;
+- if you ask for the optional legal pass, the text of laws from official sources; and
+- the software packages and fonts the new website is built with.
+
+What it fetches and writes is kept in the project folder it creates on your computer. It does not publish the website or send it anywhere.
+
+The plugin's one hook records, for each of its agents that finishes, the agent's name, the model it used, its token counts and its start and end times, in a file named `run-agents.jsonl` in the project folder. That file stays on your computer.
+
+Claude Code sends your instructions and the material the plugin works on to Anthropic so that Claude can do the work. That is handled under your own agreement with Anthropic and its privacy policy, not this policy.
+
+## 12. Access and correction
 
 You may ask to access personal information we hold about you or request a correction by emailing hello@freethedesk.com.au. We may need to verify your identity first. In some cases the law permits or requires us to refuse access; if that happens, we will explain the reason where we are able to do so.
 
 If the information belongs to a dealership transaction, we may refer the request to the relevant dealership or work with it to respond.
 
-## 12. Privacy complaints
+## 13. Privacy complaints
 
 To make a privacy complaint, email hello@freethedesk.com.au with enough detail for us to investigate. We will acknowledge the complaint, investigate it and respond within a reasonable period.
 
 If you are not satisfied with our response, you may be able to complain to the Office of the Australian Information Commissioner at oaic.gov.au.
 
-## 13. Changes to this policy
+## 14. Changes to this policy
 
 We may update this policy when our services, providers or legal obligations change. The current version will be published here with its effective date. If a change materially affects how existing account information is handled, we will take reasonable steps to notify affected account holders.
 
-## 14. Contact
+## 15. Contact
 
 Privacy enquiries, access or correction requests and complaints can be sent to:
 

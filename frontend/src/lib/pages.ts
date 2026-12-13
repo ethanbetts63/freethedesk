@@ -281,7 +281,7 @@ export const STATIC_PAGES = {
       'Call or email freethedesk, Dianella-based and by appointment only, or leave your number and we will ring you back about your site.',
   },
   '/legal/privacy': {
-    updated: '2026-10-24',
+    updated: '2026-12-13',
     label: 'Privacy policy',
     title: 'Privacy Policy',
     description: 'How freethedesk collects, uses, stores and discloses personal information.',
