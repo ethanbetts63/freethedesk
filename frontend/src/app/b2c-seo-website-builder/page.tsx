@@ -87,7 +87,7 @@ function Scene({ scene }: { scene: (typeof SCENES)[keyof typeof SCENES] }) {
       src={scene.src}
       alt={scene.alt}
       width={1200}
-      height={420}
+      height={'height' in scene ? scene.height : 420}
       unoptimized
       loading="lazy"
       sizes="(min-width: 1024px) 55vw, 100vw"

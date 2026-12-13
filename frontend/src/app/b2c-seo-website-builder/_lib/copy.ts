@@ -67,7 +67,8 @@ export const SCENES = {
   },
   opener: {
     src: `${SCENE_DIR}/14b-opener-journey-ranked.svg`,
-    alt: 'Animated scene: a customer searches for a plumber, scrolls past five competitors to the old site’s vague result and leaves at its popup; after the rebuild, the new result is first and the visit ends in a call.',
+    height: 450,
+    alt: 'Animated scene: a customer searches for a plumber, scrolls past five competitors to the old site’s vague result and leaves at its popup; after the rebuild, the new result is first and the visit ends in a call. Above them, Ranks badly turns to Ranks better and Converts badly to Converts effectively.',
   },
   evidence: {
     src: `${SCENE_DIR}/10-evidence.svg`,
