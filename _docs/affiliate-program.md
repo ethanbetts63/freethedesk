@@ -1,9 +1,9 @@
 # Podcast affiliate program
 
 How a podcast host becomes an affiliate, what their listeners get, what the host
-earns, and where each piece lives. Built 25 October 2026. The outreach that
-finds hosts is [`affiliate-outreach.md`](affiliate-outreach.md); the pitch
-emails are [`affiliate-pitch/README.md`](affiliate-pitch/README.md). Paying
+earns, and where each piece lives. Built 25 October 2026. The finder that
+uploads candidate hosts is [`affiliate-outreach.md`](affiliate-outreach.md);
+the pitch emails that went to them were retired on 2026-12-13. Paying
 commissions out is not built yet (see the end).
 
 ## The offer
@@ -18,8 +18,8 @@ read everywhere from `SiteSettings`:
 
 The share is of the sale price, a straight split of what arrived: on a $550
 Essentials audit with 20% off, the listener pays $440, the affiliate is owed
-$220 and freethedesk keeps $220. The affiliate page and the pitch emails quote
-"$220 to $560 an audit" from the same rule. Decided 2026-10-26 (it was the list
+$220 and freethedesk keeps $220. The affiliate page quotes "$220 to $560 an
+audit" from the same rule. Decided 2026-10-26 (it was the list
 price before); change the copy and the rule together if it changes.
 
 The free audit is the Plus tier (`FREE_AUDIT_CODE` in the page's `_lib/copy.ts`).

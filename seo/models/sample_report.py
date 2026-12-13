@@ -8,16 +8,16 @@ from .storage import private_prospect_report_storage
 class SeoSampleReport(models.Model):
     """A sample's companion report: what a concept redesign of a business's website changed, and why.
 
-    The demo itself is a static site at ``samples.freethedesk.com.au/<demo>/``; its report lives here, at the same
-    kind of link as a prospect report, ``/reports/<business>-<token>`` (owner, 2026-11-18), so every report freethedesk
-    sends reads as one of its own pages. Rows arrive through ``POST /api/seo/samples/`` from the sample pipeline
-    (``../ftp_search``, ``_samples/tools/publish/publish.py``) each time the demos are published; a project already
-    here has its page replaced and keeps its link.
+    The demo itself is a static site; its report lives here, at ``/reports/<business>-<token>`` (owner, 2026-11-18),
+    so every report freethedesk sends reads as one of its own pages. Every report the site serves is one of these: a
+    plugin preview's and a full build's alike. Rows arrive through ``POST /api/seo/samples/`` from the sample pipeline
+    (``../ftp_search``, ``_samples/tools/publish/publish.py``, and ``_prospect/tools/preview/render_companion.py
+    --upload``); a project already here has its page replaced and keeps its link.
 
     The sample email (owner, 2026-11-19) rides on the same row: ``POST /api/seo/samples/hold/`` puts the contact and
-    the report's first four change titles on it, held (``held_at``); ``POST /api/seo/samples/approve/`` records the
-    owner's word (``approved_at``); only then does the hourly ``send_affiliate_outreach`` run email the link, once.
-    A row never held (Support Perth's samples) is never emailed. See ``_docs/sample-outreach.md``.
+    the report's first four change titles on it, held (``held_at``). The owner sends the email by hand; the server's
+    approve, hourly send and follow-up were retired on 2026-12-13, so ``approved_at``, ``sent_at`` and the follow-up
+    fields keep only what they recorded before. See ``_docs/sample-outreach.md``.
     """
 
     # The sample's project in ../ftp_search/_search/projects/, the row's key.
@@ -28,12 +28,12 @@ class SeoSampleReport(models.Model):
     # The hosted demo the report links to and the page's button opens.
     demo_url = models.URLField(max_length=500)
     report_html = models.FileField(storage=private_prospect_report_storage, upload_to="", max_length=255)
-    # The page's SHA-256 as last uploaded: approval names it, so what goes out is what the owner read.
+    # The page's SHA-256 as last uploaded, answered by the hold so the pipeline knows which page it held.
     page_sha256 = models.CharField(max_length=64, blank=True)
     # The unguessable tail of the link, set once and kept when the page is replaced.
     link_token = models.CharField(max_length=16, unique=True, default=new_link_token)
-    # Who opened the link, and who visited the redesign: ``SeoSampleOpen`` rows (``opens``), logged and counted as a
-    # prospect report's are (``report_opens``).
+    # Who opened the link, and who visited the redesign: ``SeoSampleOpen`` rows (``opens``), logged and counted by
+    # ``report_opens``.
 
     # The email, from the pipeline's hold: whom it goes to, from what the business publishes (never made up).
     contact_name = models.CharField(max_length=255, blank=True)
@@ -47,15 +47,15 @@ class SeoSampleReport(models.Model):
     titles = models.JSONField(default=list, blank=True)
     # Put in the outbox, held for the owner's word. Null: not for email (a Support Perth sample, or not yet held).
     held_at = models.DateTimeField(null=True, blank=True)
-    # The owner's word that it may be emailed. Null means held.
+    # The owner's word that it may be emailed, from before the server's sending was retired (2026-12-13).
     approved_at = models.DateTimeField(null=True, blank=True, db_index=True)
-    # Set by the hourly run's claim before the send.
+    # Set by the retired hourly run's claim before its send. Null for a sample sent by hand, so ``report_opens.counted``
+    # finds no opens for one: the hand-sent date lives in ftp_search's outbox.
     sent_at = models.DateTimeField(null=True, blank=True, db_index=True)
-    # The follow-up, on the owner's word only: queued through ``POST /api/seo/samples/follow-up/``, then claimed and
-    # sent by the hourly run.
+    # The follow-up the retired hourly run sent, on the owner's word.
     follow_up_queued_at = models.DateTimeField(null=True, blank=True)
     followed_up_at = models.DateTimeField(null=True, blank=True)
-    # Blank means eligible. Set by hand to hold one back.
+    # Set by hand to hold one back; read by nothing since the server's sending was retired.
     excluded_reason = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

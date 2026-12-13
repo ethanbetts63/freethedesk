@@ -45,8 +45,8 @@ class AdminSeoCallRequestSerializer(serializers.ModelSerializer):
         model = SeoCallRequest
         fields = [
             "id", "contact", "website", "site", "notes", "source", "status", "status_label",
-            "prospect", "call_notes", "created_at", "updated_at",
+            "call_notes", "created_at", "updated_at",
         ]
         read_only_fields = [
-            "id", "contact", "website", "site", "notes", "source", "prospect", "created_at", "updated_at",
+            "id", "contact", "website", "site", "notes", "source", "created_at", "updated_at",
         ]

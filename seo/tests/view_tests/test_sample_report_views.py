@@ -1,5 +1,5 @@
-"""A sample's companion report: uploaded by the sample pipeline's publish, served at /reports/<business>-<token>
-beside the prospect reports."""
+"""A sample's companion report: uploaded by the sample pipeline's publish, served at /reports/<business>-<token>,
+the address every report the site serves has (a preview's and a full build's alike)."""
 
 from datetime import timedelta
 from urllib.parse import urlencode
@@ -69,7 +69,7 @@ def test_the_page_serves_the_report_noindexed_with_the_redesign_button(api_clien
     assert 'href="https://samples.freethedesk.com.au/jsr-massage/?s=report"' in document
     assert "Open the redesign" in document
     assert '<meta property="og:title" content="Joondalup Sports Remedial Massage: website redesign">' in document
-    # Logged as a prospect report's open is: one row, by a person, with where the link came from.
+    # Logged: one row, by a person, with where the link came from.
     client.get(reverse("seo-report-page", args=[sample_key(sample)]) + "?s=text", HTTP_USER_AGENT=PHONE_UA)
     opens = list(sample.opens.order_by("id"))
     assert [(o.kind, o.source, o.likely_bot) for o in opens] == [("page", "", False), ("page", "text", False)]
@@ -158,3 +158,10 @@ def test_the_status_counts_people_since_the_email_went(api_client, internal_key,
     row = status()
     assert (row["opens"], row["demo_visits"]) == (1, 2)
     assert row["last_opened_at"] is not None and row["last_visited_at"] is not None
+
+
+def test_a_link_no_sample_holds_is_a_404(client):
+    # The retired prospect reports' links among them (2026-12-13).
+    assert client.get(reverse("seo-report-page", args=["bedford-chiropractic-clinic-xufxp7pjfd"])).status_code == 404
+    assert client.get("/api/seo/r/bedford-chiropractic-clinic-xufxp7pjfd/seo/").status_code == 404
+    assert client.get("/api/seo/r/bedford-chiropractic-clinic-xufxp7pjfd/cover.jpg/").status_code == 404

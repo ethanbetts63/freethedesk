@@ -1,6 +1,5 @@
 from django.db import models
 
-from .prospect import SeoProspect
 from .sample_report import SeoSampleReport
 
 
@@ -10,8 +9,9 @@ class ReportOpen(models.Model):
     (owner, 2026-11-04). No address is kept: the user agent alone says whether it was a preview fetch, which is all
     the counts need to tell people from bots.
 
-    A prospect report and a sample's companion report log the same way (owner, 2026-11-23): one row each time, by
-    ``report_opens.record_open``, counted only from the email's send on (``report_opens.counted``).
+    Abstract since the prospect reports' own opens (``SeoProspectOpen``) were retired with them on 2026-12-13 (owner):
+    a sample's companion report logs one row each time, by ``report_opens.record_open``, counted only from the
+    email's send on (``report_opens.counted``).
     """
 
     class Kind(models.TextChoices):
@@ -38,19 +38,8 @@ class ReportOpen(models.Model):
         ordering = ["-opened_at"]
 
 
-class SeoProspectOpen(ReportOpen):
-    """An open of a prospect report's link (``/reports/<business>-<token>``), or a click from it on to the SEO page
-    (``kind`` ``seo``; owner, 2026-11-14)."""
-
-    prospect = models.ForeignKey(SeoProspect, on_delete=models.CASCADE, related_name="opens")
-
-    def __str__(self) -> str:
-        return f"{self.prospect.slug} {self.kind} {self.opened_at:%Y-%m-%d %H:%M}"
-
-
 class SeoSampleOpen(ReportOpen):
-    """An open of a sample's companion report (the same address as a prospect report's), or a visit to its redesign
-    on the samples site (``kind`` ``demo``)."""
+    """An open of a sample's companion report, or a visit to its redesign on the samples site (``kind`` ``demo``)."""
 
     sample = models.ForeignKey(SeoSampleReport, on_delete=models.CASCADE, related_name="opens")
 

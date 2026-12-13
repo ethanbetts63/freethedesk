@@ -3,9 +3,9 @@ import json
 import re
 
 from django.db import IntegrityError
-from django.db.models import Count, Max
+from django.db.models import Count, Max, Q
 from django.utils import timezone
-from freetheplatform.messaging import is_suppressed
+from freetheplatform.messaging import Message, is_suppressed
 from rest_framework import serializers, status
 from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.permissions import AllowAny
@@ -14,12 +14,10 @@ from rest_framework.views import APIView
 
 from affiliates.utils.permissions import IsInternalApiRequest
 
-from ..models import SeoProspect, SeoSampleOpen, SeoSampleReport
+from ..models import SeoSampleOpen, SeoSampleReport
 from ..utils.report_opens import SOURCES, counted, record_open
 from ..utils.sample_links import sample_link
-from ..utils.sample_sending import (
-    TITLES_SHOWN, body_for, follow_up_refusal, hold_problems, subject_for,
-)
+from ..utils.sample_sending import TITLES_SHOWN, body_for, subject_for
 
 #: A report page is one self-contained HTML file, its screenshots inline; a few MB each.
 MAX_REPORT_BYTES = 25 * 1024 * 1024
@@ -54,10 +52,6 @@ def stored_sha256(sample: SeoSampleReport) -> str:
     return sample.page_sha256
 
 
-def _flag(request, name: str) -> bool:
-    return str(request.data.get(name, "")).lower() in ("1", "true", "yes")
-
-
 def _outreach(sample: SeoSampleReport) -> dict:
     """What the outbox shows of a row's email."""
     return {
@@ -89,8 +83,8 @@ class SeoSampleUploadView(APIView):
 
     A new project gets a row and a link (``/reports/<business>-<token>``); a project already here has its page and
     details replaced and keeps its link, so a link already sent stays good. Nothing is emailed from here. A row
-    approved and not yet sent whose page, business or domain changes is held again (``held_again``), so what goes
-    out is what the owner read. Answers the link.
+    approved before the server's sample sending was retired (2026-12-13) whose page, business or domain changes loses
+    the approval (``held_again``). Answers the link.
     """
 
     throttle_scope = "internal"  # A load limit; access is the shared secret.
@@ -156,9 +150,10 @@ class SeoSampleHoldView(APIView):
     """`POST /api/seo/samples/hold/`: a published sample put in the outbox, held for the owner's word.
 
     Sets the contact and the four titles on the project's row and answers the subject and body as they would go.
-    Nothing is emailed until ``SeoSampleApproveView`` records the owner's word. One email per business: an address or
-    domain another sample holds, or a prospect report row holds, is refused with 409, as is a suppressed address and
-    a sample already sent. A held row may be held again with new details; an approved one is held again by it.
+    Nothing is emailed from the server: the owner sends the email by hand (the server's approve and follow-up were
+    retired on 2026-12-13). One email per business: an address or domain another sample holds, or an address the
+    retired prospect report emails went to (the message log), is refused with 409, as is a suppressed address and a
+    sample already sent. A held row may be held again with new details.
     """
 
     throttle_scope = "internal"  # A load limit; access is the shared secret.
@@ -182,10 +177,12 @@ class SeoSampleHoldView(APIView):
             if others.filter(**{field: value}).exists():
                 return Response({"outcome": "already_known", "field": field,
                                  "detail": f"Another sample holds this {field}."}, status=status.HTTP_409_CONFLICT)
-            if SeoProspect.objects.filter(**{field: value}).exists():
-                return Response({"outcome": "already_known", "field": field,
-                                 "detail": f"A prospect report row holds this {field}."},
-                                status=status.HTTP_409_CONFLICT)
+        # The prospect report rows went with their emails (2026-12-13); the log keeps whom those emails went to.
+        prospect_mail = Q(message_type__startswith="seo_prospect") | Q(message_type="seo_followup")
+        if Message.objects.filter(prospect_mail, to__iexact=email).exists():
+            return Response({"outcome": "already_known", "field": "email",
+                             "detail": "A prospect report email went to this address."},
+                            status=status.HTTP_409_CONFLICT)
         if is_suppressed(email):
             return Response({"outcome": "suppressed", "detail": "The address is on the suppression list."},
                             status=status.HTTP_409_CONFLICT)
@@ -204,69 +201,6 @@ class SeoSampleHoldView(APIView):
             return Response({"outcome": "already_known", "field": "email",
                              "detail": "Another sample holds this email."}, status=status.HTTP_409_CONFLICT)
         return Response({"outcome": "held", **_outreach(sample)}, status=status.HTTP_201_CREATED)
-
-
-class SeoSampleApproveView(APIView):
-    """`POST /api/seo/samples/approve/`: the owner's word on a held sample, by project.
-
-    ``approved`` 1 (the default) marks it approved and the next hourly run sends it; 0 takes the word back.
-    ``page_sha256``, required to approve, must be the stored page's: the owner approves the page they read. Refused
-    with 409 for a sample not held, already sent, or missing what the email needs.
-    """
-
-    throttle_scope = "internal"  # A load limit; access is the shared secret.
-    authentication_classes = []
-    permission_classes = [IsInternalApiRequest]
-
-    def post(self, request):
-        sample = SeoSampleReport.objects.filter(project=str(request.data.get("project", ""))).first()
-        if sample is None:
-            return Response({"outcome": "unknown", "detail": "No sample has this project."},
-                            status=status.HTTP_404_NOT_FOUND)
-        if sample.sent_at:
-            return Response({"outcome": "already_sent", "sent_at": sample.sent_at}, status=status.HTTP_409_CONFLICT)
-        if not sample.held_at:
-            return Response({"outcome": "not_held", "detail": "Hold it first: the row has no contact."},
-                            status=status.HTTP_409_CONFLICT)
-        approved = str(request.data.get("approved", "1")).lower() not in ("0", "false", "no")
-        if approved:
-            if missing := hold_problems(sample):
-                return Response({"outcome": "incomplete", "missing": missing}, status=status.HTTP_409_CONFLICT)
-            if str(request.data.get("page_sha256", "")) != stored_sha256(sample):
-                return Response({"outcome": "page_changed",
-                                 "detail": "The page named is not the one uploaded: publish, then approve."},
-                                status=status.HTTP_409_CONFLICT)
-        sample.approved_at = timezone.now() if approved else None
-        sample.save(update_fields=["approved_at", "updated_at"])
-        return Response({"outcome": "approved" if approved else "held", **_outreach(sample)},
-                        status=status.HTTP_201_CREATED)
-
-
-class SeoSampleFollowUpView(APIView):
-    """`POST /api/seo/samples/follow-up/`: queue the follow-up for a sent sample, on the owner's word, by project.
-
-    The hourly run sends it in the window: the same subject and email, opening "Just following up on my previous
-    email, in case it got buried." Refused with 409 and the reason when not sent, already queued or followed up
-    (``again`` lifts the last), excluded or suppressed. No wait: the owner's word is the only trigger.
-    """
-
-    throttle_scope = "internal"  # A load limit; access is the shared secret.
-    authentication_classes = []
-    permission_classes = [IsInternalApiRequest]
-
-    def post(self, request):
-        sample = SeoSampleReport.objects.filter(project=str(request.data.get("project", ""))).first()
-        if sample is None:
-            return Response({"outcome": "unknown", "detail": "No sample has this project."},
-                            status=status.HTTP_404_NOT_FOUND)
-        if refusal := follow_up_refusal(sample, again=_flag(request, "again")):
-            return Response({"outcome": refusal, "sent_at": sample.sent_at,
-                             "follow_up_queued_at": sample.follow_up_queued_at}, status=status.HTTP_409_CONFLICT)
-        sample.follow_up_queued_at = timezone.now()
-        sample.followed_up_at = None
-        sample.save(update_fields=["follow_up_queued_at", "followed_up_at", "updated_at"])
-        return Response({"outcome": "queued", "subject": subject_for(sample), "sent_at": sample.sent_at},
-                        status=status.HTTP_201_CREATED)
 
 
 #: A redesign's folder on the samples site, as the counter reports it: the first part of the page's path.
@@ -327,12 +261,3 @@ class SeoSampleStatusView(APIView):
             for row in rows
         ]})
 
-
-def sample_holds(email: str, domain: str) -> str:
-    """The field a held sample shares with a prospect about to be uploaded, for the prospect upload's refusal."""
-    held = SeoSampleReport.objects.filter(held_at__isnull=False)
-    if held.filter(email=email).exists():
-        return "email"
-    if domain and held.filter(domain=domain).exists():
-        return "domain"
-    return ""

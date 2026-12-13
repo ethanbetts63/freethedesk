@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import SeoCallRequest, SeoProfile, SeoProspect, SeoSetupStep, SeoSubscriber
+from .models import SeoCallRequest, SeoProfile, SeoSetupStep, SeoSubscriber
 
 
 @admin.register(SeoSubscriber)
@@ -32,15 +32,6 @@ class SeoSetupStepAdmin(admin.ModelAdmin):
     readonly_fields = ("marked_done_at", "confirmed_at", "updated_at")
 
 
-@admin.register(SeoProspect)
-class SeoProspectAdmin(admin.ModelAdmin):
-    list_display = ("business", "domain", "email", "subject_version", "sent_at", "called_at", "reply")
-    list_filter = ("subject_version", "reply")
-    search_fields = ("business", "domain", "email", "contact_name")
-    readonly_fields = ("sent_at", "created_at", "updated_at")
-
-
-
 @admin.register(SeoCallRequest)
 class SeoCallRequestAdmin(admin.ModelAdmin):
     """Requests from the site for a call back, newest first."""
@@ -48,5 +39,4 @@ class SeoCallRequestAdmin(admin.ModelAdmin):
     list_display = ("created_at", "contact", "website", "status", "source")
     list_filter = ("status",)
     search_fields = ("contact", "website", "notes")
-    raw_id_fields = ("prospect",)
     readonly_fields = ("created_at", "updated_at")

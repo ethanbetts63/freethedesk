@@ -1,8 +1,11 @@
-"""A private tree of its own for the prospect reports waiting to be emailed.
+"""A private tree of its own for the report pages served at ``/reports/<business>-<token>``.
 
 Under ``PRIVATE_MEDIA_ROOT`` like the dealer documents and identity images, in a
-subdirectory of its own: each report's page and its link's preview picture,
-served only through the report's link. No webserver is pointed at this tree.
+subdirectory of its own: each sample's companion report page, served only through
+the report's link. No webserver is pointed at this tree. The names say
+"prospect" because the retired prospect reports were stored here first, and
+migrations 0018, 0026, 0028 and 0034 import ``private_prospect_report_storage``
+from this path; the folder also still holds those reports' old files.
 """
 
 import os

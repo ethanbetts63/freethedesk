@@ -179,11 +179,9 @@ REST_FRAMEWORK = {
         "affiliate-signup": "5/hour",
         # A call-back request: a row, an email and a text to the owner.
         "seo-call": "5/hour",
-        # The local machine uploading prospects, by shared secret. A load limit.
+        # The local machine (podcast finder, samples pipeline), by shared secret. A load limit.
         "internal": "120/hour",
-        # The unsubscribe link in every pitch: a token check and one row written.
-        "unsubscribe": "30/hour",
-        # A prospect report's link (/reports/<business>-<token>): one business reading its own report, and its link previews.
+        # A sample's report link (/reports/<business>-<token>): one business reading its own report, and its link previews.
         "report": "120/hour",
         # A visit to a sample's redesign, from the counter on its pages: one row each, once per browser tab.
         "sample-visit": "240/hour",
@@ -320,21 +318,13 @@ SITE_URL = _required("SITE_URL").rstrip("/")
 # Staff alert destination, read directly by senders in core, dealers and seo.
 ADMIN_EMAIL = os.getenv("ADMIN_EMAIL", "")
 
-# Podcast affiliate outreach (_docs/affiliate-outreach.md). The upload endpoint
-# accepts the local machine by this shared secret, set on both; the two URLs are
-# where the local `upload_prospects` command posts to.
+# The local machine calling the server by shared secret: the podcast finder's
+# `upload_prospects` and the website samples pipeline in ../ftp_search
+# (publish.py, render_companion.py, outreach.py), which read these three from
+# this repository's .env. The server holds the same key.
 INTERNAL_API_KEY = os.getenv("INTERNAL_API_KEY", "")
 API_SERVER_URL = os.getenv("API_SERVER_URL", "")
 DEV_API_SERVER_URL = os.getenv("DEV_API_SERVER_URL", "http://127.0.0.1:8010")
-# Who signs pitch A.
-OUTREACH_SENDER_NAME = os.getenv("OUTREACH_SENDER_NAME", "Ethan Betts")
-# The pitches go out from their own address and Mailgun domain, so complaints
-# on cold email never count against receipts and sign-in codes. All three unset
-# means the pitch goes from the site's own address, which is development.
-OUTREACH_FROM_EMAIL = os.getenv("OUTREACH_FROM_EMAIL", "")
-OUTREACH_MAILGUN_DOMAIN = os.getenv("OUTREACH_MAILGUN_DOMAIN", "")
-OUTREACH_MAILGUN_API_KEY = os.getenv("OUTREACH_MAILGUN_API_KEY", "")
-OUTREACH_SENDER = "outreach" if OUTREACH_FROM_EMAIL else None
 ADMIN_NUMBER = os.getenv("ADMIN_NUMBER", "")
 
 # No on/off switch: with no provider credentials, sends fail and are recorded
@@ -347,16 +337,6 @@ FTP_MESSAGING = {
         "DOMAIN": os.getenv("MAILGUN_DOMAIN", ""),
         "WEBHOOK_SIGNING_KEY": os.getenv("MAILGUN_WEBHOOK_SIGNING_KEY", ""),
     },
-    "SENDERS": (
-        {
-            "outreach": {
-                "FROM_EMAIL": OUTREACH_FROM_EMAIL,
-                "MAILGUN": {"DOMAIN": OUTREACH_MAILGUN_DOMAIN, "API_KEY": OUTREACH_MAILGUN_API_KEY},
-            }
-        }
-        if OUTREACH_SENDER
-        else {}
-    ),
     "TWILIO": {
         "ACCOUNT_SID": os.getenv("TWILIO_ACCOUNT_SID", ""),
         "AUTH_TOKEN": os.getenv("TWILIO_AUTH_TOKEN", ""),

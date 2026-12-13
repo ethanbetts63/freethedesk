@@ -1,19 +1,20 @@
-# Podcast outreach: scrape, write, upload
+# Podcast affiliate candidates: scrape, write, upload
 
-You are running the podcast affiliate outreach pipeline for freethedesk, start
+You are running the podcast affiliate candidate finder for freethedesk, start
 to finish, in this one session. Run every command from
 `C:\Users\ethan\coding\freethedesk`. Set `PYTHONIOENCODING=utf-8` first:
 podcast titles and descriptions carry non-ASCII characters and the default
 Windows codepage crashes on them.
 
 Three phases, in order. Do not use subagents; the file is edited by hand, by
-you. Nothing you do here sends an email: the server's hourly cron does that
-from what you upload.
+you. Nothing you do here sends an email, and nothing on the server does either:
+the pitches were retired on 2026-12-13 (owner, `_docs/affiliate-outreach.md`).
+The uploaded rows wait in the server's prospect table for a pitch to be tried
+again.
 
 Target: **30 new high-fit prospects** uploaded, unless the user named a
 different number. If the user named a number, that is the upload target, not a
-scrape target. Only entries rated `high` are uploaded and only those are ever
-pitched (owner, 2026-10-30), so the count that matters is high-fit entries: on
+scrape target. Only entries rated `high` are uploaded (owner, 2026-10-30), so the count that matters is high-fit entries: on
 the first 302, one in eight was high, so expect to scrape and rate several
 batches for each thirty.
 
@@ -29,7 +30,7 @@ py manage.py scrape_podcasts --batch <shortfall> --terms "small business" tradie
 ```
 
 `--batch` is the number of qualifying entries to write, not a number of search
-terms. Search by `--terms` first: only high-fit shows are pitched, and a word
+terms. Search by `--terms` first: only high-fit shows are wanted, and a word
 like "small business", "tradie", "business owner", "ecommerce", "real estate
 agent", "bookkeeping" or "business coach" finds in one term what the alphabet
 walk finds in twenty (one in sixteen of the walk's shows rated high on
@@ -53,9 +54,9 @@ with `"opener": ""` needs an opener. Rate first: a medium or low entry needs no
 opener, since the upload sets it aside unsent. Entries that are rated, and
 written if high, are done; leave them.
 
-The opener is the second paragraph of the pitch email, straight after
+The opener was the second paragraph of the retired pitch email, straight after
 "Hi {first name}," and before "I'm Ethan. I run freethedesk in Perth". The
-reader is the host. There is no subject to write; the subjects are set.
+reader is the host. There is no subject to write.
 
 It's a bit formulaic. Always start with "I just listened to..." then name the
 episode. But don't copy and paste the title. Only write the episode name in a
@@ -112,9 +113,8 @@ Before uploading, read the whole queue back and check every line:
 - No placeholder or template text, no two entries for the same show.
 
 **Upload is the last reversible step.** Once a high-fit entry reaches the server
-it is queued for a real cold email on the next business hour that the pitches are
-running (they are paused as of 2026-10-30; the server sends none until the
-scheduled task passes `--count`). The command uploads only entries rated `high`,
+the server's row is the record and is never updated from here. The command
+uploads only entries rated `high`,
 moves medium and low to `archive/<date>-set-aside.jsonl` unsent, and leaves
 unrated entries in the queue. Then:
 
@@ -140,6 +140,6 @@ Do not push.
 
 Tell the user: how many were scraped, how many dropped and why, how many rated
 high, medium and low, how many high-fit uploaded as created / already known /
-suppressed / invalid, and any opener you left blank. The uploaded prospects appear at
-https://www.freethedesk.com.au/dashboard/admin/outreach, where each one shows its
-version and, once the cron has run, what became of it.
+suppressed / invalid, and any opener you left blank. The dashboard has no page
+for them since the Outreach page was retired; the rows are in
+`affiliates_podcastprospect`.

@@ -27,7 +27,7 @@ def staff_user():
 
 @pytest.fixture(autouse=True)
 def _private_media(settings, tmp_path):
-    """Prospect reports are stored under PRIVATE_MEDIA_ROOT: keep a test's out of the real tree."""
+    """Sample reports are stored under PRIVATE_MEDIA_ROOT: keep a test's out of the real tree."""
     settings.PRIVATE_MEDIA_ROOT = tmp_path
 
 

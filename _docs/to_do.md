@@ -10,22 +10,6 @@ Still failing 2026-11-26, now also naming `app/affiliate-portal/account/page.tsx
 
 All three still failing 2026-12-09, unchanged; `check:tokens` now also names `--surface-2` in that stale stylesheet.
 
-## Pull the backend on PythonAnywhere (owner)
-
-Added 2026-11-12. `cdf72bd` makes the prospects page's "Link opened" column sortable; the sort is the server's (`ordering=opens`), so until the next pull the column sorts by date added instead. The same pull drops the unused prospect summary endpoint (`7b9c02c`) and stops counting the owner's own visits to a report link while signed in to the dashboard. No migration. Delete this once pulled and the column sorts by opens.
-
-## Deploy the click tracking on prospect reports (owner)
-
-Added 2026-11-14. Links from a prospect report on to `/seo` now go through `/reports/<key>/seo`, which logs the click and sends the reader on with campaign tags. Pull, run `migrate` (0032 adds the `seo` kind to `SeoProspectOpen`; no data change), reload, and rebuild the frontend for the `/reports/:key/seo` rewrite. Until the frontend is rebuilt, a served report's links to `/seo` 404, so deploy both together. Delete this once deployed and a click from a report lands on `/seo` with `utm_source=prospect-report`.
-
-## A way to suppress a prospect's "no thanks" reply
-
-Added 2026-11-14. The prospect page's Unsubscribe button went with its call, reply and hold-back boxes (owner's word). Bodies 1, 3 and 5 and every follow-up promise "Reply 'no thanks' and I won't email again", and the Spam Act needs that honoured, but nothing now calls `POST /api/admin/seo/prospects/<pk>/unsubscribe/` (staff session) or sets `reply`. Pick one: a terminal command beside `outbox.py` on the internal key, or the button back. Until then, suppress such a reply in the Django admin. Once decided, delete the endpoints left unused (the detail view's PATCH and the unsubscribe view) or wire them.
-
-## Deploy the prospect reports without a PDF (owner)
-
-Added 2026-11-12. `09c23b9` takes the PDF out of prospect reports: the upload takes the page alone and `report_pdf` goes. Pull, run `migrate` (0031 drops the column), reload, and rebuild the frontend so `/reports/<key>/pdf` is sent on to the page. Until then `outbox.py add` fails, because the old server still requires a PDF. The old PDFs stay under `PRIVATE_MEDIA_ROOT/seo-prospects/*.pdf`; delete them by hand when you like. Delete this once deployed and an `add` goes through.
-
 ## Deploy the growth guarantee (owner)
 
 Added 2026-11-14. The SEO Audit Terms gain section 6, a full refund if Search Console clicks don't grow in the 90 days after three ranking recommendations are made; the terms' version is now `2026-11-14`, and `/seo`, the report email (body 5), the ask under every prospect report and the cost guide all say it. Pull, reload, and rebuild the frontend; no migration. The backend and frontend must go together, or checkout records the new terms while the site still shows the old. Delete this once deployed and `/legal/seo-audit-terms` shows section 6.
@@ -39,7 +23,6 @@ Added 2026-11-14. The growth guarantee counts only recommendations meant to impr
 Started from a comparison of the top Perth SEO firms on 2026-11-15. All of them sell monthly retainers with a free call or free audit as the way in. Keep every thread here until it's shipped or the owner drops it.
 
 1. **Call-back form (the strategy piece).** Built 2026-11-15. The owner tried a timed booking the same day and dropped it. It asks for an email or phone number, plus an optional website and notes, and the owner gets back to them as soon as he can. Each request emails and texts the owner; listed under Calls in the dashboard. It replaced the project enquiry form on /contact, the home page, dealers, the portfolio case studies and the GBP page; /seo has a one-line link to it under the audits. Still to do:
-   - put the call-back link in the prospect report emails and under each report
    - rewrite the /seo FAQ "Is a free SEO audit worth anything?" if it reads against the offer to look at a site for free
    - the form's copy is about SEO; the owner is to go over how website and automation work is enquired about (the dealers and portfolio pages show it too)
    - measure requests, how many are reached and how many buy, from the Calls page and its statuses
@@ -79,11 +62,11 @@ Added 2026-11-15. Once the terms exist, sell it the way the website packages are
 
 Added 2026-11-19 ([`sample-outreach.md`](sample-outreach.md)). Deployed (seo 0035 migrated, app reloaded). Emby
 Cabinets (Scott), Sankey Tax and Accounting (Karen) and JSR Massage (Greg, named "Owner" on the site's therapists
-page, not in facts.md: check the name) are held; each is emailed only after you approve it in chat
-(`../ftp_search/_samples/tools/outreach/outreach.py approve <project>`). BennoAir is not held: no owner or contact
-name anywhere the pipeline holds; hold it with `--name` and `--source` once one is found. The read API's account
-cannot see `seo.SeoSampleReport` (nor `seo.SeoProspect`) until `python manage.py readapi grant-view --username
-<the read account>` is run on PythonAnywhere. Delete this once the three are decided.
+page, not in facts.md: check the name) are held; each is emailed by hand only after you say so in chat (the server's
+approve and send were retired on 2026-12-13). BennoAir is not held: no owner or contact name anywhere the pipeline
+holds; hold it with `--name` and `--source` once one is found. The read API's account cannot see
+`seo.SeoSampleReport` until `python manage.py readapi grant-view --username <the read account>` is run on
+PythonAnywhere. Delete this once the three are decided.
 
 ## Website pages: the three packages (owner)
 
@@ -135,26 +118,27 @@ Added 2026-11-23. `freethedesk.com.au` mail now arrives in a Google Workspace ma
 its four forwarding rules deleted. `hello@` and `admin@` are aliases on that user; a Gmail routing rule
 ("Catch-all: unknown addresses to ethan@") delivers every other address, `analytics@` included, to the same
 inbox. DNS: MX `smtp.google.com` (priority 1), SPF `include:_spf.google.com`, DKIM at `google._domainkey`.
-Mailgun on `mail.freethedesk.com.au` is unchanged and still sends receipts, sign-in codes and the outreach emails.
+Mailgun on `mail.freethedesk.com.au` is unchanged and still sends receipts and sign-in codes; the server's outreach
+emails were retired on 2026-12-13, and the sample emails go by hand from `ethan@`.
 
 - Send one email from a personal account to `ethan@`, `hello@`, `admin@` and `analytics@` and check all four
   arrive. `analytics@` is the one to watch: it is a personal Google account's address and must never be created
   as a Workspace user or alias, and its sign-in codes and Ads notices now arrive through the catch-all.
 - Send the same sample email to a Gmail and an Outlook inbox that have never had mail from freethedesk, once
   through the pipeline (Mailgun) and once by hand from `ethan@`, and compare where each lands.
-- If the mailbox lands in the inbox, change the sample emails to send through it instead of Mailgun (the approve
-  step and message log stay).
 - Choose the plan before the trial ends: the pricing page defaulted to the yearly commitment (A$9.90 a user a
   month); the flexible plan is A$11.80.
 - Google's daily DMARC reports to `hello@` now land in the inbox; filter them or point `rua` at another address.
 
-## Two core tests fail locally, not from the open log (found 2026-11-23)
+## Three tests fail locally, not from the open log (found 2026-11-23)
 
-- `core/tests/test_serializer_bounds.py::test_no_writable_string_field_is_unbounded`: five serializer fields with
-  no ceiling (`SeoMessageSendSerializer.to`, `SeoProspectUploadSerializer.email`, `SampleHoldSerializer.project` and
-  `.email`, `SampleUploadSerializer.project`).
+- `core/tests/test_serializer_bounds.py::test_no_writable_string_field_is_unbounded`: three serializer fields with
+  no ceiling (`SampleHoldSerializer.project` and `.email`, `SampleUploadSerializer.project`; the two prospect ones
+  went with the prospect reports on 2026-12-13).
 - `core/tests/view_tests/test_package_order_view.py::test_a_website_order_records_the_admin_price_and_half_due_now`:
-  expects the staff alert at `staff@example.com` and gets the address in the local `.env`.
+  expects the staff alert at `staff@example.com` and gets the address in the local `.env`. So does
+  `payments/tests/view_tests/test_stripe_webhook_view.py::test_a_paid_package_order_is_marked_paid_and_everyone_is_told`
+  (seen 2026-12-13).
 
 ## Industry SEO pages retired: watch the old addresses drop out (owner)
 
@@ -183,8 +167,8 @@ design perth". Read on 2026-12-06, that search had four advertisers, and two sit
 about five months old (CatalystHub and Enkindle). The page is linked from the Websites menu, the footer, the related
 cards of `/website-development` and `/web-design-subiaco`, and a sentence in three guides.
 
-- Pull the backend on PythonAnywhere: the footer of the prospect reports and website samples
-  (`seo/utils/prospect_links.py`) gains the page's link.
+- Pull the backend on PythonAnywhere: the footer of the website samples' reports (`seo/utils/report_page.py`)
+  gains the page's link.
 - Google Ads (702-260-4011), Websites ad group: pause the eight Perth-wide keywords, add "tradie web design perth",
   "tradie websites perth", "tradie website design" and "websites for tradies" as phrase keywords, and point the ad
   at the page. The budget stays at A$10 a day. Read the search terms and the call-back requests on 2026-12-20.
@@ -211,8 +195,8 @@ searches is not known: Google completes only "web design joondalup", and no Keyw
 The four link to each other from a question and their related cards, and every page links to them from the
 footer's new "Suburbs" column, which also holds Subiaco.
 
-- Pull the backend on PythonAnywhere: the footer of the prospect reports and website samples
-  (`seo/utils/prospect_links.py`) gains the suburb column.
+- Pull the backend on PythonAnywhere: the footer of the website samples' reports (`seo/utils/report_page.py`)
+  gains the suburb column.
 - Read where each page sits for "web design <suburb>" in Search Console around 2027-01-17. Google indexed all four
   on 2026-12-07 with no request made, finding them through the links between them. The Subiaco page took about
   five weeks to reach page two.
@@ -243,15 +227,9 @@ plugin's repository on 2026-12-09; the files are named at the top of its `_lib/c
   and say in the README what a run needs: Node.js 22 or later (`template/scripts/chrome.mjs` uses Node's built-in
   WebSocket) and Google Chrome. Its README also says the usage hook "reads only those figures"; it also reads an
   agent's opening prompt to find the project folder, though it records only the figures.
-- The footer of the prospect reports and website samples (`seo/utils/prospect_links.py`, `_EXPLORE`) does not carry
-  the link: whether prospects see a free redesign tool is the owner's call.
+- The footer of the website samples' reports (`seo/utils/report_page.py`, `_EXPLORE`) does not carry the link:
+  whether prospects see a free redesign tool is the owner's call.
 - Request indexing of `/b2c-seo-website-builder` in Search Console once the repository is public, and inspect
   `/seo-website-redesign` there for the redirect (2026-12-11).
 - Read the page again when the plugin changes: the Openverse stock search (no step runs it yet), the new-site mode
   and the legal pass (neither run on a real business yet) and the requirements are the lines most likely to date.
-
-## The Mac's virtualenv is behind the pinned platform package (found 2026-12-06)
-
-`venv` on the Mac has `freetheplatform` 0.37.1 and `requirements.txt` pins v0.41.0, so two tests in
-`seo/tests/view_tests/test_sample_outreach.py` fail there on `send() got an unexpected keyword argument 'plain'`.
-Reinstall the requirements.

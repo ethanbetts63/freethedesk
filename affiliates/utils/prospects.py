@@ -1,17 +1,24 @@
-"""Taking uploaded entries into the prospect table, and reading what became of them."""
+"""Taking uploaded entries from the podcast candidate finder into the prospect table."""
 
-from django.contrib.contenttypes.models import ContentType
 from django.db import IntegrityError, transaction
-from django.db.models import Case, CharField, OuterRef, Q, Subquery, Value, When
-from freetheplatform.messaging import Message, is_suppressed
+from django.db.models import Count
+from freetheplatform.messaging import is_suppressed
 
 from ..models import PodcastProspect
 from .names import first_name
-from .pitching import next_version
 
-# Statuses a prospect can show on the dashboard, composed from the row and the
-# message log. The message statuses are messaging's own words.
-STATUSES = ["queued", "sent", "delivered", "failed", "bounced", "suppressed", "signed_up", "excluded"]
+# The pitch versions a new row is spread across. The pitches were retired on 2026-12-13 (owner) and the column kept,
+# so a row still gets one; B was paused before then and is never given.
+ACTIVE_VERSIONS = [PodcastProspect.Version.A, PodcastProspect.Version.C]
+
+
+def next_version() -> str:
+    """The active version with the fewest prospects, so the lists stay level."""
+    counts = {
+        row["version"]: row["n"]
+        for row in PodcastProspect.objects.values("version").annotate(n=Count("id"))
+    }
+    return min(ACTIVE_VERSIONS, key=lambda v: (counts.get(v, 0), ACTIVE_VERSIONS.index(v)))
 
 
 def create_prospect(entry: dict) -> tuple[str, PodcastProspect | None]:
@@ -37,29 +44,3 @@ def create_prospect(entry: dict) -> tuple[str, PodcastProspect | None]:
         # Two uploads of the same address in one batch; the first one won.
         return "already_known", None
     return "created", prospect
-
-
-def with_status(queryset):
-    """Annotate ``message_status`` (the latest pitch's) and the composed ``status``."""
-    content_type = ContentType.objects.get_for_model(PodcastProspect)
-    latest = (
-        Message.objects.filter(
-            content_type=content_type,
-            object_id=OuterRef("pk"),
-            message_type__startswith="podcast_pitch.",
-        )
-        .order_by("-created_at")
-        .values("status")[:1]
-    )
-    return queryset.annotate(
-        message_status=Subquery(latest, output_field=CharField()),
-    ).annotate(
-        status=Case(
-            When(~Q(excluded_reason=""), then=Value("excluded")),
-            When(affiliate__isnull=False, then=Value("signed_up")),
-            When(pitched_at__isnull=True, then=Value("queued")),
-            When(message_status__isnull=True, then=Value("queued")),
-            default="message_status",
-            output_field=CharField(),
-        )
-    )

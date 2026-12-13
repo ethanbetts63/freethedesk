@@ -1,8 +1,8 @@
-"""A sample's companion report at ``freethedesk.com.au/reports/<business>-<token>``, beside the prospect reports.
+"""A sample's companion report at ``freethedesk.com.au/reports/<business>-<token>``: a preview's or a full build's.
 
-The same address, the same noindexed, uncached page and the same site footer as a prospect report
-(``prospect_links``); what differs is the strip over it, whose button opens the redesign the report describes, and
-that nothing is sent from here and no ask band follows: the report's own last section is the next step.
+A noindexed, uncached page with the site's footer (``report_page``) and a strip over it whose button opens the
+redesign the report describes. Nothing is sent from here, and no ask band follows: the report's own last section is the
+next step.
 """
 
 from html import escape
@@ -12,7 +12,7 @@ from django.utils.text import slugify
 from core.utils.urls import site_url
 
 from ..models import SeoSampleReport
-from .prospect_links import _MAIL_ICON, _PHONE_ICON, _STYLE, NAME_LENGTH, ROBOTS, site_footer
+from .report_page import _MAIL_ICON, _PHONE_ICON, _STYLE, NAME_LENGTH, ROBOTS, site_footer
 
 #: The picture a chat or text app shows beside the link: the site's own.
 PREVIEW_IMAGE = "/og-images/og-default.webp"

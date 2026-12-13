@@ -24,9 +24,6 @@ class SeoCallRequest(models.Model):
     # The page the request came from, for measuring the call as an offer.
     source = models.CharField(max_length=64, blank=True)
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.NEW, db_index=True)
-    prospect = models.ForeignKey(
-        "seo.SeoProspect", null=True, blank=True, on_delete=models.SET_NULL, related_name="call_requests",
-    )
     # The owner's own notes from the call.
     call_notes = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)

@@ -1,38 +1,46 @@
 # Website sample outreach
 
 Built 2026-11-19. A website sample (a prospect's whole site rebuilt as a demo, `../ftp_search/_samples/`) has a
-companion report at `freethedesk.com.au/reports/<business>-<token>` ([`seo-prospect-outreach.md`](seo-prospect-outreach.md),
-"Sample reports at the same address"). This is the email that sends that link: held, approved on the owner's word,
-sent once by the hourly run, the way the prospect reports go. Only freethedesk's own samples are emailed from here;
-Support Perth's are never held, so never sent.
+companion report at `freethedesk.com.au/reports/<business>-<token>`, a `SeoSampleReport` row served by
+`SeoReportPageView` (`seo/views/reports.py`). Every report the site serves at `/reports/` is one: a plugin preview's
+(`_prospect/tools/preview/render_companion.py --upload`) and a full build's (`_samples/tools/publish/publish.py`)
+alike, both through `POST /api/seo/samples/`. This is the email that sends that link. The server holds the contact and
+answers the email as it would go; the owner sends it by hand. Only freethedesk's own samples are emailed; Support
+Perth's are never held.
 
-## Decisions (owner, 2026-11-19)
+Until 2026-12-13 the server also approved and sent the email, and its follow-up, from the hourly
+`send_affiliate_outreach` run. That was retired with the prospect report emails and the podcast pitches (owner,
+2026-12-13): samples go by hand. The prospect reports' own `/reports/` pages went at the same time; their links 404.
 
-- **One subject, one body, the owner's words.** Subject `A redesign of {domain}`; the body below. Plain text only: no
-  HTML part, no picture, no attachment. The source copy is `../ftp_search/_prospect/outreach/call_script.md`, "The
-  sample email"; the server holds the same text in `seo/utils/sample_sending.py` (`SUBJECT`, `BODY`). Change both
-  together.
-- **A copy sent by hand** from the Workspace mailbox (`ethan@freethedesk.com.au`, since 2026-11-23) is typed in
-  Gmail's normal mode, with no formatting. Gmail's "plain text mode" breaks every line at about 75 characters, so
-  the email reads as a narrow column (owner, 2026-11-23).
+## Decisions (owner, 2026-11-19, as changed since)
+
+- **One subject, one body, the owner's words.** Subject `An interactive upgrade of www.{domain}` (the owner's trial
+  from 2026-12-13); the body below. The pipeline's copy is `../ftp_search/_samples/outreach/email.md`, which the
+  owner sends from with the report's comparison picture pasted in; the server holds the same text, without the
+  picture, in `seo/utils/sample_sending.py` (`SUBJECT`, `BODY`) and answers it at hold. Change both together.
+- **Sent by hand** from the Workspace mailbox (`ethan@freethedesk.com.au`, since 2026-11-23), typed in Gmail's normal
+  mode with no formatting. Gmail's "plain text mode" breaks every line at about 75 characters, so the email reads as
+  a narrow column (owner, 2026-11-23). Nothing is sent unless the owner says so in chat.
 - **The four titles** are the report's first four change cards in the order the report shows them (`companion.py`
   sorts by each card's first kind, UX first), sent by the pipeline at hold time and kept on the row.
-- **Held, then approved.** Nothing is sent unless the owner says so in chat. Approval names the page's SHA-256, so
-  what goes out is the page the owner read; a publish that changes the page, business or domain of an approved, unsent
-  sample holds it again.
-- **One first email per business.** A hold is refused for an address or domain another held sample has, or any
-  prospect report row has; a prospect report upload is refused for a business with a held sample. The hold view
-  checks it: production's MySQL does not build the conditional unique constraint on `email` (`models.W036`). The suppression
-  list applies at hold and at send.
-- **Follow-ups on the owner's word only.** No wait, no rotation: the same subject and email, its first paragraph
-  opening "Just following up on my previous email, in case it got buried." Once; `again` for another after it went.
+- **One first email per business.** A hold is refused for an address or domain another held sample has, or for an
+  address the retired prospect report emails (or the note after their call) went to, as the message log records
+  (`message_type` `seo_prospect.*` or `seo_followup`). The hold view checks it: production's MySQL does not build the
+  conditional unique constraint on `email` (`models.W036`). The suppression list applies at hold. The pipeline's
+  own check (`outreach.py hold`) reads the whole message log through the read API as well.
+- **A "no thanks" reply** is honoured by suppressing the address from the dashboard's Messages page.
 
 ## The body
+
+As the server holds it; the hand-sent copy adds the report's picture under the two links.
 
 ```
 Hi {first_name},
 
-My name's Ethan. I've rebuilt your website to look, rank and load better. I've hosted it on the links below so you can take a look. There's obviously no obligation but if you like it I'd love to talk to you about it.
+My name's Ethan Betts. I'm from Perth. I've rebuilt your website to look, rank and load better. I've hosted it on the links below so you can take a look. There's obviously no obligation but if you like it I'd love to talk to you about it.
+
+See the redesign itself here: {demo}
+You can read an explanation of the changes here: {link}
 
 The report goes through every change: what your site does now, what the redesign does instead, and why it matters to your customers or to Google. A few of them:
 
@@ -40,10 +48,6 @@ The report goes through every change: what your site does now, what the redesign
 2. {title}
 3. {title}
 4. {title}
-
-See the redesign itself here: {demo}
-
-You can read an explanation of the changes here: {link}
 
 If you want to go through it first, my number is below. I can explain any part of it. Reply 'no thanks' and I won't email again.
 
@@ -53,32 +57,27 @@ Director, freethedesk
 www.freethedesk.com.au
 ```
 
-## Design: the outreach fields on `SeoSampleReport`
+## The outreach fields on `SeoSampleReport`
 
-The email's state lives on the sample's own row (migration `seo` 0035), not on a `SeoProspect`. The sample row already
-owns the link, the page and its opens, and the link was sent out before any email existed; a prospect row would mean
-a second link and a second page for one report, and would carry fields a sample has no use for (report version,
-subjects and bodies in rotation, the recommendation count, purpose, metric). The one rule the two share, one first
-email per business, is a check across both tables at upload and hold. The prospect calls list, its `called` and reply
-fields, and the dashboard pages are not mirrored: a sample's call is the owner's, from the brief.
+The email's state lives on the sample's own row (migration `seo` 0035): the row already owns the link, the page and
+its opens.
 
 | Field                                          | Notes                                                                    |
 | ---------------------------------------------- | ------------------------------------------------------------------------ |
-| `contact_name`, `first_name`, `email`, `phone` | from the hold; never made up. Only `email` is required: with no name the greeting is "Hi there", as the prospect emails' is (owner, 2026-11-19) |
+| `contact_name`, `first_name`, `email`, `phone` | from the hold; never made up. Only `email` is required: with no name the greeting is "Hi there" (owner, 2026-11-19) |
 | `email_source`                                 | where the address and name came from                                     |
 | `domain`                                       | the subject's; the hold sets it, `publish.py` sends the same             |
 | `titles`                                       | the first four change titles                                             |
-| `page_sha256`                                  | the page as last uploaded; approval must name it                         |
-| `held_at`, `approved_at`, `sent_at`            | null `held_at`: not for email                                            |
-| `follow_up_queued_at`, `followed_up_at`        | the owner-triggered follow-up                                            |
-| `excluded_reason`                              | blank means eligible; set by hand (admin) to hold one back               |
+| `page_sha256`                                  | the page as last uploaded; the hold answers it                           |
+| `held_at`                                      | null: not for email                                                      |
+| `approved_at`, `sent_at`, `follow_up_queued_at`, `followed_up_at`, `excluded_reason` | what the retired server send recorded, kept as history; nothing sets them now. `sent_at` is null for a sample sent by hand |
 
 ## Opens and visits (owner, 2026-11-23)
 
-A sample logs who looked the way a prospect report does, through the same code (`seo/utils/report_opens.py`,
-[`seo-prospect-outreach.md`](seo-prospect-outreach.md), "The opens"): one `SeoSampleOpen` row (a `ReportOpen`, as
-`SeoProspectOpen` is) for each open, never one for the owner signed in, previews and crawlers marked `likely_bot`,
-no address kept. The counts take people only, and only from `sent_at` on (`report_opens.counted`).
+A sample logs who looked (`seo/utils/report_opens.py`): one `SeoSampleOpen` row (a `ReportOpen`) for each open,
+never one for the owner signed in, previews and crawlers marked `likely_bot`, no address kept. The counts take people
+only, and only from `sent_at` on (`report_opens.counted`); a sample sent by hand has no server `sent_at`, so the
+status endpoint counts none for it. The rows themselves are all there.
 
 - **The report** (`kind` `page`): each open of `/reports/<business>-<token>`, with the link's `?s=` as its source
   (`text` on the call brief's link).
@@ -98,31 +97,24 @@ open into one row, the only open whose time was known, and dropped the total.
 
 ## Endpoints (shared secret, `X-Internal-API-Key`)
 
+- `POST /api/seo/samples/`: the report page from the pipeline's publish. A new project gets a row and a link; a
+  project already here has its page replaced and keeps its link.
 - `POST /api/seo/samples/hold/`: `project`, `email`, `first_name`, `contact_name`, `phone`, `email_source`, `domain`,
-  `titles` (at least four). Answers the subject and body as they would go. 404 for a project not published; 409 for
-  `already_sent`, `already_known` (with `field`) or `suppressed`. Holding again replaces the details and takes back
-  any approval.
-- `POST /api/seo/samples/approve/`: `project`, `page_sha256`; `approved` 0 takes the word back. 409 for `not_held`,
-  `already_sent`, `incomplete` or `page_changed`.
-- `POST /api/seo/samples/follow-up/`: `project`, `again`. 409 for `not_sent`, `already_queued`,
-  `already_followed_up`, `excluded`, `suppressed`.
+  `titles` (at least four). Answers the subject and body as they would go, and the page's `page_sha256`. 404 for a
+  project not published; 409 for `already_sent`, `already_known` (with `field`) or `suppressed`. Holding again
+  replaces the details.
 - `GET /api/seo/samples/status/`: every sample's opens and redesign visits since its email went.
 
 One endpoint is public, with its own throttle scope (`sample-visit`): `POST /api/seo/samples/visit/`, form fields
 `demo` (the redesign's folder, letters, digits and hyphens) and `s`. 204 when logged or the owner's own; 400 for a
 `demo` that is not a folder name; 404 for one no sample has.
 
-**Send.** `send_affiliate_outreach` sends approved samples and queued sample follow-ups after the prospect reports,
-in the same Perth weekday window, ten seconds apart, up to `--reports` a run. Claim first
-(`filter(pk=..., sent_at__isnull=True).update(...)`), then
-`send(..., plain=True, related=sample, sender=settings.OUTREACH_SENDER)`. Message types `seo_sample` and
-`seo_sample_follow_up`, registered in `seo/apps.py`.
-
 ## The pipeline side
 
-`../ftp_search/_samples/tools/outreach/outreach.py`: `hold`, `approve`, `unapprove`, `follow-up`, `sync`, `todo` and
-`brief` (the one-page call brief, `_samples/projects/<project>/call_brief.pdf`). Its docstring says where the
-contact comes from. The outreach agent (`_prospect/prompts/outreach.md`) runs its `sync` and `todo` beside the
-prospect outbox's.
+`../ftp_search/_samples/tools/outreach/outreach.py`: `hold`, `email` (the hand-sent email's words and picture),
+`sent`, `called`, `replied`, `sync`, `todo` and `brief` (the one-page call brief,
+`_samples/projects/<project>/call_brief.pdf`). Its docstring says where the contact comes from. Its `approve`,
+`unapprove` and `follow-up` post to endpoints retired on 2026-12-13 and are refused with 404. The outreach agent's
+prompt is `_samples/prompts/10_outreach.md`.
 
-Tests: `seo/tests/view_tests/test_sample_outreach.py`; the opens and visits in `test_sample_report_views.py`.
+Tests: `seo/tests/view_tests/test_sample_outreach.py`; the page, opens and visits in `test_sample_report_views.py`.

@@ -17,7 +17,7 @@ urlpatterns += [
     path("api/", include("sales.urls")),
     path("api/", include("seo.urls")),
     path("api/", include("affiliates.urls")),
-    path("api/", include("affiliates.outreach_urls")),  # The podcast outreach half of affiliates.
+    path("api/", include("affiliates.outreach_urls")),  # The podcast candidate finder's upload.
     path("api/payments/", include("payments.urls")),
     # Staff management of accounts, the same API on all three sites.
     path("api/admin/users/", include("freetheplatform.auth.staff.urls")),

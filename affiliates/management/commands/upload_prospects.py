@@ -5,7 +5,6 @@ from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 
 from affiliates.models import PodcastProspect
-from affiliates.models import PodcastProspect
 from affiliates.serializers.prospect_upload import MAX_BATCH
 from affiliates.utils import scraper
 
@@ -33,7 +32,7 @@ class Command(BaseCommand):
         if not queue:
             self.stdout.write(self.style.WARNING("The queue is empty."))
             return
-        # Only a show rated high fit is uploaded (owner, 2026-10-30; the server pitches no other). Medium
+        # Only a show rated high fit is uploaded (owner, 2026-10-30). Medium
         # and low go to the archive unsent, opener and all, in case the rule changes; an unrated entry
         # has not been looked at yet and stays in the queue.
         rated = lambda entry: entry.get("relevance", "")  # noqa: E731

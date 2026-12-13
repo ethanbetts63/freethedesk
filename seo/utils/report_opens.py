@@ -1,7 +1,7 @@
-"""Who opened a report's link: one way of logging and one way of counting, for a prospect report and a sample's
-companion report alike (owner, 2026-11-23).
+"""Who opened a sample's companion report link, and who visited its redesign: one way of logging and one way of
+counting (owner, 2026-11-23).
 
-Every open by anyone but the owner signed in is a row (``ReportOpen``: ``SeoProspectOpen``, ``SeoSampleOpen``), with
+Every open by anyone but the owner signed in is a row (``ReportOpen``: ``SeoSampleOpen``), with
 where the link came from and whether a person or a link preview did it. The counts take only people, and only from
 the email's send on (``counted``): a look before it is the owner checking the page, or a preview.
 """
@@ -50,7 +50,7 @@ def signed_in_staff(request) -> bool:
 
 
 def record_open(report, request, kind: str = ReportOpen.Kind.PAGE, source: str | None = None) -> ReportOpen | None:
-    """One row per open of ``report`` (a prospect or a sample): when, of what, where the link came from, and whether
+    """One row per open of ``report`` (a sample): when, of what, where the link came from, and whether
     a person or a preview did it. ``source`` unset reads the link's own ``?s=``.
 
     The owner's own looks are not opens: none is logged while the browser is signed in as staff (owner, 2026-11-12).
