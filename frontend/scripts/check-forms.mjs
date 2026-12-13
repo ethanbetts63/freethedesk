@@ -49,7 +49,6 @@ checkFormLedger({
       track: 'B',
       summary: 'Three fields; the error sits above the button.',
     },
-    { file: 'app/unsubscribe/[token]/_components/UnsubscribeForm.tsx', track: 'B' },
 
     // Excluded, with the argument. Re-opening one means disagreeing with the
     // reason, not noticing a gap.

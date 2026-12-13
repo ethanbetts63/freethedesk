@@ -19,7 +19,6 @@ export interface CallRequest {
   source: string;
   status: CallStatus;
   status_label: string;
-  prospect: number | null;
   call_notes: string;
   created_at: string;
   updated_at: string;

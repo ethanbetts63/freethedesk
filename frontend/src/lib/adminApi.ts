@@ -69,122 +69,6 @@ export interface Affiliate extends StaffAccountFields {
   seo_subscriber_id?: number | null;
 }
 
-/** A podcast host the outreach cron pitches once. See _docs/affiliate-outreach.md. */
-export type ProspectStatus =
-  'queued' | 'sent' | 'delivered' | 'failed' | 'bounced' | 'suppressed' | 'signed_up' | 'excluded';
-export type PitchVersion = 'a' | 'b' | 'c';
-export type ProspectReply = 'none' | 'positive' | 'negative';
-/** The writer's guess at how well an SEO audit fits the show's audience; '' is unrated. */
-export type ProspectRelevance = 'high' | 'medium' | 'low' | '';
-
-export interface Prospect {
-  id: number;
-  email: string;
-  email_source: string;
-  podcast_name: string;
-  host_name: string;
-  first_name: string;
-  website: string;
-  apple_url: string;
-  genre: string;
-  episode_count: number;
-  latest_episode_title: string;
-  latest_episode_description: string;
-  last_release_date: string | null;
-  opener: string;
-  relevance: ProspectRelevance;
-  relevance_label: string;
-  version: PitchVersion;
-  version_label: string;
-  pitched_at: string | null;
-  reply: ProspectReply;
-  reply_label: string;
-  affiliate: number | null;
-  affiliate_name: string;
-  excluded_reason: string;
-  status: ProspectStatus;
-  scraped_on: string;
-  created_at: string;
-  updated_at: string;
-}
-
-/**
- * A business sent a free prospect SEO report, and the call that follows: the
- * calls list. See _docs/seo-prospect-outreach.md.
- */
-/** `held`: uploaded for its link, waiting for the owner's approval (owner, 2026-11-05); the rest are the email's. */
-export type ReportProspectStatus = 'held' | Exclude<ProspectStatus, 'signed_up'>;
-
-export interface ReportProspect {
-  id: number;
-  domain: string;
-  business: string;
-  slug: string;
-  report_version: string;
-  /** Where the report sits on the owner's machine. */
-  report_path: string;
-  contact_name: string;
-  email: string;
-  email_source: string;
-  phone: string;
-  overview: string;
-  issues: string[];
-  paid_searches: string[];
-  recommendation_count: number;
-  /** A business we hope will buy the full report, or a podcast host we hope will join the affiliate program. */
-  purpose: 'client' | 'affiliate' | 'partner';
-  subject_version: number;
-  subject_label: string;
-  subject: string;
-  /** A client gets 1 (the report email) or 2 (the owner's "three-hour bet"), levelled; an affiliate gets 3. */
-  body_version: number;
-  body_label: string;
-  /** What the business counts, named in body 2: bookings, calls, quotes, sales. */
-  metric: string;
-  /** The analyst's email, on rows from before the server composed every body; empty since. */
-  body: string;
-  /** The body as it goes or went, composed from the row. */
-  email_body: string;
-  sent_at: string | null;
-  status: ReportProspectStatus;
-  message_id: number | null;
-  /** The report's own page on the site (/reports/<business>-<token>): texted during a call, named in every email. */
-  report_link: string;
-  /** Opens of the link by people; link previews and crawlers are counted apart. */
-  opens: number;
-  last_opened_at: string | null;
-  /** Clicks by people from the report on to the SEO page. */
-  seo_clicks: number;
-  called_at: string | null;
-  call_notes: string;
-  reply: ProspectReply;
-  reply_label: string;
-  excluded_reason: string;
-  created_at: string;
-  updated_at: string;
-}
-
-/** One logged view of a prospect report: the page opened, or a click from it on to /seo. */
-export interface ProspectView {
-  id: number;
-  at: string;
-  kind: 'page' | 'pdf' | 'seo';
-  kind_label: string;
-  /** Where the link came from (email, follow-up, text, dashboard), or for a click where on the page it was. */
-  source: string;
-  /** The user agent in a few words: "iPhone · Safari", "WhatsApp preview". */
-  device: string;
-  user_agent: string;
-  likely_bot: boolean;
-  /** Why the counts leave it out ("a bot or preview", "before the email"), or empty when they take it. */
-  not_counted: string;
-}
-
-/** A prospect's own page: the row and every view of its report, newest first. */
-export interface ReportProspectDetail extends ReportProspect {
-  views: ProspectView[];
-}
-
 export type SiteSettings = PublicSiteSettings;
 
 /** What a message is about. One field for any model, rather than a pair per relation. */
@@ -226,8 +110,6 @@ export const PACKAGE_ORDER_TYPE = 'core.packageorder';
 export const DEALER_TYPE = 'dealers.dealer';
 export const SEO_SUBSCRIBER_TYPE = 'seo.seosubscriber';
 export const AFFILIATE_TYPE = 'affiliates.affiliate';
-export const PROSPECT_TYPE = 'affiliates.podcastprospect';
-export const REPORT_PROSPECT_TYPE = 'seo.seoprospect';
 
 export async function getEnquiries(
   params: Record<string, string | number | undefined>,
@@ -331,45 +213,6 @@ export async function updateAffiliate(
       body: JSON.stringify(changes),
     }),
   );
-}
-
-export async function getProspects(
-  params: Record<string, string | number | undefined>,
-): Promise<Paginated<Prospect>> {
-  return handleResponse(await authedFetch(`/api/admin/outreach/prospects/${queryString(params)}`));
-}
-
-export async function getProspect(id: number): Promise<Prospect> {
-  return handleResponse(await authedFetch(`/api/admin/outreach/prospects/${id}/`));
-}
-
-export async function updateProspect(
-  id: number,
-  changes: Partial<Pick<Prospect, 'reply' | 'excluded_reason'>>,
-): Promise<Prospect> {
-  return handleResponse(
-    await authedFetch(`/api/admin/outreach/prospects/${id}/`, {
-      method: 'PATCH',
-      body: JSON.stringify(changes),
-    }),
-  );
-}
-
-/** The "no thanks" replies to version C: the address goes on the suppression list. */
-export async function unsubscribeProspect(id: number): Promise<Prospect> {
-  return handleResponse(
-    await authedFetch(`/api/admin/outreach/prospects/${id}/unsubscribe/`, { method: 'POST' }),
-  );
-}
-
-export async function getReportProspects(
-  params: Record<string, string | number | undefined>,
-): Promise<Paginated<ReportProspect>> {
-  return handleResponse(await authedFetch(`/api/admin/seo/prospects/${queryString(params)}`));
-}
-
-export async function getReportProspect(id: number): Promise<ReportProspectDetail> {
-  return handleResponse(await authedFetch(`/api/admin/seo/prospects/${id}/`));
 }
 
 export async function getSiteSettings(): Promise<SiteSettings> {

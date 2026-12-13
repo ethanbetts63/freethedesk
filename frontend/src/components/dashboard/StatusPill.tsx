@@ -41,7 +41,6 @@ const STATUS: StatusMap = {
   suspended: { label: 'Suspended', tone: 'var(--status-suspended)' },
   denied: { label: 'Denied', tone: 'var(--status-spam)' },
 
-  held: { label: 'Awaiting approval', tone: 'var(--status-contacted)' },
   queued: { label: 'Queued', tone: 'var(--status-new)' },
   sent: { label: 'Sent', tone: 'var(--status-won)' },
   delivered: { label: 'Delivered', tone: 'var(--status-won)' },
@@ -50,16 +49,7 @@ const STATUS: StatusMap = {
   cancelled: { label: 'Cancelled', tone: 'var(--status-closed)' },
   suppressed: { label: 'Suppressed', tone: 'var(--status-closed)' },
 
-  // Podcast outreach. A prospect takes the message statuses above once pitched;
-  // these are the two the row itself decides, and the reply column's pair.
-  signed_up: { label: 'Signed up', tone: 'var(--status-qualified)' },
-  excluded: { label: 'Excluded', tone: 'var(--status-closed)' },
-  positive: { label: 'Positive', tone: 'var(--status-won)' },
-  negative: { label: 'Negative', tone: 'var(--status-spam)' },
-  none: { label: 'No reply', tone: 'var(--status-closed)' },
-
-  // Prospect reports: whether the owner has called the business yet.
-  to_call: { label: 'To call', tone: 'var(--status-new)' },
+  // Call-back requests: the owner has rung them.
   called: { label: 'Called', tone: 'var(--status-won)' },
 
   // Sale statuses, coloured by who the sale is waiting on rather than by how
@@ -136,27 +126,6 @@ export const saleStatuses = [
   'payment_confirmed',
   'completed',
   'cancelled',
-] as const;
-export const prospectStatuses = [
-  'queued',
-  'sent',
-  'delivered',
-  'failed',
-  'bounced',
-  'suppressed',
-  'signed_up',
-  'excluded',
-] as const;
-export const prospectReplies = ['none', 'positive', 'negative'] as const;
-export const reportProspectStatuses = [
-  'held',
-  'queued',
-  'sent',
-  'delivered',
-  'failed',
-  'bounced',
-  'suppressed',
-  'excluded',
 ] as const;
 export const messageStatuses = [
   'queued',
