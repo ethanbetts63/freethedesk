@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Last updated: 13 December 2026
+Last updated: 14 December 2026
 
 ## 1. About this policy
 
@@ -135,23 +135,7 @@ Our public website also uses three analytics tools. The signed-in portals and da
 
 ## 11. The b2c-seo-website-builder plugin
 
-b2c-seo-website-builder is an open-source plugin for Claude Code that redesigns a website or builds a new one. This section covers the plugin only. It runs on your own computer, inside Claude Code, under your own Claude account.
-
-**We receive nothing from it.** The plugin has no account with us, collects no telemetry and sends nothing to freethedesk. We cannot see who uses it, the sites it works on or anything it produces.
-
-When you run it, the plugin fetches, at your request:
-
-- the pages, images and documents of the website you name and, for a new website, of the competitors' websites you approve;
-- the business's public Google profile and its reviews, read in your own Chrome browser;
-- place data from OpenStreetMap, to which it sends the business's address and the names of the suburbs it serves, and nothing about you;
-- if you ask for the optional legal pass, the text of laws from official sources; and
-- the software packages and fonts the new website is built with.
-
-What it fetches and writes is kept in the project folder it creates on your computer. It does not publish the website or send it anywhere.
-
-The plugin's one hook records, for each of its agents that finishes, the agent's name, the model it used, its token counts and its start and end times, in a file named `run-agents.jsonl` in the project folder. That file stays on your computer.
-
-Claude Code sends your instructions and the material the plugin works on to Anthropic so that Claude can do the work. That is handled under your own agreement with Anthropic and its privacy policy, not this policy.
+b2c-seo-website-builder, our open-source plugin for Claude Code, has a privacy policy of its own: the [b2c-seo-website-builder privacy policy](/legal/b2c-seo-website-builder-privacy). In short, the plugin runs on your own computer and sends nothing to us.
 
 ## 12. Access and correction
 

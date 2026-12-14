@@ -27,6 +27,7 @@ Perth-based, working primarily in Perth with clients in cities across Australia.
 ## Company
 - [Contact](https://www.freethedesk.com.au/contact): Start a conversation about a website, web application, automation or SEO project, by form, phone or email.
 - [Privacy policy](https://www.freethedesk.com.au/legal/privacy)
+- [b2c-seo-website-builder privacy policy](https://www.freethedesk.com.au/legal/b2c-seo-website-builder-privacy): the plugin's own policy; it sends nothing to freethedesk
 - [Dealer subscription terms](https://www.freethedesk.com.au/legal/dealer-subscription-terms)
 - [SEO subscription terms](https://www.freethedesk.com.au/legal/seo-subscription-terms)
 

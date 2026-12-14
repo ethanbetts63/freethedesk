@@ -237,7 +237,7 @@ export const STATIC_PAGES = {
   // The open-source Claude Code plugin (owner, 2026-12-09). Free, so no `service`: its own
   // SoftwareApplication node is emitted by the page. At the plugin's own name since 2026-12-11.
   '/b2c-seo-website-builder': {
-    updated: '2026-12-13',
+    updated: '2026-12-14',
     label: 'Website redesign plugin',
     title: 'b2c-seo-website-builder: Free Claude Code Plugin for SEO Website Redesigns',
     description:
@@ -281,10 +281,17 @@ export const STATIC_PAGES = {
       'Call or email freethedesk, Dianella-based and by appointment only, or leave your number and we will ring you back about your site.',
   },
   '/legal/privacy': {
-    updated: '2026-12-13',
+    updated: '2026-12-14',
     label: 'Privacy policy',
     title: 'Privacy Policy',
     description: 'How freethedesk collects, uses, stores and discloses personal information.',
+  },
+  '/legal/b2c-seo-website-builder-privacy': {
+    updated: '2026-12-14',
+    label: 'Plugin privacy policy',
+    title: 'b2c-seo-website-builder Privacy Policy',
+    description:
+      'The b2c-seo-website-builder plugin sends nothing to freethedesk. What it fetches, from which services, and what it keeps on your computer.',
   },
   '/legal/customer-terms': {
     updated: '2026-10-24',

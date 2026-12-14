@@ -59,6 +59,7 @@ const COLUMNS: FooterColumn[] = [
     label: 'Terms & policies',
     links: [
       { href: '/legal/privacy', label: 'Privacy policy' },
+      { href: '/legal/b2c-seo-website-builder-privacy', label: 'Plugin privacy policy' },
       { href: '/legal/dealer-subscription-terms', label: 'Dealer subscription terms' },
       { href: '/legal/customer-terms', label: 'Customer terms' },
       { href: '/legal/seo-audit-terms', label: 'SEO audit terms' },

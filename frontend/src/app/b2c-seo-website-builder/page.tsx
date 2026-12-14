@@ -183,17 +183,15 @@ function Steps() {
 
 /** Text with the README's inline code (a pair of backticks) drawn as code. */
 function WithCode({ text }: { text: string }) {
-  return text
-    .split('`')
-    .map((part, index) =>
-      index % 2 === 1 ? (
-        <code key={part} className="font-mono text-text-primary">
-          {part}
-        </code>
-      ) : (
-        part
-      ),
-    );
+  return text.split('`').map((part, index) =>
+    index % 2 === 1 ? (
+      <code key={part} className="font-mono text-text-primary">
+        {part}
+      </code>
+    ) : (
+      part
+    ),
+  );
 }
 
 /** The plugin README's opener, word for word: its scene, what it is and what it does. */
@@ -465,6 +463,9 @@ function InstallBand() {
               </a>
               <Link className={supportLinkClassName} href="/contact">
                 Contact us <span aria-hidden="true">→</span>
+              </Link>
+              <Link className={supportLinkClassName} href="/legal/b2c-seo-website-builder-privacy">
+                Privacy policy <span aria-hidden="true">→</span>
               </Link>
             </div>
           </div>
