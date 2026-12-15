@@ -3,7 +3,6 @@ import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
 import { ClarityAnalytics } from '@/components/analytics/ClarityAnalytics';
-import { CloudflareWebAnalytics } from '@/components/analytics/CloudflareWebAnalytics';
 import { ContactClickTracking } from '@/components/analytics/ContactClickTracking';
 import { GoogleAnalytics } from '@/components/analytics/GoogleAnalytics';
 import { ScrollToTop } from '@/components/common/ScrollToTop';
@@ -79,10 +78,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const clarityId = clarityProjectId();
-  // Vercel's two scripts are served by Vercel alone and 404 on the Worker, which has Cloudflare's own instead.
+  // Vercel's two scripts are served by Vercel alone and 404 on the Worker. There, Cloudflare Web Analytics stands in:
+  // the zone's automatic setup injects its beacon into every page, so nothing here loads it (the CSP allows it).
   const cloudflare = onCloudflare();
-  const cloudflareAnalyticsToken =
-    cloudflare && isProductionSite() ? (process.env.CF_WEB_ANALYTICS_TOKEN ?? '') : '';
 
   return (
     <html lang="en">
@@ -105,7 +103,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <SpeedInsights />
           </>
         )}
-        {cloudflareAnalyticsToken && <CloudflareWebAnalytics token={cloudflareAnalyticsToken} />}
         {clarityId && <ClarityAnalytics projectId={clarityId} />}
         {GA_MEASUREMENT_ID && (
           <>

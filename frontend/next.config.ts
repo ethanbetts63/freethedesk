@@ -20,7 +20,11 @@ const GUIDE_IMAGE_SLUGS = readdirSync(path.join(process.cwd(), 'public', 'images
   .map((file) => file.slice(0, -'.webp'.length))
   .join(',');
 
-/** Vercel's Web Analytics and Speed Insights on Vercel; Cloudflare's Web Analytics beacon on the Worker. */
+/**
+ * Vercel's Web Analytics and Speed Insights on Vercel. On the Worker, Cloudflare Web Analytics: the zone's automatic
+ * setup injects its beacon into each page, which loads from static.cloudflareinsights.com and reports to
+ * cloudflareinsights.com.
+ */
 const HOST_ANALYTICS = ON_CLOUDFLARE
   ? {
       script: ['https://static.cloudflareinsights.com'],
