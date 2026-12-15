@@ -42,12 +42,14 @@ My name's Ethan Betts. I'm from Perth. I've rebuilt your website to look, rank a
 See the redesign itself here: {demo}
 You can read an explanation of the changes here: {link}
 
-The report goes through every change: what your site does now, what the redesign does instead, and why it matters to your customers or to Google. A few of them:
+The explanation report goes through every change: what your site does now, what the redesign does instead, and why it matters to your customers or to Google. A few of them:
 
 1. {title}
 2. {title}
 3. {title}
 4. {title}
+
+What it costs: this site is $899 to put live, which includes a round of changes so that it meets your standards and preferences. After that it's $35 a month for hosting, security updates and small changes, with no lock-in contract. Online shops and booking systems are extra and quoted upfront. The site and domain stay in your name.
 
 If you want to go through it first, my number is below. I can explain any part of it. Reply 'no thanks' and I won't email again.
 
