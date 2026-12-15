@@ -233,3 +233,12 @@ plugin's repository on 2026-12-09; the files are named at the top of its `_lib/c
   `/seo-website-redesign` there for the redirect (2026-12-11).
 - Read the page again when the plugin changes: the Openverse stock search (no step runs it yet), the new-site mode
   and the legal pass (neither run on a real business yet) and the requirements are the lines most likely to date.
+
+## Cloudflare move: what follows it (found 2026-12-15)
+
+The frontend moved from Vercel to Cloudflare Workers on 2026-12-15 (`_docs/deployment.md`).
+
+1. **Retire Vercel after 2026-12-22 (owner).** Until then it is the rollback and must keep building. After: remove the project's domains and disconnect or delete the project in Vercel, drop Vercel's copy of `FTP_PROXY_SECRET`, and remove `@vercel/analytics`, `@vercel/speed-insights`, `vercel.json`, `scripts/vercel-install.sh` and the Vercel branches in `next.config.ts`, `src/lib/deploy.ts` and `src/app/layout.tsx`.
+2. **Registry copies changed locally.** `src/lib/articles.ts` and `src/lib/guideView.ts` read the guides bundled at build time (`import.meta.glob`), not from disk, since a Worker has no file system; each says so in its header. Carry the change into `../freetheplatform`'s registry, or the next sync undoes it and the guides vanish on Cloudflare.
+3. **Visitor address in the shared package.** `clientIpFrom` in `@freetheplatform/web-security` trusts `x-real-ip`, then the first `x-forwarded-for` entry, as Vercel sets them; on Cloudflare a visitor can send those headers themselves. FreeTheDesk's `src/lib/serverApi.ts` reads `cf-connecting-ip` instead when `DEPLOY_HOST=cloudflare`. Any other site that moves to Cloudflare needs the same rule; best placed in the shared package, chosen by a deploy setting, never by which headers arrive.
+4. **Headers on a few Worker responses.** Redirects made by `next.config.ts`, `/_next/image` and the `/api/*` proxy lack the site headers (HSTS, `X-Frame-Options`, `nosniff`, Referrer-Policy, Permissions-Policy) that Vercel added to them. Pages and static files have them. Add them with a Cloudflare Transform Rule (response headers) or in the Worker, if wanted.
