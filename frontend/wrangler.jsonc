@@ -11,9 +11,9 @@
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "freethedesk" }],
   // next/image's optimiser.
   "images": { "binding": "IMAGES" },
-  // Beside PythonAnywhere (us-east-1): a page makes its Django calls one after another, so the Worker runs next to
-  // Django rather than next to the visitor.
-  "placement": { "region": "aws:us-east-1" },
+  // Beside Django on the OVH server in Sydney (ap-southeast-2): a page makes its Django calls one after another, so
+  // the Worker runs next to Django rather than next to the visitor.
+  "placement": { "region": "aws:ap-southeast-2" },
   "observability": { "enabled": true },
   // Plain settings only, all public. `npm run deploy` also builds with them, since the NEXT_PUBLIC_ ones and
   // DJANGO_API_URL (next.config's rewrites) are fixed at build time. The one secret, FTP_PROXY_SECRET, is set in the
