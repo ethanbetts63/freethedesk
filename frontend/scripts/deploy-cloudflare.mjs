@@ -61,13 +61,20 @@ for (const name of ['DEPLOY_HOST', 'DJANGO_API_URL']) {
 const work = mkdtempSync(path.join(os.tmpdir(), 'ftd-deploy-'));
 try {
   console.log(`deploy: building ${head.slice(0, 7)} in ${work}`);
-  // The frontend's own tree at HEAD (`HEAD:frontend`), unpacked as `<work>/frontend`.
+  // The frontend's tree at HEAD, unpacked as `<work>/frontend`. From the repository root: run in a subdirectory,
+  // git archive keeps only that subdirectory's paths.
   const archive = path.join(work, 'frontend.tar');
-  git('archive', '--format=tar', '--prefix=frontend/', '-o', archive, 'HEAD:frontend');
+  run('git', ['archive', '--format=tar', '-o', archive, 'HEAD', 'frontend'], {
+    cwd: git('rev-parse', '--show-toplevel'),
+  });
   run('tar', ['-xf', archive, '-C', work]);
 
   const copy = path.join(work, 'frontend');
-  const env = { ...process.env, ...vars };
+  // Without the npm_* variables `npm run` set for this tree, which would point the copy's npm back here.
+  const inherited = Object.fromEntries(
+    Object.entries(process.env).filter(([name]) => !name.toLowerCase().startsWith('npm_')),
+  );
+  const env = { ...inherited, ...vars };
   run('npm', ['ci', '--no-audit', '--no-fund'], { cwd: copy, env });
   run('npx', ['opennextjs-cloudflare', 'build'], { cwd: copy, env });
   run('npx', ['opennextjs-cloudflare', 'deploy'], { cwd: copy, env });
