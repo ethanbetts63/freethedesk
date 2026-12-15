@@ -10,12 +10,16 @@
 //
 // The build runs with the Worker's own `vars` from wrangler.jsonc, since some of them are fixed at build time: the
 // NEXT_PUBLIC_ values, DJANGO_API_URL (next.config's rewrites) and DEPLOY_HOST (the CSP).
+//
+// Workers serves public/ and /_next/static straight from its static assets, without running the Worker, so
+// next.config's headers() never reach those files the way they do on Vercel. The same headers go into the assets'
+// `_headers` file, read from next.config itself so the two cannot drift.
 
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import ts from 'typescript';
 
@@ -28,6 +32,27 @@ function run(command, args, options = {}) {
     throw new Error(`${command} ${args.join(' ')} failed (exit ${result.status}).`);
   }
   return result;
+}
+
+/**
+ * next.config's site-wide headers as a Workers `_headers` file. next.config is evaluated as the build saw it: in
+ * the copy, with the Worker's vars (the CSP depends on DEPLOY_HOST).
+ */
+async function writeAssetHeaders(copy, vars) {
+  const cwd = process.cwd();
+  const saved = { ...process.env };
+  try {
+    process.chdir(copy);
+    Object.assign(process.env, vars);
+    const { default: config } = await import(pathToFileURL(path.join(copy, 'next.config.ts')).href);
+    const site = (await config.headers()).find((rule) => rule.source === '/(.*)');
+    if (!site) throw new Error("deploy: next.config has no '/(.*)' headers.");
+    const lines = ['/*', ...site.headers.map(({ key, value }) => `  ${key}: ${value}`)];
+    writeFileSync(path.join(copy, '.open-next', 'assets', '_headers'), `${lines.join('\n')}\n`);
+  } finally {
+    process.chdir(cwd);
+    process.env = saved;
+  }
 }
 
 function git(...args) {
@@ -77,6 +102,7 @@ try {
   const env = { ...inherited, ...vars };
   run('npm', ['ci', '--no-audit', '--no-fund'], { cwd: copy, env });
   run('npx', ['opennextjs-cloudflare', 'build'], { cwd: copy, env });
+  await writeAssetHeaders(copy, vars);
   run('npx', ['opennextjs-cloudflare', 'deploy'], { cwd: copy, env });
   console.log(`deploy: ${head.slice(0, 7)} is live on the Worker.`);
 } finally {
