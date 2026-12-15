@@ -86,10 +86,9 @@ env:
     - MAILGUN_API_KEY
     - MAILGUN_DOMAIN
     - MAILGUN_WEBHOOK_SIGNING_KEY
-    - TWILIO_ACCOUNT_SID
-    - TWILIO_AUTH_TOKEN
-    - TWILIO_MESSAGING_SERVICE_SID
-    - TWILIO_PHONE_NUMBER
+    # No TWILIO_* yet: PythonAnywhere has none set, so SMS is off in production today. When it is set up, add
+    # TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_MESSAGING_SERVICE_SID and TWILIO_PHONE_NUMBER here and in
+    # .kamal/secrets (as FREETHEDESK_TWILIO_*).
     # Not secret, but personal (the owner's address and number), so kept out of the repository too.
     - ADMIN_EMAIL
     - ADMIN_NUMBER
