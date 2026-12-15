@@ -49,6 +49,8 @@ frozenlist==1.8.0
     # via
     #   aiohttp
     #   aiosignal
+gunicorn==27.0.1
+    # via -r requirements.in
 idna==3.19
     # via
     #   requests
@@ -107,5 +109,7 @@ tzdata==2026.3
     # via django
 urllib3==2.7.0
     # via requests
+whitenoise==6.12.0
+    # via -r requirements.in
 yarl==1.24.5
     # via aiohttp

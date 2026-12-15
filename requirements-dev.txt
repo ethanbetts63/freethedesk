@@ -57,12 +57,14 @@ faker==40.38.0
     # via
     #   -r requirements-dev.in
     #   factory-boy
-freetheplatform @ git+https://github.com/ethanbetts63/freetheplatform@v0.37.1
+freetheplatform @ git+https://github.com/ethanbetts63/freetheplatform@v0.41.0
     # via -r requirements.in
 frozenlist==1.8.0
     # via
     #   aiohttp
     #   aiosignal
+gunicorn==27.0.1
+    # via -r requirements.in
 idna==3.19
     # via
     #   requests
@@ -148,6 +150,8 @@ urllib3==2.7.0
     # via requests
 wheel==0.48.0
     # via pip-tools
+whitenoise==6.12.0
+    # via -r requirements.in
 yarl==1.24.5
     # via aiohttp
 

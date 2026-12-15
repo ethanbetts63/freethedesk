@@ -53,3 +53,9 @@ pypdf
 reportlab
 
 stripe
+
+# The application server and static files in the container on the OVH server
+# (Kamal; see _docs/deployment.md). PythonAnywhere runs its own WSGI server and
+# ignores gunicorn; WhiteNoise serves the admin's and DRF's static files there too.
+gunicorn
+whitenoise

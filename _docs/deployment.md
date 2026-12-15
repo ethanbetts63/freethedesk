@@ -123,6 +123,50 @@ PythonAnywhere.
 - **Roll back** to a previous Worker version: dashboard → Workers →
   freethedesk → Deployments, or `npx wrangler rollback`.
 
+## OVH server (Kamal): prepared, not live
+
+Since 2026-12-15 the repository can also run as a container on the OVH
+server `ftd-syd-1` (Sydney), deployed with Kamal from this Mac and reached
+only through a Cloudflare Tunnel. **Nothing is deployed there yet**:
+`api.freethedesk.com.au` is still PythonAnywhere, and the sections above still
+apply. The plan, the rehearsal and the cut-over are in
+`redesigns/.notes/backend-hosting-runbook.md` (outside this repository).
+
+| File                                  | What it is                                                                                                                                             |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Dockerfile`                          | Python 3.12 slim (Debian trixie), two stages. freetheplatform is fetched with a build secret that never reaches a layer                                |
+| `.dockerignore`                       | Keeps `.env`, the venv, private media and the frontend out, except `frontend/content/` and `frontend/public/logo-mark.png`, which the API reads        |
+| `bin/docker-entrypoint`               | In the web container, `migrate` and `check --deploy --fail-level WARNING` before gunicorn; a failure keeps the old container serving                   |
+| `config/gunicorn_conf.py`             | 2 workers × 2 threads (`WEB_CONCURRENCY`), 60 s timeout                                                                                                |
+| `config/deploy.yml`                   | Production: `api.freethedesk.com.au`, database `freethedesk` on the `infra-mysql` accessory, volume `freethedesk_private_media` at `/app/private-media` |
+| `config/deploy.rehearsal.yml`         | `kamal deploy -d rehearsal`: `api-next.freethedesk.com.au`, its own database and volume, no Mailgun or Twilio credentials                              |
+| `.kamal/secrets-common`, `secrets`, … | Lookups only, from Bitwarden through Kamal's `bitwarden` adapter; no value is ever in the repository                                                   |
+
+What changed for PythonAnywhere too, all harmless there:
+
+- **`gunicorn` and `whitenoise`** are in `requirements.in`. WhiteNoise serves
+  the admin's and DRF's static files wherever `DEBUG` is off, from the
+  manifest `collectstatic` writes (`STORAGES`); PythonAnywhere's own static
+  mapping keeps working.
+- **`/up`** (`core.utils.middleware.UpCheckMiddleware`, first in
+  `MIDDLEWARE`) answers kamal-proxy's health check before the host check, with
+  `SELECT 1`. A request through Cloudflare (it carries `CF-Connecting-IP`)
+  falls through to a 404. `/api/health/` stays the uptime monitor's address.
+- **`TRUST_CF_CONNECTING_IP`**, off unless set. On the OVH server it is `true`,
+  and `CloudflareClientMiddleware` makes Cloudflare's `CF-Connecting-IP` the
+  request's address, the way `ForwardedClientMiddleware` does for a verified
+  Server Action (which still wins: it runs after). `check --deploy` warns
+  (`core.W001`, `core.W002`) if the setting is on and the middleware is missing
+  or misplaced. It must stay off on PythonAnywhere, where anyone can send the
+  header.
+- **`LOGGING`** sends everything at INFO and above to stderr, so
+  `kamal app logs` shows it.
+
+Before a deploy: `colima start`, then
+`export BW_ACCOUNT=<Bitwarden email>` and `export BW_SESSION="$(bw unlock --raw)"`.
+The Bitwarden items and their fields are named at the top of each
+`.kamal/secrets*` file.
+
 ### Vercel, retired 2026-12-15
 
 The Vercel project `freethedesk` (team `nahte12321-3250s-projects`) was deleted

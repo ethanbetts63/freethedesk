@@ -1,0 +1,24 @@
+# The rehearsal destination: `kamal deploy -d rehearsal` reads config/deploy.yml, then this on top.
+# A separate copy on api-next.freethedesk.com.au that shares nothing with production but the server: its own
+# database, its own volume, a Stripe test key, and no Mailgun or Twilio credentials, so no real email or text
+# can go out (sends fail and are recorded as failed).
+proxy:
+  host: api-next.freethedesk.com.au
+
+env:
+  clear:
+    ALLOWED_HOSTS: api-next.freethedesk.com.au
+    API_SERVER_URL: https://api-next.freethedesk.com.au
+    DB_NAME: freethedesk_rehearsal
+    DB_USER: freethedesk_rehearsal
+  # Replaces production's list (Kamal merges a destination's arrays by replacing them).
+  secret:
+    - SECRET_KEY
+    - DB_PASSWORD
+    - STRIPE_SECRET_KEY
+    - STRIPE_WEBHOOK_SECRET
+    - FTP_PROXY_SECRET
+    - INTERNAL_API_KEY
+
+volumes:
+  - freethedesk_private_media_rehearsal:/app/private-media

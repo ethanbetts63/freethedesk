@@ -6,6 +6,8 @@ class CoreConfig(AppConfig):
     name = "core"
 
     def ready(self):
+        from core import checks  # noqa: F401  (registers the site's deployment checks)
+
         # Display names for message-type slugs; an unregistered slug still sends
         # and just shows as itself in the dashboard.
         from freetheplatform.messaging import registry

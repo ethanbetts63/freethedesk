@@ -1,0 +1,110 @@
+# Kamal: the API on the OVH server (ftd-syd-1), behind Cloudflare Tunnel. Prepared 15 Dec 2026, not live:
+# api.freethedesk.com.au still points at PythonAnywhere. See _docs/deployment.md and
+# redesigns/.notes/backend-hosting-runbook.md (outside this repository).
+#
+# Rehearsal first: `kamal setup -d rehearsal` (config/deploy.rehearsal.yml, api-next.freethedesk.com.au).
+# Secrets come from Bitwarden (.kamal/secrets*): export BW_ACCOUNT and BW_SESSION first.
+service: freethedesk
+image: freethedesk-api
+minimum_version: 2.12.0
+
+servers:
+  web:
+    hosts:
+      - 51.161.180.16
+    options:
+      # Hard caps; set again from the rehearsal's `docker stats`.
+      memory: 700m
+      cpus: 1.5
+
+proxy:
+  host: api.freethedesk.com.au
+  app_port: 8000
+  # TLS ends at Cloudflare; the tunnel carries it from there.
+  ssl: false
+  # Pass on Cloudflare's X-Forwarded-Proto (SECURE_PROXY_SSL_HEADER) and X-Forwarded-For.
+  forward_headers: true
+  response_timeout: 60
+  healthcheck:
+    # core.utils.middleware.UpCheckMiddleware: answers whatever the Host, runs SELECT 1.
+    path: /up
+    interval: 2
+    timeout: 3
+  buffering:
+    # Under Cloudflare's 100 MB request limit.
+    max_request_body: 50_000_000
+  logging:
+    request_headers:
+      - CF-Connecting-IP
+      - CF-Ray
+      - User-Agent
+  run:
+    # kamal-proxy opens no host port: cloudflared reaches it on Docker's network, and Docker's published ports
+    # would bypass the firewall. Every site on the server must carry this same run block.
+    publish: false
+
+registry:
+  # Kamal's own registry on the Mac; the server pulls through the SSH connection. No account, no password.
+  server: localhost:5555
+
+builder:
+  # The server is amd64; this Mac is arm64 (Colima with Rosetta).
+  arch: amd64
+  # freetheplatform is private: a read-only token, mounted for one build step (Dockerfile).
+  secrets:
+    - GITHUB_TOKEN
+
+ssh:
+  user: deploy
+  keys:
+    - ~/.ssh/ovh_ftd_ed25519
+  keys_only: true
+
+env:
+  clear:
+    DEBUG: "false"
+    SITE_URL: https://www.freethedesk.com.au
+    ALLOWED_HOSTS: api.freethedesk.com.au
+    API_SERVER_URL: https://api.freethedesk.com.au
+    # infra-mysql: the MySQL 8.4 accessory, reachable only on Docker's private "kamal" network.
+    DB_HOST: infra-mysql
+    DB_PORT: "3306"
+    DB_NAME: freethedesk
+    DB_USER: freethedesk
+    # Only Cloudflare can reach this server, so its CF-Connecting-IP is the visitor's address.
+    TRUST_CF_CONNECTING_IP: "true"
+    # gunicorn workers (config/gunicorn_conf.py).
+    WEB_CONCURRENCY: "2"
+  secret:
+    - SECRET_KEY
+    - DB_PASSWORD
+    - STRIPE_SECRET_KEY
+    - STRIPE_WEBHOOK_SECRET
+    # The same value the freethedesk Worker holds.
+    - FTP_PROXY_SECRET
+    - INTERNAL_API_KEY
+    - MAILGUN_API_KEY
+    - MAILGUN_DOMAIN
+    - MAILGUN_WEBHOOK_SIGNING_KEY
+    - TWILIO_ACCOUNT_SID
+    - TWILIO_AUTH_TOKEN
+    - TWILIO_MESSAGING_SERVICE_SID
+    - TWILIO_PHONE_NUMBER
+    # Not secret, but personal (the owner's address and number), so kept out of the repository too.
+    - ADMIN_EMAIL
+    - ADMIN_NUMBER
+
+volumes:
+  # Where PRIVATE_MEDIA_ROOT points in the image; all four private storages live under it.
+  - freethedesk_private_media:/app/private-media
+
+# Old containers kept for `kamal rollback`; 3 keeps the 75 GB disk comfortable.
+retain_containers: 3
+# The first boot runs migrations.
+deploy_timeout: 120
+drain_timeout: 30
+
+aliases:
+  console: app exec --interactive --reuse "python manage.py shell"
+  manage: app exec --reuse python manage.py
+  logs: app logs -f

@@ -70,7 +70,14 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    # The OVH server's deploy health check: answers before anything reads the Host header.
+    "core.utils.middleware.UpCheckMiddleware",
     "django.middleware.security.SecurityMiddleware",
+    # Admin and DRF static files, in the container and on PythonAnywhere alike.
+    "whitenoise.middleware.WhiteNoiseMiddleware",
+    # Behind Cloudflare Tunnel only (TRUST_CF_CONNECTING_IP): the visitor's address from CF-Connecting-IP.
+    # Before the next one, so a Server Action's verified address still wins.
+    "core.utils.middleware.CloudflareClientMiddleware",
     # Before anything that reads an address: trusts X-FTP-Client-IP only with the proxy secret.
     "freetheplatform.security.proxy.ForwardedClientMiddleware",
     "core.utils.middleware.NoCacheApiMiddleware",
@@ -149,6 +156,19 @@ USE_TZ = True
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 PRIVATE_MEDIA_ROOT = BASE_DIR / "private-media"
+# Hashed, compressed static files served by WhiteNoise wherever DEBUG is off. Chosen from DEBUG at import, not
+# left to the test runner (which turns DEBUG off later): local work and the suite read the plain files, while
+# `collectstatic` on a server and in the container image writes the manifest production reads.
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {
+        "BACKEND": (
+            "django.contrib.staticfiles.storage.StaticFilesStorage"
+            if DEBUG
+            else "whitenoise.storage.CompressedManifestStaticFilesStorage"
+        )
+    },
+}
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 REST_FRAMEWORK = {
@@ -261,6 +281,22 @@ FTP_AUTH = {
 # Cloudflare Worker holds the same value. Unset, server-side calls are keyed on
 # the Worker's egress address.
 FTP_SECURITY = {"PROXY_SECRET": os.getenv("FTP_PROXY_SECRET", "")}
+
+# On only on the OVH server, where Cloudflare Tunnel is the one way in and so Cloudflare's CF-Connecting-IP is
+# the visitor's address (core.utils.middleware.CloudflareClientMiddleware). Off on PythonAnywhere, where `api.`
+# is DNS-only and anybody can send the header.
+TRUST_CF_CONNECTING_IP = os.getenv("TRUST_CF_CONNECTING_IP", "false").lower() == "true"
+
+# Everything to stderr, so `kamal app logs` (and PythonAnywhere's error log) shows Django's and the package's
+# warnings and errors. Django's own default sends nothing anywhere when DEBUG is off.
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {"plain": {"format": "{levelname} {name}: {message}", "style": "{"}},
+    "handlers": {"console": {"class": "logging.StreamHandler", "formatter": "plain"}},
+    "root": {"handlers": ["console"], "level": os.getenv("LOG_LEVEL", "INFO")},
+    "loggers": {"django": {"handlers": ["console"], "level": "INFO", "propagate": False}},
+}
 
 # Dumps hold customer data, so the root is git-ignored.
 FTP_ARCHIVE = {"ROOT": BASE_DIR / "db_backups"}

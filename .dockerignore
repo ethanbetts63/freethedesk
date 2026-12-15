@@ -1,0 +1,21 @@
+# Kept out of the image. Kamal builds from a clean git clone of HEAD, so untracked files are excluded anyway;
+# this is for local builds and for tracked files the API never reads.
+# (.dockerignore has no end-of-line comments: a comment goes on its own line.)
+.git
+.env
+.env.*
+venv/
+.venv/
+private-media/
+staticfiles/
+db_backups/
+**/__pycache__
+**/*.pyc
+.pytest_cache/
+.claude/
+.kamal/
+# The frontend, except what the API reads at run time: the legal documents behind FTP_AGREEMENTS, and the
+# logo the invoice PDF carries (core/invoicing.py).
+frontend/*
+!frontend/content/
+!frontend/public/logo-mark.png
