@@ -123,13 +123,14 @@ PythonAnywhere.
 - **Roll back** to a previous Worker version: dashboard → Workers →
   freethedesk → Deployments, or `npx wrangler rollback`.
 
-## OVH server (Kamal): prepared, not live
+## OVH server (Kamal): live since 2026-12-15
 
-Since 2026-12-15 the repository can also run as a container on the OVH
-server `ftd-syd-1` (Sydney), deployed with Kamal from this Mac and reached
-only through a Cloudflare Tunnel. **Nothing is deployed there yet**:
-`api.freethedesk.com.au` is still PythonAnywhere, and the sections above still
-apply. The plan, the rehearsal and the cut-over are in
+Since 2026-12-15, 20:41 AWST, `api.freethedesk.com.au` is this repository as a
+container on the OVH server `ftd-syd-1` (Sydney), deployed with Kamal from
+this Mac and reached only through the Cloudflare Tunnel `ftd-syd-1`. The
+PythonAnywhere web app is disabled but intact, as the rollback for two weeks;
+the PythonAnywhere sections above describe it, not production. The plan, the
+cut-over record and the rollback steps are in
 `redesigns/.notes/backend-hosting-runbook.md` (outside this repository).
 
 | File                                  | What it is                                                                                                                                             |
