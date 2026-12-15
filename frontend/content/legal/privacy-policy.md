@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Last updated: 14 December 2026
+Last updated: 15 December 2026
 
 ## 1. About this policy
 
@@ -89,7 +89,7 @@ Some service providers store or process information outside Australia. These are
 | ----------------- | ------------------------------------------------------------------ | ------------------------------------- |
 | Stripe            | Payments, subscriptions and identity services                      | United States and Australia           |
 | PythonAnywhere    | Hosts our application and its database                             | United States                         |
-| Vercel            | Hosts our website and measures page requests                       | United States, with servers worldwide |
+| Cloudflare        | Hosts our website and measures page requests                       | United States, with servers worldwide |
 | Mailgun           | Sends our emails                                                   | United States                         |
 | Twilio            | Sends our text messages                                            | United States                         |
 | Google Analytics  | Measures how visitors use our website                              | United States                         |
@@ -131,7 +131,7 @@ Our public website also uses three analytics tools. The signed-in portals and da
 
 - **Google Analytics** records the pages you visit, how you arrived, your device and browser, your approximate location, and actions such as sending an enquiry or starting a checkout. It sets cookies to recognise a returning browser. You can opt out with Google's [Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout).
 - **Microsoft Clarity** records how you move through a page: clicks, scrolling, mouse movement and the page as you saw it. It sets cookies to link the pages of one visit. You can block it by blocking cookies from clarity.ms in your browser, or with a content blocker.
-- **Vercel Analytics** counts page requests without cookies, using information such as the page, the referring site, your device type and your country.
+- **Cloudflare Web Analytics** counts page requests without cookies, using information such as the page, the referring site, your device type and your country.
 
 ## 11. The b2c-seo-website-builder plugin
 

@@ -5,13 +5,6 @@ import { securityHeaders } from '@freetheplatform/web-security';
 import type { NextConfig } from 'next';
 
 /**
- * Which host this build is for. `npm run deploy` builds with the Worker's own variables from wrangler.jsonc, so
- * DEPLOY_HOST is `cloudflare` there and unset on Vercel. Read here only for what is fixed at build time (the CSP
- * below); the running site reads it through lib/deploy.
- */
-const ON_CLOUDFLARE = process.env.DEPLOY_HOST === 'cloudflare';
-
-/**
  * The guides with a picture, `public/images/guides/<slug>.webp` (GUIDE_IMAGES_DIR in lib/guideSite), listed while
  * building: the Worker has no `public/` to look in at request time. lib/guideView reads the list.
  */
@@ -19,18 +12,6 @@ const GUIDE_IMAGE_SLUGS = readdirSync(path.join(process.cwd(), 'public', 'images
   .filter((file) => file.endsWith('.webp'))
   .map((file) => file.slice(0, -'.webp'.length))
   .join(',');
-
-/**
- * Vercel's Web Analytics and Speed Insights on Vercel. On the Worker, Cloudflare Web Analytics: the zone's automatic
- * setup injects its beacon into each page, which loads from static.cloudflareinsights.com and reports to
- * cloudflareinsights.com.
- */
-const HOST_ANALYTICS = ON_CLOUDFLARE
-  ? {
-      script: ['https://static.cloudflareinsights.com'],
-      connect: ['https://cloudflareinsights.com'],
-    }
-  : { script: ['https://va.vercel-scripts.com'], connect: ['https://va.vercel-scripts.com'] };
 
 const nextConfig: NextConfig = {
   skipTrailingSlashRedirect: true,
@@ -127,7 +108,8 @@ const nextConfig: NextConfig = {
               // Wildcard, not www: the tag only bootstraps, and pulls the
               // recorder from scripts.clarity.ms.
               'https://*.clarity.ms',
-              ...HOST_ANALYTICS.script,
+              // Cloudflare Web Analytics: the zone's automatic setup injects its beacon into each page.
+              'https://static.cloudflareinsights.com',
               'https://js.stripe.com',
               // GA4. gtag.js is served from googletagmanager.com even when Tag
               // Manager itself is not in use.
@@ -149,7 +131,8 @@ const nextConfig: NextConfig = {
             ],
             connect: [
               'https://*.clarity.ms',
-              ...HOST_ANALYTICS.connect,
+              // Where the Cloudflare Web Analytics beacon reports.
+              'https://cloudflareinsights.com',
               'https://api.stripe.com',
               // GA4 collection. Three hosts, not one: hits go to
               // *.google-analytics.com and to analytics.google.com and

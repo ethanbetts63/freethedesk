@@ -1,6 +1,4 @@
 import type { Metadata } from 'next';
-import { Analytics } from '@vercel/analytics/next';
-import { SpeedInsights } from '@vercel/speed-insights/next';
 
 import { ClarityAnalytics } from '@/components/analytics/ClarityAnalytics';
 import { ContactClickTracking } from '@/components/analytics/ContactClickTracking';
@@ -10,7 +8,6 @@ import StructuredDataScript from '@/components/seo/StructuredDataScript';
 import { SiteChrome } from '@/components/SiteChrome';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
-import { isProductionSite, onCloudflare } from '@/lib/deploy';
 import { STATIC_PAGES } from '@/lib/pages';
 import { buildOrganizationSchema, buildWebsiteSchema } from '@/lib/seo';
 import { SITE_URL } from '@/lib/siteConfig';
@@ -20,11 +17,15 @@ import './globals.css';
  * Clarity records only the production site. The id is public, so an env var
  * alone could not keep a local or preview build out: with it set on a
  * developer's machine, Clarity filed localhost sessions beside real ones for a
- * month (the r3 search report, 2026-10-13). `isProductionSite` is true on both
- * hosts' production deployments (lib/deploy).
+ * month (the r3 search report, 2026-10-13). `SITE_ENV=production` is set only
+ * on the production Worker (wrangler.jsonc), never by `next dev` or a local
+ * build. Read per request: the Worker copies its variables into `process.env`
+ * per request.
  */
 function clarityProjectId(): string {
-  return isProductionSite() ? (process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID ?? '') : '';
+  return process.env.SITE_ENV === 'production'
+    ? (process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID ?? '')
+    : '';
 }
 
 /**
@@ -78,9 +79,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const clarityId = clarityProjectId();
-  // Vercel's two scripts are served by Vercel alone and 404 on the Worker. There, Cloudflare Web Analytics stands in:
-  // the zone's automatic setup injects its beacon into every page, so nothing here loads it (the CSP allows it).
-  const cloudflare = onCloudflare();
+  // Cloudflare Web Analytics is not loaded here: the zone's automatic setup injects its beacon into every page (the
+  // CSP in next.config allows it).
 
   return (
     <html lang="en">
@@ -97,12 +97,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteChrome header={<Header />} footer={<Footer />}>
           {children}
         </SiteChrome>
-        {!cloudflare && (
-          <>
-            <Analytics />
-            <SpeedInsights />
-          </>
-        )}
         {clarityId && <ClarityAnalytics projectId={clarityId} />}
         {GA_MEASUREMENT_ID && (
           <>

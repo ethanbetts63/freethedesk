@@ -257,8 +257,9 @@ FTP_AUTH = {
     "PASSWORD_SET_NOTIFIER": "core.utils.auth_notifications.send_password_set",
 }
 
-# The Next server sends the visitor's address beside this secret; Vercel holds the
-# same value. Unset, server-side calls are keyed on Vercel's egress address.
+# The Next server sends the visitor's address beside this secret; the freethedesk
+# Cloudflare Worker holds the same value. Unset, server-side calls are keyed on
+# the Worker's egress address.
 FTP_SECURITY = {"PROXY_SECRET": os.getenv("FTP_PROXY_SECRET", "")}
 
 # Dumps hold customer data, so the root is git-ignored.

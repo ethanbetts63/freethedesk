@@ -19,7 +19,6 @@
   // DJANGO_API_URL (next.config's rewrites) are fixed at build time. The one secret, FTP_PROXY_SECRET, is set in the
   // Cloudflare dashboard (Workers, freethedesk, Settings, Variables and Secrets), never here; a deploy keeps it.
   "vars": {
-    "DEPLOY_HOST": "cloudflare",
     "SITE_ENV": "production",
     "DJANGO_API_URL": "https://api.freethedesk.com.au",
     "NEXT_PUBLIC_SITE_URL": "https://www.freethedesk.com.au",

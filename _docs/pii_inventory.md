@@ -143,7 +143,7 @@ chose to put in it. Bounded at 2,000 characters, not filtered.
 | Staff session history   | `token_blacklist.OutstandingToken` / `BlacklistedToken`      | one row per refresh token issued and per token revoked: user FK, issue and expiry times — a login and logout history by implication. No IP, no user agent. Bounded: pruned once expired, opportunistically on login (`core/utils/token_cleanup.py`)     |
 | Payment events          | `payments/models/stripe_event.py`                            | Stripe event and object ids only. No name, address or card data                                                                                                                                                                                         |
 | Session recordings      | Microsoft Clarity (`frontend/src/app/layout.tsx`)            | mouse, scroll and click events, and potentially form input; external. Injected only when `CLARITY_PROJECT_ID` is set                                                                                                                                    |
-| Request analytics       | Vercel Analytics (`frontend/src/app/layout.tsx`)             | privacy-lean, still IP-derived                                                                                                                                                                                                                          |
+| Request analytics       | Cloudflare Web Analytics (zone setting, not in code)         | privacy-lean, still IP-derived                                                                                                                                                                                                                          |
 | Server logs             | `LOGGING` → stream → host log files                          | `freetheplatform.auth` logs the submitted identifier and the client IP on a failed login, deliberately: a pattern of failures is the earliest signal of an attack anyone gets. Never the password                                                       |
 
 ### Tier 5: Staff
@@ -216,7 +216,7 @@ Clarity dashboard rather than in code, so it has to be verified there.
 
 **G4 — No processor register.** Part 3 is a list, not a record of which
 data-processing agreement is in place with whom, or where each processor hosts.
-Mailgun, Stripe, Twilio, Vercel and Clarity are all US-based, which engages
+Mailgun, Stripe, Twilio, Cloudflare and Clarity are all US-based, which engages
 APP 8.
 
 **G5 — No data-subject-request path.** There is no tool and no runbook for
@@ -263,7 +263,7 @@ on the payment confirmation page or at first sign-in (`must_change_password`).
 | **Stripe**             | `payments/`                                          | Checkout session; customer email and business name attached at checkout                                                | US / AU   |
 | **Mailgun**            | `freetheplatform.messaging`                          | Every transactional email body — names, business details, portal links, and a sale's access password                   | US        |
 | **Twilio**             | `freetheplatform.messaging`                          | SMS to staff numbers; bodies carry a customer's business name                                                          | US        |
-| **Vercel**             | hosting + `@vercel/analytics`                        | Request metadata, IP-derived analytics                                                                                 | US (edge) |
+| **Cloudflare**         | hosting (Worker) + Web Analytics                     | Request metadata, IP-derived analytics                                                                                 | US (edge) |
 | **Microsoft Clarity**  | `frontend/src/app/layout.tsx`                        | Session recordings: interaction events, page content, possibly input                                                   | US        |
 | **Anthropic (Claude)** | `/api/read/` (`freetheplatform.readapi`), token-only | Any record a view permission reaches, every dealer's, read by the reporting agents; never credentials or file contents | US        |
 

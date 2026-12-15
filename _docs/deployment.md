@@ -4,7 +4,8 @@ Read [`../../freetheplatform/_docs/deployment-standard.md`](../../freetheplatfor
 first. It owns the family-wide GitHub credential, PythonAnywhere sequence and
 backend/frontend ordering. This file records the FreeTheDesk-specific values,
 and where FreeTheDesk differs: since 2026-12-15 its frontend runs on Cloudflare
-Workers, not Vercel (see [Frontend](#frontend-cloudflare-workers)).
+Workers, not Vercel (see [Frontend](#frontend-cloudflare-workers)). The Vercel
+project was deleted the same day; there is no Vercel deployment to fall back to.
 
 ## Runtime floors
 
@@ -57,14 +58,12 @@ the first four production values are absent.
 Set `FTP_PROXY_SECRET` — the same 32 or more random characters — in the
 PythonAnywhere web app's environment and as a **Secret** on the `freethedesk`
 Worker (Cloudflare dashboard → Workers → freethedesk → Settings → Variables and
-Secrets; never in `wrangler.jsonc`, never `NEXT_PUBLIC_`). Until Vercel is
-retired, keep Vercel's copy too, so a rollback works. Server Actions send it
+Secrets; never in `wrangler.jsonc`, never `NEXT_PUBLIC_`). Server Actions send it
 beside the visitor's address, and Django believes that address only when the
-two match; unset, every server-side call is throttled and logged as the host's
-egress address, and `check --deploy` warns (`ftp_security.W008`). On Cloudflare
-the visitor's address is read from `cf-connecting-ip`, chosen by
-`DEPLOY_HOST=cloudflare`, never by which headers arrive
-(`frontend/src/lib/serverApi.ts`). See
+two match; unset, every server-side call is throttled and logged as the Worker's
+egress address, and `check --deploy` warns (`ftp_security.W008`). The visitor's
+address is read from `cf-connecting-ip` only, never the visitor-settable
+`x-real-ip` or `x-forwarded-for` (`frontend/src/lib/serverApi.ts`). See
 [security-standard.md §6](../../freetheplatform/_docs/security-standard.md#6-client-addresses).
 
 ## Deploy
@@ -90,9 +89,8 @@ cd frontend
 npm run deploy
 ```
 
-Pushing doesn't put the Cloudflare frontend live, so the Ignored Build Step
-dance in the standard's Ordering section isn't needed for it. Vercel still
-builds every push until it is retired; its domains no longer point at it.
+Pushing doesn't put the frontend live, so the Ignored Build Step dance in the
+standard's Ordering section doesn't apply: nothing builds on push.
 
 ## Frontend (Cloudflare Workers)
 
@@ -105,8 +103,9 @@ are its Custom Domains; the apex goes to `www` by the zone's Redirect Rule
 PythonAnywhere.
 
 - **Settings** are the `vars` in `frontend/wrangler.jsonc`, checked in:
-  `DEPLOY_HOST`, `SITE_ENV`, `DJANGO_API_URL` and the public `NEXT_PUBLIC_*`
-  values. The one secret, `FTP_PROXY_SECRET`, lives only in the dashboard.
+  `SITE_ENV`, `DJANGO_API_URL` and the public `NEXT_PUBLIC_*` values.
+  `SITE_ENV=production` is what turns Clarity on; `next dev` and local builds
+  leave it unset. The one secret, `FTP_PROXY_SECRET`, lives only in the dashboard.
 - **Deploy only with `npm run deploy`** (`frontend/scripts/deploy-cloudflare.mjs`),
   never bare `wrangler deploy` and never `opennextjs-cloudflare deploy` from
   your own checkout. The adapter bundles every `.env*` file it finds into the
@@ -115,27 +114,19 @@ PythonAnywhere.
   `git archive` copy with `wrangler.jsonc`'s vars as the build environment,
   writes `next.config.ts`'s site headers into the static files' `_headers`,
   and deploys that. `npm ci` there installs the private package over this
-  machine's GitHub SSH access; `GH_TOKEN` and `vercel-install.sh` are Vercel's
-  only.
+  machine's GitHub SSH access; no `GH_TOKEN` is needed.
 - **Local preview**: `npm run preview:cloudflare` (port 4880). It bundles
   `.env.local`, so never deploy its output.
 - **Analytics**: Cloudflare Web Analytics, injected by the zone's automatic
-  setup (nothing in the code); Clarity and GA as before, on when
-  `SITE_ENV=production`. Vercel Analytics and Speed Insights render only on
-  Vercel.
+  setup (nothing in the code); Clarity on when `SITE_ENV=production`, GA when
+  its id is set. Vercel Analytics and Speed Insights were removed with Vercel.
 - **Roll back** to a previous Worker version: dashboard → Workers →
   freethedesk → Deployments, or `npx wrangler rollback`.
 
-### Vercel, the rollback until 2026-12-22
+### Vercel, retired 2026-12-15
 
-Vercel stays live and untouched for a week. To move the site back to it:
-
-1. Workers → freethedesk → Domains: remove `www.freethedesk.com.au` and
-   `freethedesk.com.au`.
-2. DNS → add both records as they were: `www` CNAME
-   `333c9b4646fddc38.vercel-dns-016.com` and `freethedesk.com.au` CNAME
-   `333c9b4646fddc38.vercel-dns-016.com`, each DNS only, TTL Auto.
-3. Rules → Redirect Rules: disable "apex to www" (Vercel redirects the apex
-   itself).
-
-After the week, see `_docs/to_do.md` for retiring the Vercel project.
+The Vercel project `freethedesk` (team `nahte12321-3250s-projects`) was deleted
+on 2026-12-15, with its domains, deployments and environment variables. There is
+no rollback to Vercel: roll back to an earlier Worker version (above). The other
+family sites (allbikes, bloomprint, splitcart, punchnotes, ftd-samples) are
+still on Vercel; `samples.freethedesk.com.au` belongs to ftd-samples.

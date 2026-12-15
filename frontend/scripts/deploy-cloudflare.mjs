@@ -6,14 +6,14 @@
 // 1. The Worker would carry this machine's .env files. OpenNext bundles every `.env*` it finds into the Worker as
 //    fallbacks for unset variables, and Next inlines the NEXT_PUBLIC_ ones, so a build here would ship the
 //    development settings in .env.local (and any secret in it) to production.
-// 2. What runs on Cloudflare is then exactly what Vercel and PythonAnywhere have: the commit on origin/main.
+// 2. What runs on Cloudflare is then exactly what PythonAnywhere has: the commit on origin/main.
 //
 // The build runs with the Worker's own `vars` from wrangler.jsonc, since some of them are fixed at build time: the
-// NEXT_PUBLIC_ values, DJANGO_API_URL (next.config's rewrites) and DEPLOY_HOST (the CSP).
+// NEXT_PUBLIC_ values and DJANGO_API_URL (next.config's rewrites).
 //
 // Workers serves public/ and /_next/static straight from its static assets, without running the Worker, so
-// next.config's headers() never reach those files the way they do on Vercel. The same headers go into the assets'
-// `_headers` file, read from next.config itself so the two cannot drift.
+// next.config's headers() never reach those files. The same headers go into the assets' `_headers` file, read from
+// next.config itself so the two cannot drift.
 
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -36,7 +36,7 @@ function run(command, args, options = {}) {
 
 /**
  * next.config's site-wide headers as a Workers `_headers` file. next.config is evaluated as the build saw it: in
- * the copy, with the Worker's vars (the CSP depends on DEPLOY_HOST).
+ * the copy, with the Worker's vars.
  */
 async function writeAssetHeaders(copy, vars) {
   const cwd = process.cwd();
@@ -61,7 +61,7 @@ function git(...args) {
     .trim();
 }
 
-// Only what is pushed: Vercel builds origin/main on every push, and the two hosts should never differ.
+// Only what is pushed: the Worker runs the commit on origin/main, the same one PythonAnywhere pulls.
 git('fetch', '--quiet', 'origin', 'main');
 const head = git('rev-parse', 'HEAD');
 const pushed = git('rev-parse', 'origin/main');
@@ -79,9 +79,7 @@ const config = ts.parseConfigFileTextToJson(
 );
 if (config.error) throw new Error('deploy: wrangler.jsonc does not parse.');
 const vars = config.config.vars ?? {};
-for (const name of ['DEPLOY_HOST', 'DJANGO_API_URL']) {
-  if (!vars[name]) throw new Error(`deploy: wrangler.jsonc sets no ${name}.`);
-}
+if (!vars.DJANGO_API_URL) throw new Error('deploy: wrangler.jsonc sets no DJANGO_API_URL.');
 
 const work = mkdtempSync(path.join(os.tmpdir(), 'ftd-deploy-'));
 try {
