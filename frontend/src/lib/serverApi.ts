@@ -1,13 +1,45 @@
 import {
+  CLIENT_IP_HEADER,
   clientIpFrom,
+  PROXY_SECRET_HEADER,
   type ReadableCookies,
+  type ReadableHeaders,
   serverApiFetch as sharedServerApiFetch,
 } from '@freetheplatform/web-security';
 import { cookies, headers } from 'next/headers';
 import type { PublicSiteSettings } from './api';
+import { onCloudflare } from './deploy';
 import { SESSION_COOKIES } from './sessionCookies';
 
 export const SERVER_API_BASE_URL = process.env.DJANGO_API_URL ?? 'http://127.0.0.1:8000';
+
+/**
+ * The visitor's address as the host's edge saw it, chosen by the deployment's own setting, never by which header
+ * turned up: either header can be sent by a visitor to the host that does not overwrite it.
+ *
+ * Cloudflare: `cf-connecting-ip`, which Cloudflare sets on every request and a visitor cannot. It passes the
+ * visitor's own `x-real-ip` and `x-forwarded-for` through, so the shared `clientIpFrom`, which trusts those, would
+ * let anyone pick the address Django throttles and logs.
+ *
+ * Vercel: the shared `clientIpFrom`, safe there because Vercel overwrites both of the headers it reads.
+ */
+export function visitorAddressFrom(incoming: ReadableHeaders): string | null {
+  if (onCloudflare()) return incoming.get('cf-connecting-ip')?.trim() || null;
+  return clientIpFrom(incoming);
+}
+
+/**
+ * The visitor's address and the proxy secret, for a Server Action that calls Django with a bare `fetch` rather than
+ * `serverApiFetch` (the sign-in, password-reset and anonymous form actions, which must not forward the cookie jar).
+ * Without them Django sees the host's one egress address, and throttles every visitor's sign-in in one bucket.
+ * The same pair, under the same rule, as the shared `serverApiFetch` sends: both or neither.
+ */
+export async function visitorAddressHeaders(): Promise<Record<string, string>> {
+  const clientIp = visitorAddressFrom(await headers());
+  const proxySecret = process.env.FTP_PROXY_SECRET;
+  if (!clientIp || !proxySecret) return {};
+  return { [CLIENT_IP_HEADER]: clientIp, [PROXY_SECRET_HEADER]: proxySecret };
+}
 
 /**
  * The authenticated reader for a Server Action. The request policy is the
@@ -33,8 +65,8 @@ export async function serverApiFetch(
       forwardCookies: SESSION_COOKIES,
       // Without it, Django's CSRF check refuses every HTTPS write (no Origin, no Referer).
       origin: incoming.get('origin'),
-      // Otherwise Django sees Vercel's egress address; sent with FTP_PROXY_SECRET.
-      clientIp: clientIpFrom(incoming),
+      // Otherwise Django sees the host's egress address; sent with FTP_PROXY_SECRET.
+      clientIp: visitorAddressFrom(incoming),
     },
   );
 }

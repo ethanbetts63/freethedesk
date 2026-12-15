@@ -1,6 +1,6 @@
 'use server';
 
-import { SERVER_API_BASE_URL } from '@/lib/serverApi';
+import { SERVER_API_BASE_URL, visitorAddressHeaders } from '@/lib/serverApi';
 import { relaySetCookies } from '@/lib/serverCookies';
 import { loginSchema } from './Login.schema';
 
@@ -24,7 +24,7 @@ export async function submitLogin(_prev: LoginState, formData: FormData): Promis
   try {
     response = await fetch(`${SERVER_API_BASE_URL}/api/token/`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...(await visitorAddressHeaders()) },
       body: JSON.stringify({ username: parsed.data.identifier, password: parsed.data.password }),
       signal: AbortSignal.timeout(15000),
     });

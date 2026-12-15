@@ -1,7 +1,7 @@
 'use server';
 
 import { firstError } from '@/lib/api';
-import { SERVER_API_BASE_URL } from '@/lib/serverApi';
+import { SERVER_API_BASE_URL, visitorAddressHeaders } from '@/lib/serverApi';
 import { callRequestSchema } from './CallRequestForm.schema';
 
 export interface CallRequestState {
@@ -24,7 +24,7 @@ export async function submitCallRequest(
   try {
     response = await fetch(`${SERVER_API_BASE_URL}/api/seo/calls/`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...(await visitorAddressHeaders()) },
       body: JSON.stringify(parsed.data),
       signal: AbortSignal.timeout(15000),
     });

@@ -1,6 +1,6 @@
 'use server';
 
-import { SERVER_API_BASE_URL } from '@/lib/serverApi';
+import { SERVER_API_BASE_URL, visitorAddressHeaders } from '@/lib/serverApi';
 import { resetRequestSchema } from './ResetPassword.schema';
 
 export interface ResetRequestState {
@@ -27,7 +27,7 @@ export async function submitResetRequest(
   try {
     await fetch(`${SERVER_API_BASE_URL}/api/auth/password/reset/`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...(await visitorAddressHeaders()) },
       body: JSON.stringify(parsed.data),
       signal: AbortSignal.timeout(15000),
     });

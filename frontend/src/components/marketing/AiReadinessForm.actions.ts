@@ -1,6 +1,6 @@
 'use server';
 
-import { SERVER_API_BASE_URL } from '@/lib/serverApi';
+import { SERVER_API_BASE_URL, visitorAddressHeaders } from '@/lib/serverApi';
 import { aiReadinessSchema } from './AiReadinessForm.schema';
 
 export interface AiReadinessState {
@@ -22,7 +22,7 @@ export async function submitAiReadiness(
   try {
     const response = await fetch(`${SERVER_API_BASE_URL}/api/ai-readiness/`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...(await visitorAddressHeaders()) },
       body: JSON.stringify(parsed.data),
       signal: AbortSignal.timeout(15000),
     });
