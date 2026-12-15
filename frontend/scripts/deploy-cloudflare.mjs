@@ -61,8 +61,9 @@ for (const name of ['DEPLOY_HOST', 'DJANGO_API_URL']) {
 const work = mkdtempSync(path.join(os.tmpdir(), 'ftd-deploy-'));
 try {
   console.log(`deploy: building ${head.slice(0, 7)} in ${work}`);
+  // The frontend's own tree at HEAD (`HEAD:frontend`), unpacked as `<work>/frontend`.
   const archive = path.join(work, 'frontend.tar');
-  git('archive', '--format=tar', '-o', archive, 'HEAD', 'frontend');
+  git('archive', '--format=tar', '--prefix=frontend/', '-o', archive, 'HEAD:frontend');
   run('tar', ['-xf', archive, '-C', work]);
 
   const copy = path.join(work, 'frontend');
