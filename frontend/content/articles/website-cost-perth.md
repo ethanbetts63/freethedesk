@@ -1,12 +1,12 @@
 ---
 published: 2026-11-04
-updated: 2026-11-22
+updated: 2026-12-15
 title: Website Cost in Perth: Prices by Type of Site
 description: What a website costs a Perth business, from DIY builders to custom web applications, with the ranges Perth studios publish and what keeps costing after launch.
 takeaways:
   - Perth studios publish prices from a few hundred dollars to well over $20,000; most professionally built small business sites land between $2,000 and $10,000.
   - Then budget for running costs, which studios put at about $100 to $500 a year for hosting and $100 to $500 a month for maintenance.
-  - freethedesk builds custom-coded sites in three packages at fixed prices, $1,500, $3,000 and $4,500, half upfront and half before launch.
+  - freethedesk builds custom-coded sites in three packages at fixed prices, $899, $1,499 and $2,299, half upfront and half before launch.
 ---
 
 # How much does a website cost in Perth?
@@ -35,9 +35,9 @@ freethedesk builds custom-coded websites in three packages, at fixed prices publ
 
 | Package  | Price  | What it includes                                                                                                                                                          |
 | -------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Basic    | $1,500 | Home, a page for each service, about and contact, laid out for phones first, with an enquiry form on every page, SEO foundations, and Search Console and Analytics set up |
-| Growth   | $3,000 | Everything in Basic, plus up to five suburb pages, three homepage variations, a page for each of your five best jobs, and your Google Business Profile optimised          |
-| Complete | $4,500 | Everything in Growth, plus five guides answering what your customers search and an SEO audit at three months, with its fixes made                                         |
+| Basic    | $899   | Home, a page for each service, about and contact, laid out for phones first, with an enquiry form on every page, SEO foundations, and Search Console and Analytics set up |
+| Growth   | $1,499 | Everything in Basic, plus up to five suburb pages, three homepage variations, a page for each of your five best jobs, and your Google Business Profile optimised          |
+| Complete | $2,299 | Everything in Growth, plus five guides answering what your customers search and an SEO audit at three months, with its fixes made                                         |
 
 Work outside a package, such as a new feature after launch, is $150 an hour, agreed before we start.
 

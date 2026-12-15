@@ -18,9 +18,9 @@ export type WebsitePackageCode = 'basic' | 'growth' | 'complete';
 
 /** The three website packages' prices, typed here until they move to the admin (see _docs/to_do.md). */
 export const WEBSITE_PACKAGE_PRICES: Record<WebsitePackageCode, number> = {
-  basic: 1500,
-  growth: 3000,
-  complete: 4500,
+  basic: 899,
+  growth: 1499,
+  complete: 2299,
 };
 
 export type PackageCode =

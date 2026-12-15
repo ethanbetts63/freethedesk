@@ -40,7 +40,7 @@ export interface StaticPage {
 
 export const STATIC_PAGES = {
   '/': {
-    updated: '2026-11-22',
+    updated: '2026-12-15',
     label: 'Home',
     title: 'Websites, SEO & Business Automation Perth - freethedesk',
     description:
@@ -48,7 +48,7 @@ export const STATIC_PAGES = {
     absoluteTitle: true,
   },
   '/dealers': {
-    updated: '2026-11-26',
+    updated: '2026-12-15',
     label: 'Dealer websites',
     title: 'Dealership Websites & Online Licensing, WA',
     description:
@@ -67,7 +67,7 @@ export const STATIC_PAGES = {
     },
   },
   '/website-development': {
-    updated: '2026-11-26',
+    updated: '2026-12-15',
     label: 'Website development',
     title: 'Website Design Perth: Fixed-Price Packages',
     description:
@@ -81,7 +81,7 @@ export const STATIC_PAGES = {
     },
   },
   '/web-design-subiaco': {
-    updated: '2026-11-26',
+    updated: '2026-12-15',
     label: 'Web design Subiaco',
     title: 'Web Design & Development Subiaco',
     description:
@@ -95,7 +95,7 @@ export const STATIC_PAGES = {
   // Four northern suburbs whose searches had the fewest pages aimed at them (owner, 2026-12-06).
   // Each page is written for its suburb; why is at the top of the Kingsley page's copy.
   '/web-design-kingsley': {
-    updated: '2026-12-06',
+    updated: '2026-12-15',
     label: 'Web design Kingsley',
     title: 'Web Design Kingsley: Fixed-Price Websites',
     description:
@@ -107,7 +107,7 @@ export const STATIC_PAGES = {
     },
   },
   '/web-design-mirrabooka': {
-    updated: '2026-12-06',
+    updated: '2026-12-15',
     label: 'Web design Mirrabooka',
     title: 'Web Design Mirrabooka: Fixed-Price Websites',
     description:
@@ -119,7 +119,7 @@ export const STATIC_PAGES = {
     },
   },
   '/web-design-inglewood': {
-    updated: '2026-12-06',
+    updated: '2026-12-15',
     label: 'Web design Inglewood',
     title: 'Web Design Inglewood: Fixed-Price Websites',
     description:
@@ -131,7 +131,7 @@ export const STATIC_PAGES = {
     },
   },
   '/web-design-noranda': {
-    updated: '2026-12-06',
+    updated: '2026-12-15',
     label: 'Web design Noranda',
     title: 'Web Design Noranda: Fixed-Price Websites',
     description:
@@ -143,7 +143,7 @@ export const STATIC_PAGES = {
     },
   },
   '/wordpress-web-design-perth': {
-    updated: '2026-11-26',
+    updated: '2026-12-15',
     label: 'WordPress website redesign',
     title: 'WordPress Website Redesign Perth: Load Faster, Rank Higher',
     description:
@@ -155,7 +155,7 @@ export const STATIC_PAGES = {
     },
   },
   '/tradie-web-design-perth': {
-    updated: '2026-12-06',
+    updated: '2026-12-15',
     label: 'Tradie web design',
     title: 'Tradie Web Design Perth: Fixed-Price Tradie Websites',
     description:
@@ -251,7 +251,7 @@ export const STATIC_PAGES = {
       'Practical guides for Perth businesses on SEO, website development and what each costs, with automation and dealer licensing besides.',
   },
   '/portfolio/scooter-shop': {
-    updated: '2026-11-26',
+    updated: '2026-12-15',
     label: 'Scooter Shop',
     title: 'Scooter Shop Case Study: Dealer Website & SEO',
     description:
@@ -259,7 +259,7 @@ export const STATIC_PAGES = {
     ogImage: '/case-studies/scooter-shop/home-desktop.png',
   },
   '/portfolio/bloomprint': {
-    updated: '2026-11-26',
+    updated: '2026-12-15',
     label: 'Bloomprint',
     title: 'Bloomprint Case Study: Flower Delivery Marketplace',
     description:

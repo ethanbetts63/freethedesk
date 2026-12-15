@@ -70,13 +70,13 @@ PythonAnywhere. Delete this once the three are decided.
 
 ## Website pages: the three packages (owner)
 
-Added 2026-11-21, updated 2026-11-22.
+Added 2026-11-21, updated 2026-12-15.
 
-Since 2026-11-22 a website is sold as three packages (Basic $1,500, Growth $3,000, Complete $4,500) by what the
-site does, each card leading to the call-back form, not a checkout: on `/website-development`,
-`/web-design-subiaco` and `/wordpress-web-design-perth`, which `/website-redesign-perth` now redirects to. The
-homepage, the dealer and case study pages, the guide boxes and the two cost guides quote the same figures. Left
-to do:
+Since 2026-11-22 a website is sold as three packages by what the site does; since 2026-12-15 (owner) they are
+Basic $899, Growth $1,499 and Complete $2,299, lowered from $1,500, $3,000 and $4,500. Each card leads to the
+call-back form, not a checkout: on `/website-development`, `/web-design-subiaco` and
+`/wordpress-web-design-perth`, which `/website-redesign-perth` now redirects to. The homepage, the dealer and case
+study pages, the guide boxes and the two cost guides quote the same figures. Left to do:
 
 - Bring `frontend/content/legal/web-development-terms.md` into line: sections 2 and 4 describe per-page packages
   bought online, and no page sells those now.
@@ -88,11 +88,13 @@ to do:
   package went with them; `/automation` still sells discovery.
 - After the deploy, ask Search Console to index `/wordpress-web-design-perth`, and watch the old address drop
   out. Remove the redirect in `next.config.ts` only once Search Console no longer has it.
-- Google Ads (702-260-4011) sells websites since 2026-11-22: the Websites ad group is on and the SEO one
-  paused. The ad says "Perth Websites From $1,500" and "Three fixed-price packages from $1,500", so change
-  it whenever the Basic price changes. Perth web design clicks cost A$14 to A$32 at the top of the page
-  against a A$10 a day budget: read the search terms after the first week and decide whether to raise the
-  budget or add a WordPress ad group for `/wordpress-web-design-perth`, whose searches had no bids on them.
+- Google Ads (702-260-4011): change the Websites ad to the new Basic price (owner, by hand). It still says
+  "Perth Websites From $1,500" and "Three fixed-price packages from $1,500"; since 2026-12-15 both should say
+  $899. Change it again whenever the Basic price changes.
+- Google Ads sells websites since 2026-11-22: the Websites ad group is on and the SEO one paused. Perth web
+  design clicks cost A$14 to A$32 at the top of the page against a A$10 a day budget: read the search terms
+  after the first week and decide whether to raise the budget or add a WordPress ad group for
+  `/wordpress-web-design-perth`, whose searches had no bids on them.
 - `/web-design-subiaco` took the website page's words with its own heading, opening line and two local
   questions, unread by the owner before it went out. Read it.
 
