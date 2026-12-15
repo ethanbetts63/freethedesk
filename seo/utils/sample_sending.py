@@ -31,7 +31,7 @@ The explanation report goes through every change: what your site does now, what 
 
 {listing}
 
-What it costs: this site is $899 to put live, which includes a round of changes so that it meets your standards and preferences. After that it's $35 a month for hosting, security updates and small changes, with no lock-in contract. Online shops and booking systems are extra and quoted upfront. The site and domain stay in your name.
+What it costs: this site is $899 (inc. GST) to put live, which includes a round of changes so that it meets your standards and preferences. After that it's $35 a month (inc. GST) for hosting and security updates, with no lock-in contract. Online shops and booking systems are extra and quoted upfront. The site and domain stay in your name.
 
 If you want to go through it first, my number is below. I can explain any part of it. Reply 'no thanks' and I won't email again.
 
