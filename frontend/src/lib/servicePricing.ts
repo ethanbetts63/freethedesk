@@ -23,6 +23,12 @@ export const WEBSITE_PACKAGE_PRICES: Record<WebsitePackageCode, number> = {
   complete: 2299,
 };
 
+/**
+ * Hosting and security updates once a site is live, a month, with no lock-in contract (owner,
+ * 2026-12-15). Changes are not part of it: they are hourly work, quoted first.
+ */
+export const WEBSITE_HOSTING_MONTHLY = 35;
+
 export type PackageCode =
   | 'website_one_page'
   | 'website_small'
@@ -158,6 +164,7 @@ export function servicePrices(settings: PublicSiteSettings) {
     discoveryHours: settings.discovery_hours,
     discoveryTotal: money(hourly * settings.discovery_hours),
     websiteFrom: money(Math.min(...Object.values(WEBSITE_PACKAGE_PRICES))),
+    websiteMonthly: money(WEBSITE_HOSTING_MONTHLY),
     seoFrom: money(seoFrom),
   };
 }

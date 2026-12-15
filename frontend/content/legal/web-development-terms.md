@@ -1,6 +1,6 @@
 # Web Development Terms
 
-Effective date: 4 November 2026
+Effective date: 15 December 2026
 
 ## 1. About these terms
 
@@ -11,9 +11,9 @@ that buys from us (**you**, **your**). They are business terms.
 1.2 The person buying confirms they are authorised to agree to these terms on
 behalf of the business.
 
-1.3 These terms cover our website packages, web application and automation
-discovery, any build we quote after discovery, and work charged at our hourly
-rate.
+1.3 These terms cover our website packages, hosting and security updates for a
+site we built, web application and automation discovery, any build we quote
+after discovery, and work charged at our hourly rate.
 
 1.4 A web application build is set out in a written quote, giving its scope,
 price and payment stages. The quote and these terms together form the
@@ -21,18 +21,19 @@ agreement for that build.
 
 ## 2. What you are buying
 
-2.1 A website package is a fixed number of pages at a fixed price per page, as
-shown when you buy.
+2.1 A website package is one of three packages, Basic, Growth or Complete, each
+at a fixed price. On the effective date of these terms the prices are Basic
+$899, Growth $1,499 and Complete $2,299, including GST.
 
 2.2 A page is one distinct page of your site with its own address. Parts shared
 across pages, such as the header, footer and enquiry form, are not counted as
 pages.
 
-2.3 Extra pages are charged at the same price per page as your package, or at a
-rate we agree with you.
+2.3 Extra pages, and features a package does not include, such as an online
+shop or a booking system, are extra and quoted before we start.
 
-2.4 What each package includes is the list shown on the package when you buy
-it. That list forms part of this agreement.
+2.4 What each package includes is the list shown on the package on our website
+when you agree to these terms. That list forms part of this agreement.
 
 2.5 Discovery is a set number of hours at our hourly rate, paid upfront. It
 produces a written scope and a quote for the build, priced to your budget.
@@ -43,7 +44,7 @@ done.
 
 ## 3. Payment
 
-3.1 The price shown when you buy is the total you pay.
+3.1 Our prices include GST. The price shown is the total you pay.
 
 3.2 Discovery is paid in full when you buy it.
 
@@ -59,6 +60,9 @@ you before we start.
 
 3.7 Your site goes live once it is paid in full.
 
+3.8 Hosting and security updates are charged monthly from when your site goes
+live, as set out in section 6.
+
 ## 4. How the project runs
 
 4.1 After you pay, we agree a plan and an estimated timeline with you.
@@ -72,12 +76,13 @@ moves by the same amount. That is not a breach by us.
 
 4.4 Design includes one design direction with two rounds of revisions.
 
-4.5 The built site includes one round of revisions before launch.
+4.5 Every website package includes one round of changes to the built site
+before launch, so that it meets your standards and preferences.
 
-4.6 A revision adjusts what was agreed. New pages, new features or a new
-direction are changes, not revisions.
+4.6 A revision, or a change in that round, adjusts what was agreed. New pages,
+new features or a new direction are extra work, not revisions.
 
-4.7 Changes are quoted and approved by you in writing before we make them.
+4.7 Extra work is quoted and approved by you in writing before we do it.
 
 4.8 Before launch, you review the finished site on a private preview link. You
 have 10 business days to tell us about anything that does not match what was
@@ -108,22 +113,32 @@ connected.
 5.5 Where a package includes a Google Business Profile review, we review your
 profile and tell you what to change.
 
-5.6 Updates, security and changes after launch are not included unless we have
-agreed a separate plan with you.
+5.6 Changes after launch are not included in a package or in hosting and
+security updates. They are charged as hourly work, quoted before we start.
 
 ## 6. Accounts, hosting and running costs
 
-6.1 Your domain, hosting, Google Search Console, Google Analytics and Google
-Business Profile are held in your name.
+6.1 Your site, domain, Google Search Console, Google Analytics and Google
+Business Profile stay in your name.
 
 6.2 You give us the access we need to build and launch your site. You can remove
 it after launch.
 
-6.3 Running costs charged by other providers are yours and are paid to them
-directly. These include hosting, domains, email and paid services such as SMS
-or payment processing fees.
+6.3 Once your site is live, we host it and keep it up to date with security
+updates for $35 a month, including GST. Changes to your site are not part of
+this fee (see 5.6).
 
-6.4 Third-party software, fonts and images used in your site remain under their
+6.4 Hosting and security updates run month to month, with no lock-in contract.
+You can cancel at any time by email to hello@freethedesk.com.au.
+
+6.5 You can move your site to another host at any time. Once your project is
+paid in full, we give you a copy of your site's code on request (see 7.2).
+
+6.6 Running costs charged by other providers are yours and are paid to them
+directly. These include domains, email and paid services such as SMS or payment
+processing fees.
+
+6.7 Third-party software, fonts and images used in your site remain under their
 own licences.
 
 ## 7. Ownership

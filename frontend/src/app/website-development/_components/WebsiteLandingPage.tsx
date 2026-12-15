@@ -13,9 +13,13 @@ import { PageSchema } from '@/components/PageSchema';
 import { SplitFeatureSection } from '@/components/SplitFeatureSection';
 import { type PagePath } from '@/lib/pages';
 import { numberSections } from '@/lib/sectionNumbers';
-import { buildOneOffOffer } from '@/lib/seo';
+import { buildOneOffOffer, buildRecurringOffer } from '@/lib/seo';
 import { getSiteSettingsServer, SERVICE_PRICE_FIELDS } from '@/lib/serverApi';
-import { servicePrices, WEBSITE_PACKAGE_PRICES } from '@/lib/servicePricing';
+import {
+  servicePrices,
+  WEBSITE_HOSTING_MONTHLY,
+  WEBSITE_PACKAGE_PRICES,
+} from '@/lib/servicePricing';
 
 import { WEBSITE_PLANS } from '../_lib/packages';
 import type { WebsitePageCopy, WebsiteSectionCopy } from '../_lib/pageCopy';
@@ -71,12 +75,20 @@ export async function WebsiteLandingPage({
   copy: WebsitePageCopy;
 }) {
   const prices = servicePrices(await getSiteSettingsServer(SERVICE_PRICE_FIELDS));
-  const offers = WEBSITE_PLANS.map((plan) =>
-    buildOneOffOffer({
-      price: WEBSITE_PACKAGE_PRICES[plan.code],
-      name: `${plan.name} website package`,
+  /* The three packages, then the monthly fee every site pays once it is live. */
+  const offers = [
+    ...WEBSITE_PLANS.map((plan) =>
+      buildOneOffOffer({
+        price: WEBSITE_PACKAGE_PRICES[plan.code],
+        name: `${plan.name} website package`,
+      }),
+    ),
+    buildRecurringOffer({
+      price: WEBSITE_HOSTING_MONTHLY.toFixed(2),
+      unitText: 'MONTH',
+      name: 'Website hosting and security updates',
     }),
-  ).filter(Boolean) as object[];
+  ].filter(Boolean) as object[];
   /* Section eyebrows in page order. */
   const numbered: Record<string, string> = numberSections([
     ...copy.sections.map((section) => section.label),

@@ -1,4 +1,5 @@
 import {
+  AFTER_LAUNCH,
   BUILT_SITE_LINK,
   HOW_IT_WORKS_FAQ,
   WEBSITE_PLANS,
@@ -99,12 +100,12 @@ function wordpressFaqs(prices: ServicePrices): FaqItem[] {
     },
     {
       question: 'How much does a WordPress website redesign cost in Perth?',
-      answer: `Basic is ${basic.price}, Growth ${growth.price} and Complete ${complete.price}, each a fixed price. Moving your existing pages across and redirecting the old addresses is part of every package. Our guide to what a WordPress website really costs sets these beside what a WordPress site costs to keep running.`,
+      answer: `Basic is ${basic.price}, Growth ${growth.price} and Complete ${complete.price}, each a fixed price including GST, with a round of changes before launch. ${AFTER_LAUNCH} Moving your existing pages across and redirecting the old addresses is part of every package. Our guide to what a WordPress website really costs sets these beside what a WordPress site costs to keep running.`,
       links: [{ phrase: 'what a WordPress website really costs', href: WORDPRESS_COST_GUIDE }],
     },
     {
       question: 'Do you offer WordPress support or WordPress help in Perth?',
-      answer: `Not as a monthly plan. If your WordPress site is slow, broken or hacked, what we offer is the rebuild, which removes the plugins and updates that cause most of the trouble. After launch, faults reported in the first 30 days are fixed free, and changes are ${prices.hourlyRate} an hour, quoted before we start.`,
+      answer: `Not for WordPress sites. If your WordPress site is slow, broken or hacked, what we offer is the rebuild, which removes the plugins and updates that cause most of the trouble. ${AFTER_LAUNCH} Faults reported in the first 30 days are fixed free, and changes are ${prices.hourlyRate} an hour, quoted before we start.`,
     },
     HOW_IT_WORKS_FAQ,
     {

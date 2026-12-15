@@ -1,4 +1,5 @@
 import {
+  AFTER_LAUNCH,
   BUILT_SITE_LINK,
   HOW_IT_WORKS_FAQ,
   WEBSITE_PLANS,
@@ -96,7 +97,7 @@ function tradieFaqs(prices: ServicePrices): FaqItem[] {
   return [
     {
       question: 'How much does a tradie website cost in Perth?',
-      answer: `Our tradie web design prices are fixed: Basic is ${basic.price}, Growth ${growth.price} and Complete ${complete.price}, paid half upfront and half before launch. Add-ons such as online booking are quoted on a call before any work starts. Our guide to what a website costs in Perth sets these prices beside the ranges other Perth studios publish.`,
+      answer: `Our tradie web design prices are fixed and include GST: Basic is ${basic.price}, Growth ${growth.price} and Complete ${complete.price}, paid half upfront and half before launch, each with a round of changes before it goes live. ${AFTER_LAUNCH} Add-ons such as online booking are quoted on a call before any work starts. Our guide to what a website costs in Perth sets these prices beside the ranges other Perth studios publish.`,
       links: [{ phrase: 'what a website costs in Perth', href: '/website-cost-perth' }],
     },
     {
@@ -130,11 +131,11 @@ function tradieFaqs(prices: ServicePrices): FaqItem[] {
     {
       question: 'Do I own my tradie website?',
       answer:
-        'Yes. Your domain, hosting and Google accounts are held in your name, and their running costs are paid to those providers directly, not to us. Once the site is paid for, the code is yours to use, change and move, with or without us. Ask and we send you a copy.',
+        'Yes. Your site, domain and Google accounts stay in your name. Once the site is paid for, the code is yours to use, change and move, with or without us. Ask and we send you a copy.',
     },
     {
       question: 'What does it cost to change the site after launch?',
-      answer: `Faults reported in the first 30 days are fixed free. After that, changes such as new photos, another service or another suburb page are ${prices.hourlyRate} an hour, quoted before we start, with no monthly plan to sign.`,
+      answer: `Faults reported in the first 30 days are fixed free. After that, changes such as new photos, another service or another suburb page are ${prices.hourlyRate} an hour, quoted before we start. ${AFTER_LAUNCH} Changes are not part of that fee.`,
     },
     {
       question: 'Can you add online booking or connect my job software?',

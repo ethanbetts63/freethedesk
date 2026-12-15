@@ -320,11 +320,11 @@ export const STATIC_PAGES = {
       'Terms for the freethedesk podcast affiliate program: your code, the listener discount, and how half of every audit is paid to you.',
   },
   '/legal/web-development-terms': {
-    updated: '2026-11-04',
+    updated: '2026-12-15',
     label: 'Web development terms',
     title: 'Web Development Terms',
     description:
-      'Terms for freethedesk website packages, web application and automation discovery, and builds.',
+      'Terms for freethedesk website packages, hosting and security updates, web application and automation discovery, and builds.',
   },
 } as const satisfies Record<string, StaticPage>;
 

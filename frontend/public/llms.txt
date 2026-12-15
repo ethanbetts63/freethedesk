@@ -2,10 +2,10 @@
 
 > freethedesk is a Perth web development company building custom websites, web applications and business automation, and running SEO audits, for Perth and Western Australian businesses. It also builds specialised websites and online vehicle licensing for dealerships.
 
-Perth-based, working primarily in Perth with clients in cities across Australia. The differentiator is the admin side. Supplier stock syncs, instant staff notifications, precomposed transactional emails and booking-system integrations sit behind every site built, not just the public-facing pages. Prices are published: one hourly rate, paid discovery for custom work, and website packages priced per page.
+Perth-based, working primarily in Perth with clients in cities across Australia. The differentiator is the admin side. Supplier stock syncs, instant staff notifications, precomposed transactional emails and booking-system integrations sit behind every site built, not just the public-facing pages. Prices are published: one hourly rate, paid discovery for custom work, and three fixed-price website packages.
 
 ## Services
-- [Website development](https://www.freethedesk.com.au/website-development): Custom web design and development for small and medium businesses. Three packages bought online: a 6-page and a 10-page website priced per page, and a web application package that starts with paid discovery.
+- [Website development](https://www.freethedesk.com.au/website-development): Custom web design and development for small and medium businesses. Three fixed-price packages, including GST and a round of changes before launch: Basic $899, Growth $1,499 and Complete $2,299. After launch, hosting and security updates are $35 a month (inc. GST), with no lock-in contract. A web application starts with paid discovery.
 - [Business automation](https://www.freethedesk.com.au/automation): Workflow automation and custom integrations connecting the systems a business already runs.
 - [SEO audits](https://www.freethedesk.com.au/seo): An SEO audit or an ongoing SEO subscription for Perth businesses: analyse search data, rank recommended changes by value, and measure each change as an experiment. Human-reviewed, not AI-generated.
 - [Prices](https://www.freethedesk.com.au/#pricing): The homepage price list: website packages, SEO audits, automation, discovery and the hourly rate.

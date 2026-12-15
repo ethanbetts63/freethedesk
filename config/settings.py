@@ -396,7 +396,7 @@ FTP_AGREEMENTS = {
         },
         "webdev.services": {
             "TITLE": "Web Development Terms",
-            "VERSION": "2026-11-04",
+            "VERSION": "2026-12-15",
             "SOURCE": BASE_DIR / "frontend" / "content" / "legal" / "web-development-terms.md",
             "FORMAT": "markdown",
         },

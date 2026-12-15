@@ -1,11 +1,21 @@
 import type { Plan } from '@/lib/plans';
 import {
   money,
+  WEBSITE_HOSTING_MONTHLY,
   WEBSITE_PACKAGE_PRICES,
   type ServicePrices,
   type WebsitePackageCode,
 } from '@/lib/servicePricing';
 import type { FaqItem } from '@/types/FaqItem';
+
+/**
+ * After launch: the monthly fee and what it covers, in the words of the sample email the owner
+ * approved on 2026-12-15. Prices include GST (owner, 2026-12-15).
+ */
+export const AFTER_LAUNCH = `After launch, hosting and security updates are ${money(WEBSITE_HOSTING_MONTHLY)} a month (inc. GST), with no lock-in contract.`;
+
+/** The line under the package cards: true of all three. */
+export const PACKAGES_NOTE = `${AFTER_LAUNCH} The site and domain stay in your name.`;
 
 /** The three packages, by what the site does rather than how many pages it has (owner, 2026-11-21). */
 export const WEBSITE_PLANS: Plan<WebsitePackageCode>[] = [
@@ -13,7 +23,7 @@ export const WEBSITE_PLANS: Plan<WebsitePackageCode>[] = [
     code: 'basic',
     name: 'Basic',
     price: money(WEBSITE_PACKAGE_PRICES.basic),
-    cadence: 'fixed price',
+    cadence: 'fixed price, inc. GST',
     summary: 'Your current site, rebuilt to bring in enquiries.',
     features: [
       'Home, a page for each service, about and contact',
@@ -21,13 +31,14 @@ export const WEBSITE_PLANS: Plan<WebsitePackageCode>[] = [
       'Enquiry form and tap-to-call on every page',
       'SEO foundations, and your old addresses redirected',
       'Search Console and Analytics set up',
+      'A round of changes before it goes live',
     ],
   },
   {
     code: 'growth',
     name: 'Growth',
     price: money(WEBSITE_PACKAGE_PRICES.growth),
-    cadence: 'fixed price',
+    cadence: 'fixed price, inc. GST',
     summary: 'More pages to land on, for more of the searches you want.',
     features: [
       'Everything in Basic',
@@ -42,7 +53,7 @@ export const WEBSITE_PLANS: Plan<WebsitePackageCode>[] = [
     code: 'complete',
     name: 'Complete',
     price: money(WEBSITE_PACKAGE_PRICES.complete),
-    cadence: 'fixed price',
+    cadence: 'fixed price, inc. GST',
     summary: 'Growth, plus guides and a search audit after launch.',
     features: [
       'Everything in Growth',
@@ -71,7 +82,7 @@ export function costFaq(place: string): FaqItem {
   const [basic, growth, complete] = WEBSITE_PLANS;
   return {
     question: `How much does website design cost in ${place}?`,
-    answer: `Our web design prices are fixed: Basic is ${basic.price}, Growth ${growth.price} and Complete ${complete.price}. Online shops, bookings and connected tools are add-ons, quoted on a call before any work starts. Our guide to what a website costs in Perth sets these beside the ranges other Perth studios publish.`,
+    answer: `Our web design prices are fixed and include GST: Basic is ${basic.price}, Growth ${growth.price} and Complete ${complete.price}, each with a round of changes before launch. ${AFTER_LAUNCH} Online shops, bookings and connected tools are extra, quoted on a call before any work starts. Our guide to what a website costs in Perth sets these beside the ranges other Perth studios publish.`,
     links: [{ phrase: 'what a website costs in Perth', href: '/website-cost-perth' }],
   };
 }
@@ -80,13 +91,13 @@ export function costFaq(place: string): FaqItem {
 export const OWNERSHIP_FAQ: FaqItem = {
   question: 'Do I own the website?',
   answer:
-    'Yes. The domain, hosting and Google accounts are held in your name, and once the site is paid for the code is yours to use, change and move, with or without us. Ask and we send you a copy.',
+    'Yes. The site and domain stay in your name, as do your Google accounts, and once the site is paid for the code is yours to use, change and move, with or without us. Ask and we send you a copy.',
 };
 
-/** What changes cost after launch, at the hourly rate the admin has set. */
+/** After launch: the monthly fee, then changes at the hourly rate the admin has set. */
 export function supportFaq(prices: ServicePrices): FaqItem {
   return {
     question: 'Do you offer website support and maintenance after launch?',
-    answer: `Yes. Faults reported in the first 30 days are fixed free. After that, website support, changes and maintenance are ${prices.hourlyRate} an hour, quoted before we start, with no monthly plan to sign.`,
+    answer: `Yes. ${AFTER_LAUNCH} Faults reported in the first 30 days are fixed free. Changes are not part of the monthly fee: they are ${prices.hourlyRate} an hour, quoted before we start.`,
   };
 }

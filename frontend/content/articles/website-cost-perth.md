@@ -6,7 +6,7 @@ description: What a website costs a Perth business, from DIY builders to custom 
 takeaways:
   - Perth studios publish prices from a few hundred dollars to well over $20,000; most professionally built small business sites land between $2,000 and $10,000.
   - Then budget for running costs, which studios put at about $100 to $500 a year for hosting and $100 to $500 a month for maintenance.
-  - freethedesk builds custom-coded sites in three packages at fixed prices, $899, $1,499 and $2,299, half upfront and half before launch.
+  - freethedesk builds custom-coded sites in three packages at fixed prices including GST, $899, $1,499 and $2,299, half upfront and half before launch, then $35 a month for hosting and security updates.
 ---
 
 # How much does a website cost in Perth?
@@ -31,7 +31,7 @@ The ranges overlap because the labels do. One studio's "starter site" is another
 
 ### What our websites cost
 
-freethedesk builds custom-coded websites in three packages, at fixed prices published on our [website development page](/website-development). Every package is paid half upfront and the rest before launch.
+freethedesk builds custom-coded websites in three packages, at fixed prices published on our [website development page](/website-development). The prices include GST. Every package includes a round of changes before launch, and is paid half upfront and the rest before launch.
 
 | Package  | Price  | What it includes                                                                                                                                                          |
 | -------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -39,7 +39,7 @@ freethedesk builds custom-coded websites in three packages, at fixed prices publ
 | Growth   | $1,499 | Everything in Basic, plus up to five suburb pages, three homepage variations, a page for each of your five best jobs, and your Google Business Profile optimised          |
 | Complete | $2,299 | Everything in Growth, plus five guides answering what your customers search and an SEO audit at three months, with its fixes made                                         |
 
-Work outside a package, such as a new feature after launch, is $150 an hour, agreed before we start.
+After launch, hosting and security updates are $35 a month (inc. GST), with no lock-in contract. Changes are not part of that fee: work outside a package, such as a new feature after launch, is $150 an hour, agreed before we start.
 
 ## Why two quotes for the same site can be thousands apart
 
@@ -62,7 +62,7 @@ The build is the first line of the bill, not the last. These are the running cos
 - **Maintenance.** Web Art Design puts basic updates and backups at $120 to $200 a month; RockingWeb puts maintenance at $100 to $500 a month. A WordPress site needs more of this than most, because of its plugins; the [WordPress cost guide](/wordpress-website-cost-perth) explains why.
 - **Changes.** New pages, new photos and price changes are either included in a care plan or charged by the hour.
 
-On our builds, running costs charged by other providers, such as hosting and your domain, are paid to them directly, and our terms list them before you commit. There is no plugin layer to keep updated.
+On our builds, hosting and security updates are $35 a month (inc. GST), with no lock-in contract, and changes are charged by the hour, quoted first. Your domain stays in your name and is paid to its provider directly. There is no plugin layer to keep updated.
 
 ## How much does a website cost in Australia?
 
