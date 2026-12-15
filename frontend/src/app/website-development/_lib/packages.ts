@@ -10,9 +10,9 @@ import type { FaqItem } from '@/types/FaqItem';
 
 /**
  * After launch: the monthly fee and what it covers, in the words of the sample email the owner
- * approved on 2026-12-15. Prices include GST (owner, 2026-12-15).
+ * approved on 2026-12-15. No GST wording: the business is not registered (owner, 2026-12-15).
  */
-export const AFTER_LAUNCH = `After launch, hosting and security updates are ${money(WEBSITE_HOSTING_MONTHLY)} a month (inc. GST), with no lock-in contract.`;
+export const AFTER_LAUNCH = `After launch, hosting and security updates are ${money(WEBSITE_HOSTING_MONTHLY)} a month, with no lock-in contract.`;
 
 /** The line under the package cards: true of all three. */
 export const PACKAGES_NOTE = `${AFTER_LAUNCH} The site and domain stay in your name.`;
@@ -23,7 +23,7 @@ export const WEBSITE_PLANS: Plan<WebsitePackageCode>[] = [
     code: 'basic',
     name: 'Basic',
     price: money(WEBSITE_PACKAGE_PRICES.basic),
-    cadence: 'fixed price, inc. GST',
+    cadence: 'fixed price',
     summary: 'Your current site, rebuilt to bring in enquiries.',
     features: [
       'Home, a page for each service, about and contact',
@@ -38,7 +38,7 @@ export const WEBSITE_PLANS: Plan<WebsitePackageCode>[] = [
     code: 'growth',
     name: 'Growth',
     price: money(WEBSITE_PACKAGE_PRICES.growth),
-    cadence: 'fixed price, inc. GST',
+    cadence: 'fixed price',
     summary: 'More pages to land on, for more of the searches you want.',
     features: [
       'Everything in Basic',
@@ -53,7 +53,7 @@ export const WEBSITE_PLANS: Plan<WebsitePackageCode>[] = [
     code: 'complete',
     name: 'Complete',
     price: money(WEBSITE_PACKAGE_PRICES.complete),
-    cadence: 'fixed price, inc. GST',
+    cadence: 'fixed price',
     summary: 'Growth, plus guides and a search audit after launch.',
     features: [
       'Everything in Growth',
@@ -82,7 +82,7 @@ export function costFaq(place: string): FaqItem {
   const [basic, growth, complete] = WEBSITE_PLANS;
   return {
     question: `How much does website design cost in ${place}?`,
-    answer: `Our web design prices are fixed and include GST: Basic is ${basic.price}, Growth ${growth.price} and Complete ${complete.price}, each with a round of changes before launch. ${AFTER_LAUNCH} Online shops, bookings and connected tools are extra, quoted on a call before any work starts. Our guide to what a website costs in Perth sets these beside the ranges other Perth studios publish.`,
+    answer: `Our web design prices are fixed: Basic is ${basic.price}, Growth ${growth.price} and Complete ${complete.price}, each with a round of changes before launch. ${AFTER_LAUNCH} Online shops, bookings and connected tools are extra, quoted on a call before any work starts. Our guide to what a website costs in Perth sets these beside the ranges other Perth studios publish.`,
     links: [{ phrase: 'what a website costs in Perth', href: '/website-cost-perth' }],
   };
 }

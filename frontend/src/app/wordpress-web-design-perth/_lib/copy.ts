@@ -100,7 +100,7 @@ function wordpressFaqs(prices: ServicePrices): FaqItem[] {
     },
     {
       question: 'How much does a WordPress website redesign cost in Perth?',
-      answer: `Basic is ${basic.price}, Growth ${growth.price} and Complete ${complete.price}, each a fixed price including GST, with a round of changes before launch. ${AFTER_LAUNCH} Moving your existing pages across and redirecting the old addresses is part of every package. Our guide to what a WordPress website really costs sets these beside what a WordPress site costs to keep running.`,
+      answer: `Basic is ${basic.price}, Growth ${growth.price} and Complete ${complete.price}, each a fixed price, with a round of changes before launch. ${AFTER_LAUNCH} Moving your existing pages across and redirecting the old addresses is part of every package. Our guide to what a WordPress website really costs sets these beside what a WordPress site costs to keep running.`,
       links: [{ phrase: 'what a WordPress website really costs', href: WORDPRESS_COST_GUIDE }],
     },
     {

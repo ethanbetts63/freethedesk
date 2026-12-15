@@ -64,7 +64,7 @@ export async function HomePricingMosaic() {
       label: 'Websites',
       from: true,
       price: prices.websiteFrom,
-      line: `Three fixed-price packages, inc. GST, half upfront and half before launch. Then ${prices.websiteMonthly} a month for hosting and security updates.`,
+      line: `Three fixed-price packages, half upfront and half before launch. Then ${prices.websiteMonthly} a month for hosting and security updates.`,
       href: '/website-development#packages',
       className: 'col-span-2 lg:row-span-2',
       dark: true,

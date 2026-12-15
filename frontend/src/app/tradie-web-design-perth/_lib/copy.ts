@@ -97,7 +97,7 @@ function tradieFaqs(prices: ServicePrices): FaqItem[] {
   return [
     {
       question: 'How much does a tradie website cost in Perth?',
-      answer: `Our tradie web design prices are fixed and include GST: Basic is ${basic.price}, Growth ${growth.price} and Complete ${complete.price}, paid half upfront and half before launch, each with a round of changes before it goes live. ${AFTER_LAUNCH} Add-ons such as online booking are quoted on a call before any work starts. Our guide to what a website costs in Perth sets these prices beside the ranges other Perth studios publish.`,
+      answer: `Our tradie web design prices are fixed: Basic is ${basic.price}, Growth ${growth.price} and Complete ${complete.price}, paid half upfront and half before launch, each with a round of changes before it goes live. ${AFTER_LAUNCH} Add-ons such as online booking are quoted on a call before any work starts. Our guide to what a website costs in Perth sets these prices beside the ranges other Perth studios publish.`,
       links: [{ phrase: 'what a website costs in Perth', href: '/website-cost-perth' }],
     },
     {

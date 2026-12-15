@@ -23,7 +23,7 @@ agreement for that build.
 
 2.1 A website package is one of three packages, Basic, Growth or Complete, each
 at a fixed price. On the effective date of these terms the prices are Basic
-$899, Growth $1,499 and Complete $2,299, including GST.
+$899, Growth $1,499 and Complete $2,299.
 
 2.2 A page is one distinct page of your site with its own address. Parts shared
 across pages, such as the header, footer and enquiry form, are not counted as
@@ -44,7 +44,7 @@ done.
 
 ## 3. Payment
 
-3.1 Our prices include GST. The price shown is the total you pay.
+3.1 The price shown when you buy is the total you pay.
 
 3.2 Discovery is paid in full when you buy it.
 
@@ -125,7 +125,7 @@ Business Profile stay in your name.
 it after launch.
 
 6.3 Once your site is live, we host it and keep it up to date with security
-updates for $35 a month, including GST. Changes to your site are not part of
+updates for $35 a month. Changes to your site are not part of
 this fee (see 5.6).
 
 6.4 Hosting and security updates run month to month, with no lock-in contract.

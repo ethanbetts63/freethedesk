@@ -78,14 +78,11 @@ call-back form, not a checkout: on `/website-development`, `/web-design-subiaco`
 `/wordpress-web-design-perth`, which `/website-redesign-perth` now redirects to. The homepage, the dealer and case
 study pages, the guide boxes and the two cost guides quote the same figures. Left to do:
 
-- Since 2026-12-15 (owner, matching the sample email) the pages, guides and terms say: prices include GST, every
-  package includes a round of changes before launch, and after launch hosting and security updates are $35 a
-  month (inc. GST, `WEBSITE_HOSTING_MONTHLY`), with no lock-in contract; changes are hourly work, quoted first.
-  The Web Development Terms were brought into line (version 2026-12-15). Open for the owner:
-  - GST: `_docs/stripe-subscriptions.md`, `_docs/invoicing.md` and `_docs/pricing-draft.md` say the business
-    is not registered for GST and that nothing a customer sees may mention GST. "inc. GST" now appears on the
-    site, in the terms and in the sample email. Either the registration has changed (then update those docs,
-    the invoicing `TAX_REGISTERED` setting and the payments `tax_mode`), or "inc. GST" comes out everywhere.
+- Since 2026-12-15 (owner, matching the sample email) the pages, guides and terms say: every package includes a
+  round of changes before launch, and after launch hosting and security updates are $35 a month
+  (`WEBSITE_HOSTING_MONTHLY`), with no lock-in contract; changes are hourly work, quoted first. No GST wording:
+  the business is not registered for GST (owner, 2026-12-15), so the rule in `_docs/stripe-subscriptions.md`
+  stands. The Web Development Terms were brought into line (version 2026-12-15). Open for the owner:
   - The monthly fee in the terms (section 6): when it is billed and how (in advance, by invoice or Stripe), the
     notice period and last month when cancelling, whether a part month is refunded, and whether hosting can
     continue for a site moved elsewhere. None is decided, so the terms say only month to month, no lock-in,
@@ -93,7 +90,6 @@ study pages, the guide boxes and the two cost guides quote the same figures. Lef
   - What a round of changes covers (terms 4.5 and 4.6 keep the old revision rule: it adjusts what was agreed;
     new pages, features or a new direction are extra), and whether 4.4's design direction with two rounds of
     revisions still applies now that a sample site is built before the customer agrees.
-  - Whether the hourly rate includes GST; the pages state it without saying.
   - Whether 10.4's liability cap (the fees paid for the project) and 11.1 (the version accepted applies for the
     whole project) need wording for the ongoing monthly service.
 - Move the three prices to `SiteSettings`. They are typed as `WEBSITE_PACKAGE_PRICES` in
