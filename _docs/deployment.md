@@ -140,7 +140,7 @@ apply. The plan, the rehearsal and the cut-over are in
 | `config/gunicorn_conf.py`             | 2 workers × 2 threads (`WEB_CONCURRENCY`), 60 s timeout                                                                                                |
 | `config/deploy.yml`                   | Production: `api.freethedesk.com.au`, database `freethedesk` on the `infra-mysql` accessory, volume `freethedesk_private_media` at `/app/private-media` |
 | `config/deploy.rehearsal.yml`         | `kamal deploy -d rehearsal`: `api-next.freethedesk.com.au`, its own database and volume, no Mailgun or Twilio credentials                              |
-| `.kamal/secrets-common`, `secrets`, … | Lookups only, from Bitwarden through Kamal's `bitwarden` adapter; no value is ever in the repository                                                   |
+| `.kamal/secrets-common`, `secrets`, … | Lookups only, from Bitwarden Secrets Manager through Kamal's `bitwarden-sm` adapter; no value is ever in the repository                                |
 
 What changed for PythonAnywhere too, all harmless there:
 
@@ -162,10 +162,14 @@ What changed for PythonAnywhere too, all harmless there:
 - **`LOGGING`** sends everything at INFO and above to stderr, so
   `kamal app logs` shows it.
 
-Before a deploy: `colima start`, then
-`export BW_ACCOUNT=<Bitwarden email>` and `export BW_SESSION="$(bw unlock --raw)"`.
-The Bitwarden items and their fields are named at the top of each
-`.kamal/secrets*` file.
+Secrets live in Bitwarden Secrets Manager (organisation `freethedesk`, project
+`ftd-servers`, shared by every site): `FREETHEDESK_<NAME>` for production,
+`FREETHEDESK_REHEARSAL_<NAME>` for the rehearsal, and unprefixed server-wide
+ones such as `GITHUB_TOKEN`. Before a deploy, `colima start`; then run Kamal as
+`kamal-ftd` (`../ftd-infra/bin/kamal-ftd`, linked into `~/.local/bin`), which
+reads the machine account's access token from `~/.config/ftd/bws-token` into
+`BWS_ACCESS_TOKEN` for that one command: `kamal-ftd deploy -d rehearsal`.
+New values go in with `../ftd-infra/bin/bws-secret`, never typed or printed.
 
 ### Vercel, retired 2026-12-15
 

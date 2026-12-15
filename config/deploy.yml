@@ -3,7 +3,7 @@
 # redesigns/.notes/backend-hosting-runbook.md (outside this repository).
 #
 # Rehearsal first: `kamal setup -d rehearsal` (config/deploy.rehearsal.yml, api-next.freethedesk.com.au).
-# Secrets come from Bitwarden (.kamal/secrets*): export BW_ACCOUNT and BW_SESSION first.
+# Secrets come from Bitwarden Secrets Manager (.kamal/secrets*): run Kamal as `kamal-ftd` (../ftd-infra/bin).
 service: freethedesk
 image: freethedesk-api
 minimum_version: 2.12.0
