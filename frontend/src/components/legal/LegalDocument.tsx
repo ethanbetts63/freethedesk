@@ -1,8 +1,5 @@
 import 'server-only';
 
-import { readFile } from 'node:fs/promises';
-import path from 'node:path';
-
 import { renderMarkdown } from '@/lib/markdown';
 import { gridPaperClassName } from '@/lib/gridSurface';
 import { cn } from '@/lib/utils';
@@ -12,8 +9,20 @@ import { cn } from '@/lib/utils';
 // eslint-disable-next-line no-restricted-imports -- approved exception
 import styles from './legal.module.css';
 
+/**
+ * The legal source documents, read into the server bundle at build time (`next.config.ts` loads `?raw` `.md` as
+ * text) rather than from disk per request: the Cloudflare Worker has no `content/` directory to read.
+ */
+const SOURCES = import.meta.glob<string>('/content/legal/*.md', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+
 export async function LegalDocument({ filename }: { filename: string }) {
-  const source = await readFile(path.join(process.cwd(), 'content', 'legal', filename), 'utf8');
+  const source = SOURCES[`/content/legal/${filename}`];
+  // A page names its document in code, so a missing one is a build-time mistake, not a visitor's.
+  if (source === undefined) throw new Error(`No legal document content/legal/${filename}.`);
   const html = await renderMarkdown(source);
 
   return (

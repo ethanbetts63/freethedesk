@@ -1,0 +1,32 @@
+// The front end on Cloudflare Workers, through OpenNext (_docs/deployment.md). Deploy with `npm run deploy`,
+// which builds the committed main and runs `opennextjs-cloudflare deploy`; never bare `wrangler deploy`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "freethedesk",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // OpenNext calls itself through this binding; the service is this Worker's own name.
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "freethedesk" }],
+  // next/image's optimiser.
+  "images": { "binding": "IMAGES" },
+  // Beside PythonAnywhere (us-east-1): a page makes its Django calls one after another, so the Worker runs next to
+  // Django rather than next to the visitor.
+  "placement": { "region": "aws:us-east-1" },
+  "observability": { "enabled": true },
+  // Plain settings only, all public. `npm run deploy` also builds with them, since the NEXT_PUBLIC_ ones and
+  // DJANGO_API_URL (next.config's rewrites) are fixed at build time. The one secret, FTP_PROXY_SECRET, is set in the
+  // Cloudflare dashboard (Workers, freethedesk, Settings, Variables and Secrets), never here; a deploy keeps it.
+  "vars": {
+    "DEPLOY_HOST": "cloudflare",
+    "SITE_ENV": "production",
+    "DJANGO_API_URL": "https://api.freethedesk.com.au",
+    "NEXT_PUBLIC_SITE_URL": "https://www.freethedesk.com.au",
+    "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY": "pk_live_51UC93GDAgpyjcl9ZLC0MqSDPiq7x1YVWRaKPCDLJwEXfHnAgH2KC8QJGnaaN3GhuepIiziAGl2DITsMnKoecWech00ojcwExSJ",
+    "NEXT_PUBLIC_CLARITY_PROJECT_ID": "yed3l1lawv",
+    "NEXT_PUBLIC_GA_MEASUREMENT_ID": "G-BBKNV7LFHQ",
+    "CF_WEB_ANALYTICS_TOKEN": "",
+  },
+  "dev": { "port": 4880 },
+}

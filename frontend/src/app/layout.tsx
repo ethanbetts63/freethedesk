@@ -3,6 +3,7 @@ import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
 import { ClarityAnalytics } from '@/components/analytics/ClarityAnalytics';
+import { CloudflareWebAnalytics } from '@/components/analytics/CloudflareWebAnalytics';
 import { ContactClickTracking } from '@/components/analytics/ContactClickTracking';
 import { GoogleAnalytics } from '@/components/analytics/GoogleAnalytics';
 import { ScrollToTop } from '@/components/common/ScrollToTop';
@@ -10,19 +11,22 @@ import StructuredDataScript from '@/components/seo/StructuredDataScript';
 import { SiteChrome } from '@/components/SiteChrome';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
+import { isProductionSite, onCloudflare } from '@/lib/deploy';
 import { STATIC_PAGES } from '@/lib/pages';
 import { buildOrganizationSchema, buildWebsiteSchema } from '@/lib/seo';
 import { SITE_URL } from '@/lib/siteConfig';
 import './globals.css';
 
 /**
- * Clarity records only the production deployment. The id is public, so an env
- * var alone could not keep a local or preview build out: with it set on a
+ * Clarity records only the production site. The id is public, so an env var
+ * alone could not keep a local or preview build out: with it set on a
  * developer's machine, Clarity filed localhost sessions beside real ones for a
- * month (the r3 search report, 2026-10-13). Vercel sets VERCEL_ENV at build.
+ * month (the r3 search report, 2026-10-13). `isProductionSite` is true on both
+ * hosts' production deployments (lib/deploy).
  */
-const CLARITY_PROJECT_ID =
-  process.env.VERCEL_ENV === 'production' ? (process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID ?? '') : '';
+function clarityProjectId(): string {
+  return isProductionSite() ? (process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID ?? '') : '';
+}
 
 /**
  * GA4's measurement id. Public in the same way Clarity's is -- it ships in the
@@ -74,6 +78,12 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const clarityId = clarityProjectId();
+  // Vercel's two scripts are served by Vercel alone and 404 on the Worker, which has Cloudflare's own instead.
+  const cloudflare = onCloudflare();
+  const cloudflareAnalyticsToken =
+    cloudflare && isProductionSite() ? (process.env.CF_WEB_ANALYTICS_TOKEN ?? '') : '';
+
   return (
     <html lang="en">
       <body>
@@ -89,9 +99,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteChrome header={<Header />} footer={<Footer />}>
           {children}
         </SiteChrome>
-        <Analytics />
-        <SpeedInsights />
-        {CLARITY_PROJECT_ID && <ClarityAnalytics projectId={CLARITY_PROJECT_ID} />}
+        {!cloudflare && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
+        {cloudflareAnalyticsToken && <CloudflareWebAnalytics token={cloudflareAnalyticsToken} />}
+        {clarityId && <ClarityAnalytics projectId={clarityId} />}
         {GA_MEASUREMENT_ID && (
           <>
             <GoogleAnalytics

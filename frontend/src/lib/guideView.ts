@@ -1,10 +1,10 @@
 /* Component registry: freetheplatform/frontend/registry/src/lib/guideView.ts
    Copied, not imported. Edit the registry and re-sync; a deliberate local
-   change here must be marked. See _docs/component-registry.md. */
+   change here must be marked. See _docs/component-registry.md.
+   Local change (2026-12-15, the move to Cloudflare Workers): no `fs`. The markdown comes from the bundle through
+   `articleSource`, and which guides have a picture from GUIDE_IMAGE_SLUGS, listed by next.config.ts at build time;
+   the registry should take the same change. */
 import 'server-only';
-
-import fs from 'node:fs';
-import path from 'node:path';
 
 import {
   readMinutes,
@@ -14,7 +14,7 @@ import {
   type GuideSection,
 } from '@/lib/guide';
 import { GUIDE_IMAGES_DIR } from '@/lib/guideSite';
-import { ARTICLES_DIR } from '@/lib/articleSlugs';
+import { articleSource } from '@/lib/articleSlugs';
 import { getAllArticleMeta, type Article, type ArticleMeta } from '@/lib/articles';
 
 /**
@@ -29,14 +29,15 @@ export interface GuideView extends GuidePage {
   html: string;
 }
 
+/** The slugs with a `<GUIDE_IMAGES_DIR>/<slug>.webp`, comma-separated; inlined by next.config.ts's `env`. */
+const GUIDE_IMAGE_SLUGS = new Set((process.env.GUIDE_IMAGE_SLUGS ?? '').split(',').filter(Boolean));
+
 export function guideImage(slug: string): string | null {
-  return fs.existsSync(path.join(process.cwd(), 'public', GUIDE_IMAGES_DIR, `${slug}.webp`))
-    ? `/${GUIDE_IMAGES_DIR}/${slug}.webp`
-    : null;
+  return GUIDE_IMAGE_SLUGS.has(slug) ? `/${GUIDE_IMAGES_DIR}/${slug}.webp` : null;
 }
 
 function source(slug: string): string {
-  return fs.readFileSync(path.join(ARTICLES_DIR, `${slug}.md`), 'utf8');
+  return articleSource(`${slug}.md`) ?? '';
 }
 
 /** The front matter's `takeaways:` list, its `  - ` lines; the shared loader skips keys it does not know. */

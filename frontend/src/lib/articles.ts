@@ -1,15 +1,14 @@
 /* Component registry: freetheplatform/frontend/registry/src/lib/articles.ts
    Copied, not imported. Edit the registry and re-sync; a deliberate local
-   change here must be marked. See _docs/component-registry.md. */
-import fs from 'node:fs';
-import path from 'node:path';
-
+   change here must be marked. See _docs/component-registry.md.
+   Local change (2026-12-15, the move to Cloudflare Workers): the markdown comes from the bundle through
+   `articleSource` (lib/articleSlugs), not `fs`; the registry should take the same change. */
 import { AUTHOR_NAME } from '@/lib/author';
-import { ARTICLES_DIR, articleFilenames, isExcludedArticle } from '@/lib/articleSlugs';
+import { articleFilenames, articleSource, isExcludedArticle } from '@/lib/articleSlugs';
 import { renderMarkdown } from '@/lib/markdown';
 
 /**
- * Markdown articles from disk, dated by front matter, not file timestamps (a CI checkout gives every file the deploy time,
+ * Markdown articles, bundled at build time, dated by front matter, not file timestamps (a CI checkout gives every file the deploy time,
  * which would reach Article schema and the sitemap). A missing or malformed `published` throws: a failed build beats a wrong date.
  *
  * Per-site: the directory and exclusions (`lib/articleSlugs`, alias-free so a Next config can load it) and `lib/markdown`.
@@ -84,9 +83,8 @@ function extractExcerpt(markdown: string): string {
     .slice(0, 180);
 }
 
-function readArticle(filename: string): { meta: ArticleMeta; body: string } {
-  const filepath = path.join(ARTICLES_DIR, filename);
-  const { data, body } = parseFrontMatter(fs.readFileSync(filepath, 'utf8'));
+function readArticle(filename: string, source: string): { meta: ArticleMeta; body: string } {
+  const { data, body } = parseFrontMatter(source);
 
   if (!data.published || !ISO_DATE.test(data.published)) {
     throw new Error(`${filename}: front matter needs a "published: YYYY-MM-DD" date.`);
@@ -111,7 +109,7 @@ function readArticle(filename: string): { meta: ArticleMeta; body: string } {
 /** Newest first, which is the order every index that renders them wants. */
 export function getAllArticleMeta(): ArticleMeta[] {
   return articleFilenames()
-    .map((filename) => readArticle(filename).meta)
+    .map((filename) => readArticle(filename, articleSource(filename) ?? '').meta)
     .sort((a, b) => b.publishedDate.localeCompare(a.publishedDate));
 }
 
@@ -121,9 +119,10 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
 
   const filename = `${slug}.md`;
   if (isExcludedArticle(filename)) return null;
-  if (!fs.existsSync(path.join(ARTICLES_DIR, filename))) return null;
+  const source = articleSource(filename);
+  if (source === undefined) return null;
 
-  const { meta, body } = readArticle(filename);
+  const { meta, body } = readArticle(filename, source);
   // The title is the page's H1 already; rendering it again would repeat it.
   const articleBody = body.replace(/^#\s+.+(?:\r?\n)+/, '');
 

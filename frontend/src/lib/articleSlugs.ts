@@ -1,7 +1,15 @@
-import fs from 'node:fs';
-import path from 'node:path';
+/**
+ * Every guide's markdown, read into the server bundle at build time (`next.config.ts` loads `?raw` `.md` as text).
+ * Not read from disk per request: the Cloudflare Worker has no `content/` directory to read, only what the build
+ * bundled. Keyed by project-root path, `/content/articles/<file>.md`.
+ */
+const SOURCES = import.meta.glob<string>('/content/articles/*.md', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
 
-export const ARTICLES_DIR = path.join(process.cwd(), 'content', 'articles');
+const PREFIX = '/content/articles/';
 
 /** Not a guide in its own right — it documents how to publish one. */
 const EXCLUDED = new Set(['overview.md']);
@@ -11,19 +19,17 @@ export function isExcludedArticle(filename: string): boolean {
 }
 
 export function articleFilenames(): string[] {
-  if (!fs.existsSync(ARTICLES_DIR)) return [];
-
-  return fs
-    .readdirSync(ARTICLES_DIR)
-    .filter((file) => file.endsWith('.md') && !EXCLUDED.has(file))
+  return Object.keys(SOURCES)
+    .map((key) => key.slice(PREFIX.length))
+    .filter((file) => !EXCLUDED.has(file))
     .sort();
 }
 
-/**
- * Deliberately free of path-alias imports and of anything but `fs`/`path`, so
- * a Next config can read it at config-load time — before the alias resolution
- * the rest of the app relies on. `lib/articles` is the shared loader above it.
- */
+/** A guide's markdown, or `undefined` when there is no such file. */
+export function articleSource(filename: string): string | undefined {
+  return SOURCES[`${PREFIX}${filename}`];
+}
+
 export function getAllArticleSlugs(): string[] {
   return articleFilenames().map((filename) => filename.replace(/\.md$/, ''));
 }

@@ -1,8 +1,43 @@
+import { readdirSync } from 'node:fs';
+import path from 'node:path';
+
 import { securityHeaders } from '@freetheplatform/web-security';
 import type { NextConfig } from 'next';
 
+/**
+ * Which host this build is for. `npm run deploy` builds with the Worker's own variables from wrangler.jsonc, so
+ * DEPLOY_HOST is `cloudflare` there and unset on Vercel. Read here only for what is fixed at build time (the CSP
+ * below); the running site reads it through lib/deploy.
+ */
+const ON_CLOUDFLARE = process.env.DEPLOY_HOST === 'cloudflare';
+
+/**
+ * The guides with a picture, `public/images/guides/<slug>.webp` (GUIDE_IMAGES_DIR in lib/guideSite), listed while
+ * building: the Worker has no `public/` to look in at request time. lib/guideView reads the list.
+ */
+const GUIDE_IMAGE_SLUGS = readdirSync(path.join(process.cwd(), 'public', 'images', 'guides'))
+  .filter((file) => file.endsWith('.webp'))
+  .map((file) => file.slice(0, -'.webp'.length))
+  .join(',');
+
+/** Vercel's Web Analytics and Speed Insights on Vercel; Cloudflare's Web Analytics beacon on the Worker. */
+const HOST_ANALYTICS = ON_CLOUDFLARE
+  ? {
+      script: ['https://static.cloudflareinsights.com'],
+      connect: ['https://cloudflareinsights.com'],
+    }
+  : { script: ['https://va.vercel-scripts.com'], connect: ['https://va.vercel-scripts.com'] };
+
 const nextConfig: NextConfig = {
   skipTrailingSlashRedirect: true,
+  env: { GUIDE_IMAGE_SLUGS },
+  turbopack: {
+    rules: {
+      // Markdown imported with `?raw` is its text: the guides and the legal documents are bundled at build time
+      // through `import.meta.glob` (lib/articleSlugs, components/legal/LegalDocument), not read from disk.
+      '*.md': { condition: { query: '?raw' }, type: 'raw' },
+    },
+  },
   experimental: {
     serverActions: {
       // The composer and the invoice email post their attachments through a
@@ -88,7 +123,7 @@ const nextConfig: NextConfig = {
               // Wildcard, not www: the tag only bootstraps, and pulls the
               // recorder from scripts.clarity.ms.
               'https://*.clarity.ms',
-              'https://va.vercel-scripts.com',
+              ...HOST_ANALYTICS.script,
               'https://js.stripe.com',
               // GA4. gtag.js is served from googletagmanager.com even when Tag
               // Manager itself is not in use.
@@ -110,7 +145,7 @@ const nextConfig: NextConfig = {
             ],
             connect: [
               'https://*.clarity.ms',
-              'https://va.vercel-scripts.com',
+              ...HOST_ANALYTICS.connect,
               'https://api.stripe.com',
               // GA4 collection. Three hosts, not one: hits go to
               // *.google-analytics.com and to analytics.google.com and
