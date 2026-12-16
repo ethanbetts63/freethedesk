@@ -7,7 +7,7 @@ class ReportOpen(models.Model):
     """One open of a report's link, or one step on from it: when, of what (``kind``), where the link came from
     (``source``) and whether it looks like a person or a link preview. The first engagement signal the outreach has
     (owner, 2026-11-04). No address is kept: the user agent alone says whether it was a preview fetch, which is all
-    the counts need to tell people from bots.
+    the counts need to tell people from bots, and a random visitor ID tells one browser from another.
 
     Abstract since the prospect reports' own opens (``SeoProspectOpen``) were retired with them on 2026-12-13 (owner):
     a sample's companion report logs one row each time, by ``report_opens.record_open``, counted only from the
@@ -32,6 +32,9 @@ class ReportOpen(models.Model):
     user_agent = models.CharField(max_length=300, blank=True)
     # A crawler, a messaging app's link preview, or no user agent at all.
     likely_bot = models.BooleanField(default=False)
+    # The browser's anonymous visitor ID (``report_opens.VISITOR_COOKIE``), so the counts can be of people (owner,
+    # 2026-12-16). Null on rows from before it: those count as opens, never as people.
+    visitor = models.CharField(max_length=32, null=True, blank=True)
 
     class Meta:
         abstract = True

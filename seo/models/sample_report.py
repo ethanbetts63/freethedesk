@@ -16,8 +16,9 @@ class SeoSampleReport(models.Model):
 
     The sample email (owner, 2026-11-19) rides on the same row: ``POST /api/seo/samples/hold/`` puts the contact and
     the report's first four change titles on it, held (``held_at``). The owner sends the email by hand; the server's
-    approve, hourly send and follow-up were retired on 2026-12-13, so ``approved_at``, ``sent_at`` and the follow-up
-    fields keep only what they recorded before. See ``_docs/sample-outreach.md``.
+    approve, hourly send and follow-up were retired on 2026-12-13, so ``approved_at`` and the follow-up fields keep only
+    what they recorded before; ``sent_at`` is set by the pipeline when the owner sends by hand. See
+    ``_docs/sample-outreach.md``.
     """
 
     # The sample's project in ../ftp_search/_search/projects/, the row's key.
@@ -49,8 +50,8 @@ class SeoSampleReport(models.Model):
     held_at = models.DateTimeField(null=True, blank=True)
     # The owner's word that it may be emailed, from before the server's sending was retired (2026-12-13).
     approved_at = models.DateTimeField(null=True, blank=True, db_index=True)
-    # Set by the retired hourly run's claim before its send. Null for a sample sent by hand, so ``report_opens.counted``
-    # finds no opens for one: the hand-sent date lives in ftp_search's outbox.
+    # When the email went: set by the retired hourly run's claim before its send, and for a sample sent by hand by the
+    # pipeline (``POST /api/seo/samples/sent/``, from ``outreach.py sent``). ``report_opens.counted`` counts from it.
     sent_at = models.DateTimeField(null=True, blank=True, db_index=True)
     # The follow-up the retired hourly run sent, on the owner's word.
     follow_up_queued_at = models.DateTimeField(null=True, blank=True)

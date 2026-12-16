@@ -72,14 +72,14 @@ its opens.
 | `titles`                                       | the first four change titles                                             |
 | `page_sha256`                                  | the page as last uploaded; the hold answers it                           |
 | `held_at`                                      | null: not for email                                                      |
-| `approved_at`, `sent_at`, `follow_up_queued_at`, `followed_up_at`, `excluded_reason` | what the retired server send recorded, kept as history; nothing sets them now. `sent_at` is null for a sample sent by hand |
+| `sent_at`                                      | when the email went: the retired server send's time, or for a hand-sent sample the time `outreach.py sent` posts to `/sent/` (since 2026-12-16; older ones backfilled) |
+| `approved_at`, `follow_up_queued_at`, `followed_up_at`, `excluded_reason` | what the retired server send recorded, kept as history; nothing sets them now |
 
-## Opens and visits (owner, 2026-11-23)
+## Opens and visits (owner, 2026-11-23; people since 2026-12-16)
 
 A sample logs who looked (`seo/utils/report_opens.py`): one `SeoSampleOpen` row (a `ReportOpen`) for each open,
-never one for the owner signed in, previews and crawlers marked `likely_bot`, no address kept. The counts take people
-only, and only from `sent_at` on (`report_opens.counted`); a sample sent by hand has no server `sent_at`, so the
-status endpoint counts none for it. The rows themselves are all there.
+previews and crawlers marked `likely_bot`, no address kept. The counts take people only (not `likely_bot`), and only
+from `sent_at` on (`report_opens.counted`).
 
 - **The report** (`kind` `page`): each open of `/reports/<business>-<token>`, with the link's `?s=` as its source
   (`text` on the call brief's link).
@@ -87,12 +87,26 @@ status endpoint counts none for it. The rows themselves are all there.
   carries one tag for the site's `/visit.js`, which posts the demo's folder and the link's `?s=` to
   `POST /api/seo/samples/visit/` once per browser tab. The tag is added at publish, not in the demo, so a frozen demo
   counts and a handed-off one (Support Perth's) never does. The email's own two links carry no `?s=` (a plain-text
-  email shows the whole address), so an open or a visit with no source is the email's or its follow-up's. The post goes to the site's own address
-  (`www.freethedesk.com.au/api/...`, which the site proxies), so it carries the site's cookies, the owner signed in is
-  left out, and no CORS is opened. The report's "Open the redesign" button links with `?s=report`.
+  email shows the whole address), so an open or a visit with no source is the email's or its follow-up's. The post
+  goes to `www.freethedesk.com.au/api/...` (which the site proxies) from `previews.freethedesk.com.au`, the same site,
+  so it carries the site's cookies and its answer can set them; no CORS is opened. The report's "Open the redesign"
+  button links with `?s=report`.
+- **The owner is never logged.** No row for a browser signed in to the dashboard as staff, or carrying the owner's
+  mark: `ftd_owner`, a signed cookie (two years, renewed on each use) that a staff browser gets at its next open or
+  visit, or by opening `https://www.freethedesk.com.au/api/seo/samples/ignore-me/` once while signed in (a plain
+  page confirms; not signed in, it refuses). Do it once in each browser and Chrome profile the owner or his agents
+  use, and on his phone. Never by address: a VPN changes it.
+- **People, not only opens.** Any other browser gets `ftd_visitor`, a random ID (two years, nothing else in it), at
+  its first open or visit; each row keeps it in `visitor`. One person is one ID across the report and the redesign.
+  Rows from before 2026-12-16 have none: they count as opens and visits, never as people.
 - **Reading them.** `GET /api/seo/samples/status/` (the shared secret) lists every sample with `opens`,
-  `last_opened_at`, `demo_visits` and `last_visited_at`; `outreach.py sync` keeps them in the outbox and `todo` shows
-  them on each sent sample.
+  `last_opened_at`, `demo_visits`, `last_visited_at`, and the people: `people` (distinct IDs), `report_people`,
+  `redesign_people`, `people_both` (did both), and `opens_no_id` and `visits_no_id` (the rows before the ID).
+  `outreach.py sync` keeps them in the outbox and `todo` shows them on each sent sample, as "2 people, 5 opens; 1
+  visited the redesign".
+- **Before 2026-12-16** a hand-sent sample had no server `sent_at`, so it counted nothing, and the owner's other
+  browsers and the pipeline's own looks counted as people. `outreach.py backfill-sent` posted the outbox's hand-sent
+  dates; the rows logged before the mark stay as they are.
 
 Until 2026-11-23 a sample kept one running total from publication on. Migration `seo` 0036 turned each total's last
 open into one row, the only open whose time was known, and dropped the total.
@@ -105,18 +119,25 @@ open into one row, the only open whose time was known, and dropped the total.
   `titles` (at least four). Answers the subject and body as they would go, and the page's `page_sha256`. 404 for a
   project not published; 409 for `already_sent`, `already_known` (with `field`) or `suppressed`. Holding again
   replaces the details.
-- `GET /api/seo/samples/status/`: every sample's opens and redesign visits since its email went.
+- `POST /api/seo/samples/sent/`: `project`, `sent_at` (ISO time), from `outreach.py sent` and `backfill-sent`.
+  Sets the row's `sent_at` if it has none (`set`); the same time again is `unchanged`; another time is 409
+  `already_sent`, the server's kept. 404 for a project not published; 400 for a time in the future.
+- `GET /api/seo/samples/status/`: every sample's opens, redesign visits and people since its email went.
 
 One endpoint is public, with its own throttle scope (`sample-visit`): `POST /api/seo/samples/visit/`, form fields
 `demo` (the redesign's folder, letters, digits and hyphens) and `s`. 204 when logged or the owner's own; 400 for a
 `demo` that is not a folder name; 404 for one no sample has.
 
+`GET /api/seo/samples/ignore-me/` (throttle `report`) takes the staff sign-in, not the secret: it sets the owner's
+mark and answers a plain page; 403 for a browser neither signed in as staff nor already marked.
+
 ## The pipeline side
 
 `../ftp_search/_samples/tools/outreach/outreach.py`: `hold`, `email` (the hand-sent email's words and picture),
-`sent`, `called`, `replied`, `sync`, `todo` and `brief` (the one-page call brief,
+`sent` (also posts the time to `/sent/`), `backfill-sent`, `called`, `replied`, `sync`, `todo` and `brief` (the one-page call brief,
 `_samples/projects/<project>/call_brief.pdf`). Its docstring says where the contact comes from. Its `approve`,
 `unapprove` and `follow-up` post to endpoints retired on 2026-12-13 and are refused with 404. The outreach agent's
 prompt is `_samples/prompts/10_outreach.md`.
 
-Tests: `seo/tests/view_tests/test_sample_outreach.py`; the page, opens and visits in `test_sample_report_views.py`.
+Tests: `seo/tests/view_tests/test_sample_outreach.py`; the page, opens, visits, the owner's mark, people and the
+hand-sent date in `test_sample_report_views.py`.

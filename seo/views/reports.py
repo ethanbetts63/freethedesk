@@ -15,7 +15,7 @@ class SeoReportPageView(APIView):
 
     No sign-in: the token is the key, and the page is noindexed, linked from nowhere, and never cached between. A link
     with the token under another name is sent on to the named address. Each open is logged against the sample with
-    where the link came from (``?s=``). The prospect reports that shared the address were retired on 2026-12-13
+    where the link came from (``?s=``) and the browser's visitor ID, which the page sets on a first open. The prospect reports that shared the address were retired on 2026-12-13
     (owner): their links now 404.
     """
 
@@ -29,9 +29,10 @@ class SeoReportPageView(APIView):
             raise Http404
         if key != sample_key(sample):
             return page_headers(HttpResponseRedirect(sample_link(sample)))
-        record_open(sample, request, SeoSampleOpen.Kind.PAGE)
         with sample.report_html.open("rb") as handle:
             document = handle.read().decode("utf-8")
-        return page_headers(
+        response = page_headers(
             HttpResponse(sample_page_document(sample, document), content_type="text/html; charset=utf-8")
         )
+        record_open(sample, request, response, SeoSampleOpen.Kind.PAGE)
+        return response

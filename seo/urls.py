@@ -1,6 +1,13 @@
 from django.urls import path
 
-from .views.samples import SeoSampleHoldView, SeoSampleStatusView, SeoSampleUploadView, SeoSampleVisitView
+from .views.samples import (
+    SeoSampleHoldView,
+    SeoSampleIgnoreMeView,
+    SeoSampleSentView,
+    SeoSampleStatusView,
+    SeoSampleUploadView,
+    SeoSampleVisitView,
+)
 from .views.call_request import (
     AdminSeoCallRequestDetailView,
     AdminSeoCallRequestListView,
@@ -38,10 +45,14 @@ urlpatterns = [
     path("seo/samples/", SeoSampleUploadView.as_view(), name="seo-sample-upload"),
     # The same secret: a published sample put in the outbox with its contact, held; the email itself goes by hand.
     path("seo/samples/hold/", SeoSampleHoldView.as_view(), name="seo-sample-hold"),
+    # The same secret: when the owner sent a sample's email by hand, from outreach.py sent; the counts start from it.
+    path("seo/samples/sent/", SeoSampleSentView.as_view(), name="seo-sample-sent"),
     # The same secret: every sample's opens and redesign visits since its email, for the sample outbox.
     path("seo/samples/status/", SeoSampleStatusView.as_view(), name="seo-sample-status"),
     # Public: a visit to a sample's redesign, from the counter on the samples site's pages.
     path("seo/samples/visit/", SeoSampleVisitView.as_view(), name="seo-sample-visit"),
+    # Staff sign-in: marks the browser as the owner's, so its opens and visits are never logged. Once per browser.
+    path("seo/samples/ignore-me/", SeoSampleIgnoreMeView.as_view(), name="seo-sample-ignore-me"),
     # The report's link, which the site serves at /reports/<business>-<token>: the page. No sign-in; the
     # token at the end is the key (``sample_links.sample_key``).
     path("seo/r/<str:key>/", SeoReportPageView.as_view(), name="seo-report-page"),

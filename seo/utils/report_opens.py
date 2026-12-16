@@ -1,16 +1,20 @@
 """Who opened a sample's companion report link, and who visited its redesign: one way of logging and one way of
 counting (owner, 2026-11-23).
 
-Every open by anyone but the owner signed in is a row (``ReportOpen``: ``SeoSampleOpen``), with
-where the link came from and whether a person or a link preview did it. The counts take only people, and only from
-the email's send on (``counted``): a look before it is the owner checking the page, or a preview.
+Every open by anyone but the owner is a row (``ReportOpen``: ``SeoSampleOpen``), with where the link came from,
+whether a person or a link preview did it, and the browser's anonymous visitor ID (``VISITOR_COOKIE``), so the counts
+can tell one person opening four times from four people (owner, 2026-12-16). The owner is a browser signed in to the
+dashboard as staff, or one carrying the owner's mark (``OWNER_COOKIE``), which a staff browser is given. The counts
+take only people, and only from the email's send on (``counted``): a look before it is the owner checking the page,
+or a preview.
 """
 
 import re
+import uuid
 
 from django.contrib.auth import get_user_model
 from django.db.models import F, Q
-from freetheplatform.auth.conf import cookie_names
+from freetheplatform.auth.conf import cookie_names, cookie_secure
 from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework_simplejwt.settings import api_settings
 from rest_framework_simplejwt.tokens import AccessToken, RefreshToken
@@ -28,6 +32,40 @@ LIKELY_BOT = re.compile(
     r"python-requests|headless|lighthouse|pingdom|uptime|monitor|validator|scan|fetch|http",
     re.IGNORECASE,
 )
+
+
+#: About two years, for both cookies below: long enough that a person who comes back a year on is still one person.
+COOKIE_AGE = 2 * 365 * 24 * 60 * 60
+
+#: Marks a browser as the owner's: signed, so no one can make one up. A staff browser gets it at its next open or
+#: visit, or from ``/api/seo/samples/ignore-me/``; its opens and visits are then never logged, as a staff browser's
+#: are not (owner, 2026-12-16). Never an address: a VPN changes it.
+OWNER_COOKIE = "ftd_owner"
+OWNER_SALT = "seo.report_opens.owner"
+
+#: An anonymous, random ID for one browser, set at its first open or visit and kept on each row, so the counts are of
+#: people as well as opens. Nothing else is in it or tied to it.
+VISITOR_COOKIE = "ftd_visitor"
+VISITOR_ID = re.compile(r"[0-9a-f]{32}")
+
+
+def _set_cookie(response, name: str, value: str, signed: bool = False) -> None:
+    """First-party, about two years, HttpOnly, Secure (outside DEBUG, as the sign-in cookies), SameSite=Lax."""
+    options = {"max_age": COOKIE_AGE, "httponly": True, "secure": cookie_secure(), "samesite": "Lax"}
+    if signed:
+        response.set_signed_cookie(name, value, salt=OWNER_SALT, **options)
+    else:
+        response.set_cookie(name, value, **options)
+
+
+def mark_owner(response) -> None:
+    """Give the browser the owner's mark, or renew it for another two years."""
+    _set_cookie(response, OWNER_COOKIE, "1", signed=True)
+
+
+def owners_browser(request) -> bool:
+    """Whether the browser carries the owner's mark, signed by this server and not older than two years."""
+    return request.get_signed_cookie(OWNER_COOKIE, default=None, salt=OWNER_SALT, max_age=COOKIE_AGE) == "1"
 
 
 def signed_in_staff(request) -> bool:
@@ -49,14 +87,22 @@ def signed_in_staff(request) -> bool:
     return False
 
 
-def record_open(report, request, kind: str = ReportOpen.Kind.PAGE, source: str | None = None) -> ReportOpen | None:
-    """One row per open of ``report`` (a sample): when, of what, where the link came from, and whether
-    a person or a preview did it. ``source`` unset reads the link's own ``?s=``.
+def record_open(report, request, response, kind: str = ReportOpen.Kind.PAGE,
+                source: str | None = None) -> ReportOpen | None:
+    """One row per open of ``report`` (a sample): when, of what, where the link came from, whether a person or a
+    preview did it, and which browser. ``source`` unset reads the link's own ``?s=``. ``response`` is the one the
+    view answers with: it carries the cookies.
 
-    The owner's own looks are not opens: none is logged while the browser is signed in as staff (owner, 2026-11-12).
-    The sign-in is the test, not the address, which a VPN changes."""
-    if signed_in_staff(request):
+    The owner's own looks are not opens: none is logged for a browser signed in as staff (owner, 2026-11-12) or
+    carrying the owner's mark (owner, 2026-12-16), and either way the mark is set or renewed. The sign-in and the
+    mark are the test, not the address, which a VPN changes. Any other browser without a visitor ID is given one."""
+    if owners_browser(request) or signed_in_staff(request):
+        mark_owner(response)
         return None
+    visitor = request.COOKIES.get(VISITOR_COOKIE, "")
+    if not VISITOR_ID.fullmatch(visitor):
+        visitor = uuid.uuid4().hex
+        _set_cookie(response, VISITOR_COOKIE, visitor)
     if source is None:
         source = request.GET.get("s", "")[:20]
         source = source if source in SOURCES else ""
@@ -66,6 +112,7 @@ def record_open(report, request, kind: str = ReportOpen.Kind.PAGE, source: str |
         source=source,
         user_agent=user_agent,
         likely_bot=not user_agent or bool(LIKELY_BOT.search(user_agent)),
+        visitor=visitor,
     )
 
 

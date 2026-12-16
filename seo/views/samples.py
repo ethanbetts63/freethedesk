@@ -1,9 +1,11 @@
 import hashlib
 import json
 import re
+from datetime import timedelta
 
 from django.db import IntegrityError
 from django.db.models import Count, Max, Q
+from django.http import HttpResponse
 from django.utils import timezone
 from freetheplatform.messaging import Message, is_suppressed
 from rest_framework import serializers, status
@@ -15,7 +17,8 @@ from rest_framework.views import APIView
 from affiliates.utils.permissions import IsInternalApiRequest
 
 from ..models import SeoSampleOpen, SeoSampleReport
-from ..utils.report_opens import SOURCES, counted, record_open
+from ..utils.report_opens import SOURCES, counted, mark_owner, owners_browser, record_open, signed_in_staff
+from ..utils.report_page import page_headers
 from ..utils.sample_links import sample_link
 from ..utils.sample_sending import TITLES_SHOWN, body_for, subject_for
 
@@ -64,7 +67,7 @@ def _outreach(sample: SeoSampleReport) -> dict:
 
 
 class SampleUploadSerializer(serializers.Serializer):
-    project = serializers.RegexField(r"^[a-z0-9][a-z0-9-]{0,63}$")
+    project = serializers.RegexField(r"^[a-z0-9][a-z0-9-]{0,63}$", max_length=64)
     business = serializers.CharField(max_length=255)
     domain = serializers.CharField(max_length=255, required=False, allow_blank=True)
     demo_url = serializers.URLField(max_length=500)
@@ -121,8 +124,8 @@ class SeoSampleUploadView(APIView):
 
 
 class SampleHoldSerializer(serializers.Serializer):
-    project = serializers.RegexField(r"^[a-z0-9][a-z0-9-]{0,63}$")
-    email = serializers.EmailField()
+    project = serializers.RegexField(r"^[a-z0-9][a-z0-9-]{0,63}$", max_length=64)
+    email = serializers.EmailField(max_length=254)
     first_name = serializers.CharField(max_length=60, required=False, allow_blank=True)
     contact_name = serializers.CharField(max_length=255, required=False, allow_blank=True)
     email_source = serializers.CharField(max_length=500, required=False, allow_blank=True)
@@ -214,10 +217,11 @@ class SeoSampleVisitView(APIView):
     """`POST /api/seo/samples/visit/` (form fields ``demo``, ``s``): a visit to a sample's redesign, from the counter
     every page on the samples site carries (``../ftp_search``, ``publish.py``'s ``visit.js``), once per browser tab.
 
-    Logged as a companion report's open is, beside it (``kind`` ``demo``): not the owner signed in, previews and
-    crawlers marked, counted only from the email's send on. Public, since anyone the link reaches may open the
-    redesign; all it can write is one bounded row against a redesign that exists. The counter posts to the site's
-    own address, so the request carries the site's cookies and no CORS is opened.
+    Logged as a companion report's open is, beside it (``kind`` ``demo``): not the owner (signed in, or the owner's
+    mark), previews and crawlers marked, the browser's visitor ID kept, counted only from the email's send on. Public,
+    since anyone the link reaches may open the redesign; all it can write is one bounded row against a redesign that
+    exists. The counter posts to the site's own address, same-site, so the request carries the site's cookies, the
+    answer can set them, and no CORS is opened.
     """
 
     throttle_scope = "sample-visit"
@@ -233,31 +237,115 @@ class SeoSampleVisitView(APIView):
         if sample is None:
             return Response(status=status.HTTP_404_NOT_FOUND)
         source = str(request.data.get("s", ""))
-        record_open(sample, request, SeoSampleOpen.Kind.DEMO, source=source if source in VISIT_SOURCES else "")
-        return Response(status=status.HTTP_204_NO_CONTENT)
+        response = Response(status=status.HTTP_204_NO_CONTENT)
+        record_open(sample, request, response, SeoSampleOpen.Kind.DEMO,
+                    source=source if source in VISIT_SOURCES else "")
+        return response
 
 
 class SeoSampleStatusView(APIView):
     """`GET /api/seo/samples/status/`: every sample with what became of its email, for the sample outbox
-    (``outreach.py sync``): how many people opened the report and how many visited the redesign since it was sent,
-    and when last."""
+    (``outreach.py sync``), since it was sent and by people only (``counted``): the report's opens and the redesign's
+    visits, and when last; and the people behind them, by visitor ID. A person who opened the report and visited the
+    redesign is one of ``people`` and one of ``people_both``. Rows from before the ID (2026-12-16) are opens and
+    visits, never people: ``opens_no_id`` and ``visits_no_id`` say how many."""
 
     throttle_scope = "internal"  # A load limit; access is the shared secret.
     authentication_classes = []
     permission_classes = [IsInternalApiRequest]
 
     def get(self, request):
-        opened, visited = counted(SeoSampleOpen.Kind.PAGE), counted(SeoSampleOpen.Kind.DEMO)
+        kinds = SeoSampleOpen.Kind.PAGE, SeoSampleOpen.Kind.DEMO
+        opened, visited, either = counted(kinds[0]), counted(kinds[1]), counted(*kinds)
+        no_id = Q(opens__visitor__isnull=True)
         rows = SeoSampleReport.objects.annotate(
             open_count=Count("opens", filter=opened, distinct=True),
             last_opened_at=Max("opens__opened_at", filter=opened),
             visit_count=Count("opens", filter=visited, distinct=True),
             last_visited_at=Max("opens__opened_at", filter=visited),
+            report_people=Count("opens__visitor", filter=opened, distinct=True),
+            redesign_people=Count("opens__visitor", filter=visited, distinct=True),
+            people=Count("opens__visitor", filter=either, distinct=True),
+            opens_no_id=Count("opens", filter=opened & no_id, distinct=True),
+            visits_no_id=Count("opens", filter=visited & no_id, distinct=True),
         ).order_by("created_at")
         return Response({"samples": [
             {"project": row.project, "sent_at": row.sent_at, "opens": row.open_count,
              "last_opened_at": row.last_opened_at, "demo_visits": row.visit_count,
-             "last_visited_at": row.last_visited_at}
+             "last_visited_at": row.last_visited_at, "people": row.people, "report_people": row.report_people,
+             "redesign_people": row.redesign_people,
+             "people_both": row.report_people + row.redesign_people - row.people,
+             "opens_no_id": row.opens_no_id, "visits_no_id": row.visits_no_id}
             for row in rows
         ]})
 
+
+class SampleSentSerializer(serializers.Serializer):
+    project = serializers.RegexField(r"^[a-z0-9][a-z0-9-]{0,63}$", max_length=64)
+    sent_at = serializers.DateTimeField()
+
+    def validate_sent_at(self, value):
+        if value > timezone.now() + timedelta(minutes=5):
+            raise serializers.ValidationError("A send cannot be in the future.")
+        return value
+
+
+class SeoSampleSentView(APIView):
+    """`POST /api/seo/samples/sent/` (``project``, ``sent_at``): the owner sent a sample's email by hand, at this time,
+    from ``outreach.py sent``. The counts start from it (``counted``). A row with no send yet takes it (``set``); the
+    same time again is ``unchanged``; another time is refused with 409, the server's own kept (a send already made
+    is not moved). 404 for a project not published."""
+
+    throttle_scope = "internal"  # A load limit; access is the shared secret.
+    authentication_classes = []
+    permission_classes = [IsInternalApiRequest]
+    parser_classes = [JSONParser, FormParser]
+
+    def post(self, request):
+        sent = SampleSentSerializer(data=request.data)
+        sent.is_valid(raise_exception=True)
+        data = sent.validated_data
+        sample = SeoSampleReport.objects.filter(project=data["project"]).first()
+        if sample is None:
+            return Response({"outcome": "unknown", "detail": "No sample has this project."},
+                            status=status.HTTP_404_NOT_FOUND)
+        if sample.sent_at is None:
+            SeoSampleReport.objects.filter(pk=sample.pk, sent_at__isnull=True).update(sent_at=data["sent_at"])
+            return Response({"outcome": "set", "sent_at": data["sent_at"]})
+        if sample.sent_at == data["sent_at"]:
+            return Response({"outcome": "unchanged", "sent_at": sample.sent_at})
+        return Response({"outcome": "already_sent", "sent_at": sample.sent_at}, status=status.HTTP_409_CONFLICT)
+
+
+_IGNORE_PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive"><title>{title}</title></head>
+<body style="font:16px/1.5 system-ui,sans-serif;max-width:36em;margin:3em auto;padding:0 1em">
+<h1 style="font-size:1.3em">{title}</h1><p>{text}</p></body></html>"""
+
+
+class SeoSampleIgnoreMeView(APIView):
+    """`GET /api/seo/samples/ignore-me/`, opened once per browser by the owner signed in to the dashboard as staff:
+    gives the browser the owner's mark (``report_opens.OWNER_COOKIE``), so its opens of sample reports and visits to
+    redesigns are never logged, even once the sign-in has lapsed (owner, 2026-12-16). A plain page says which. A
+    browser neither signed in nor marked is told to sign in first and gets nothing. No secret in the address: the
+    staff sign-in is the test."""
+
+    throttle_scope = "report"
+    authentication_classes = []
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        if owners_browser(request) or signed_in_staff(request):
+            response = HttpResponse(_IGNORE_PAGE.format(
+                title="This browser is marked as yours",
+                text="Its opens of sample reports and visits to redesigns are not counted. The mark lasts two "
+                     "years from its last use; clearing this site's cookies removes it."),
+                content_type="text/html; charset=utf-8")
+            mark_owner(response)
+        else:
+            response = HttpResponse(_IGNORE_PAGE.format(
+                title="Not marked",
+                text="Sign in to the dashboard in this browser first, then open this page again."),
+                content_type="text/html; charset=utf-8", status=403)
+        return page_headers(response)

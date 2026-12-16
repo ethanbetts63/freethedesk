@@ -23,7 +23,7 @@ class IsAffiliate(BasePermission):
 
 class IsInternalApiRequest(BasePermission):
     """The local machine calling the server by shared secret: the podcast finder's upload and the website samples'
-    upload, hold, status and visit counts (``seo/views/samples.py``).
+    upload, hold, sent date, status and visit counts (``seo/views/samples.py``).
 
     The header is compared in constant time, and an unset setting denies every
     request rather than matching an empty header. There is no account behind
