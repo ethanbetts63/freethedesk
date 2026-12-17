@@ -277,3 +277,11 @@ The hand-sent date (`POST /api/seo/samples/sent/`), the owner's mark (`ftd_owner
 2. **Backfill**, once live: from `../ftp_search`, `.venv/bin/python -I _samples/tools/outreach/outreach.py backfill-sent`, then `sync`.
 3. **Mark each browser**: open `https://www.freethedesk.com.au/api/seo/samples/ignore-me/` once in each Chrome profile and on the phone, signed in to the dashboard.
 4. **Privacy policy §10** (`frontend/content/legal/privacy-policy.md`) names the three third-party analytics tools and "essential cookies for login, security and preferences", but not the first-party `ftd_visitor` cookie that counts who opens a sample report or visits a sample redesign. The owner to decide the wording; not edited by an agent.
+
+## Preview addresses are guessable (noted 2026-12-16, owner: fix later, not now)
+
+A sample's report link carries a random token (`/reports/legan-painting-rvx5j5hf72`), but its redesign does not:
+`https://previews.freethedesk.com.au/legan-painting/` is the business's name, so anyone can guess another business's
+preview. The owner wants the previews given an unguessable part too, at some point. Touches the publish to R2
+(`../ftp_search/_samples/tools/publish/publish.py`), `SeoSampleReport.demo_url`, the visit counter's folder match
+(`SeoSampleVisitView`) and every link already emailed (those must keep working).

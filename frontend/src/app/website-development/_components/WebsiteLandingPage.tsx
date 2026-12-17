@@ -7,6 +7,7 @@ import { CallRequestNudge } from '@/components/marketing/CallRequestNudge';
 import { CaseStudyTeaser } from '@/components/marketing/CaseStudyTeaser';
 import { FaqSection } from '@/components/marketing/FaqSection';
 import { Hero, secondaryLinkClassName } from '@/components/marketing/Hero';
+import { HeroVideo } from '@/components/marketing/HeroVideo';
 import { Introduction } from '@/components/marketing/Introduction';
 import { RelatedPages } from '@/components/marketing/RelatedPages';
 import { PageSchema } from '@/components/PageSchema';
@@ -34,11 +35,29 @@ const SECTION_LAYOUT = [
   { textSide: 'left', background: 'white' },
 ] as const;
 
-/** A section's picture, in the guide illustrations' 3:2 frame, as the SEO page's picture is. */
-function SectionPicture({ src }: { src: string }) {
+/**
+ * A section's picture: a guide illustration in its 3:2 frame, as the SEO page's picture is, or an
+ * animated scene from the plugin's README, served as it is (next/image leaves an .svg unoptimized)
+ * so its CSS animation runs, at its own square shape rather than cropped.
+ */
+function SectionPicture({ picture }: { picture: WebsiteSectionCopy['picture'] }) {
+  if (typeof picture !== 'string') {
+    return (
+      <Image
+        src={picture.src}
+        alt={picture.alt}
+        width={picture.width}
+        height={picture.height}
+        unoptimized
+        loading="lazy"
+        sizes="(min-width: 1024px) 55vw, 100vw"
+        className="block h-auto w-full"
+      />
+    );
+  }
   return (
     <Image
-      src={src}
+      src={picture}
       alt=""
       width={1536}
       height={1024}
@@ -109,6 +128,11 @@ export async function WebsiteLandingPage({
         secondaryHref={CALL_FORM}
         secondaryLabel="Book a call"
         trustLine={copy.hero.trustLine}
+        visual={
+          copy.hero.video ? (
+            <HeroVideo {...copy.hero.video} width={1080} height={1080} />
+          ) : undefined
+        }
       />
 
       <WebsitePackages copy={copy.packages} />
@@ -134,10 +158,11 @@ export async function WebsiteLandingPage({
           title={section.title}
           accentTitle={section.accentTitle}
           description={section.description}
-          visual={<SectionPicture src={section.picture} />}
+          visual={<SectionPicture picture={section.picture} />}
           textSide={SECTION_LAYOUT[index].textSide}
           background={SECTION_LAYOUT[index].background}
           spacing="joined"
+          visualShape={typeof section.picture === 'string' ? 'wide' : 'square'}
           action={<SectionLink link={section.link} />}
         />
       ))}

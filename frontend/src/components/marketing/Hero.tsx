@@ -42,6 +42,11 @@ type HeroProps = {
   showRating?: boolean;
   /** Set between the lead and the buttons: the plugin page's install command. */
   beforeActions?: ReactNode;
+  /**
+   * Beside the words from lg up, under them below it: the website page's video (owner,
+   * 2026-12-17). The network field then stops following the pointer, so it only drifts.
+   */
+  visual?: ReactNode;
 };
 
 export function Hero({
@@ -59,6 +64,7 @@ export function Hero({
   endId,
   showRating = true,
   beforeActions,
+  visual,
 }: HeroProps) {
   return (
     <>
@@ -72,7 +78,7 @@ export function Hero({
           desktop visitor a visible pop-in - the chunk cannot start downloading
           until hydration finishes. */}
         <div className="absolute inset-0 z-[-2] hidden [&>canvas]:h-full [&>canvas]:w-full lg:block">
-          <NetworkField />
+          <NetworkField interactive={!visual} />
         </div>
         <div
           className={cn(
@@ -83,7 +89,12 @@ export function Hero({
         {path && <Breadcrumbs path={path} variant="overlay" />}
         {/* Clicks pass through to the network field except on the controls. In-page
           CTAs render as buttons (ScrollCtaButton), so buttons need it as much as links. */}
-        <div className="site-shell pointer-events-none py-3xl [&_a]:pointer-events-auto [&_button]:pointer-events-auto">
+        <div
+          className={cn(
+            'site-shell pointer-events-none py-3xl [&_a]:pointer-events-auto [&_button]:pointer-events-auto',
+            visual && 'grid items-center gap-2xl lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]',
+          )}
+        >
           <div>
             {showRating && <GoogleRatingBadge className="mb-xl" />}
             <h1 className="m-0 max-w-[1000px] text-balance text-hero leading-[0.87] font-heavy tracking-[-0.085em] text-text-primary [overflow-wrap:break-word] sm:[overflow-wrap:normal] lg:leading-[0.83]">
@@ -143,6 +154,7 @@ export function Hero({
               </p>
             ) : null}
           </div>
+          {visual ? <div className="mx-auto w-full max-w-[560px]">{visual}</div> : null}
         </div>
       </section>
       {endId && <span id={endId} aria-hidden="true" className="block" />}

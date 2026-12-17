@@ -9,8 +9,11 @@ export interface WebsiteSectionCopy {
   title: string;
   accentTitle: string;
   description: string;
-  /** The picture beside the words, a path under `public/`, in the guide illustrations' style. */
-  picture: string;
+  /**
+   * The picture beside the words: a path under `public/`, in the guide illustrations' style, or one
+   * of the plugin README's animated scenes (owner, 2026-12-17, on /website-development).
+   */
+  picture: string | { src: string; alt: string; width: number; height: number };
   /** The link under the words, as /seo's sections link its sample report. */
   link: { label: string; href: string; newTab?: boolean };
 }
@@ -21,7 +24,14 @@ export interface WebsiteSectionCopy {
  * so each reads for its own searches.
  */
 export interface WebsitePageCopy {
-  hero: { titleLines: readonly string[]; accentTitle: string; lead: string; trustLine: string };
+  hero: {
+    titleLines: readonly string[];
+    accentTitle: string;
+    lead: string;
+    trustLine: string;
+    /** The video beside the words: the website page only (owner, 2026-12-17). */
+    video?: { src: string; poster: string; posterAt: number; alt: string };
+  };
   packages: { keyword: string; title: string; lead: string };
   /** The question in the line under the packages that leads to the call-back form. */
   nudge: string;

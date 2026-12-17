@@ -67,7 +67,7 @@ export const STATIC_PAGES = {
     },
   },
   '/website-development': {
-    updated: '2026-12-15',
+    updated: '2026-12-17',
     label: 'Website development',
     title: 'Website Design Perth: Fixed-Price Packages',
     description:
@@ -237,7 +237,7 @@ export const STATIC_PAGES = {
   // The open-source Claude Code plugin (owner, 2026-12-09). Free, so no `service`: its own
   // SoftwareApplication node is emitted by the page. At the plugin's own name since 2026-12-11.
   '/b2c-seo-website-builder': {
-    updated: '2026-12-14',
+    updated: '2026-12-17',
     label: 'Website redesign plugin',
     title: 'b2c-seo-website-builder: Free Claude Code Plugin for SEO Website Redesigns',
     description:

@@ -54,7 +54,17 @@ function blend(start: string, end: string): string {
   return `${Math.round((r1 + r2) / 2)}, ${Math.round((g1 + g2) / 2)}, ${Math.round((b1 + b2) / 2)}`;
 }
 
-export function NetworkField({ colors = DEFAULT_NETWORK_COLORS }: { colors?: NetworkFieldColors }) {
+/**
+ * `interactive` off: the nodes ignore the pointer, and nothing tracks it or measures any node's
+ * distance to it, so the field costs only its drift (the website page's video hero, 2026-12-17).
+ */
+export function NetworkField({
+  colors = DEFAULT_NETWORK_COLORS,
+  interactive = true,
+}: {
+  colors?: NetworkFieldColors;
+  interactive?: boolean;
+}) {
   const nodes = useRef<Node[]>([]);
   const pointer = useRef({ x: -1000, y: -1000, active: false });
 
@@ -115,8 +125,10 @@ export function NetworkField({ colors = DEFAULT_NETWORK_COLORS }: { colors?: Net
       list.forEach((node) => {
         let wobbleX = 0;
         let wobbleY = 0;
-        const pointerDistance = Math.hypot(node.x - cursor.x, node.y - cursor.y);
-        if (cursor.active && pointerDistance < POINTER_RADIUS) {
+        const pointerDistance = cursor.active
+          ? Math.hypot(node.x - cursor.x, node.y - cursor.y)
+          : Infinity;
+        if (pointerDistance < POINTER_RADIUS) {
           const clamped = Math.max(pointerDistance, EVENT_HORIZON);
           const falloff = 1 - clamped / POINTER_RADIUS;
           const nx = (cursor.x - node.x) / (pointerDistance || 1);
@@ -197,10 +209,14 @@ export function NetworkField({ colors = DEFAULT_NETWORK_COLORS }: { colors?: Net
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      onPointerMove={trackPointer}
-      onPointerLeave={() => {
-        pointer.current.active = false;
-      }}
+      {...(interactive
+        ? {
+            onPointerMove: trackPointer,
+            onPointerLeave: () => {
+              pointer.current.active = false;
+            },
+          }
+        : {})}
     />
   );
 }

@@ -1,9 +1,23 @@
+import { SCENES } from '@/app/b2c-seo-website-builder/_lib/copy';
 import { SCOOTER_SHOP_GROWTH } from '@/lib/caseStudies';
 import type { ServicePrices } from '@/lib/servicePricing';
 import type { FaqItem } from '@/types/FaqItem';
 
 import { BUILT_SITE_LINK, costFaq, HOW_IT_WORKS_FAQ, OWNERSHIP_FAQ, supportFaq } from './packages';
 import type { WebsitePageCopy } from './pageCopy';
+
+/**
+ * The plugin README's animated scenes, in the square versions made for this page's half-width
+ * column (owner, 2026-12-17): the wide ones read too small beside the words.
+ */
+function squareScene(scene: { src: string; alt: string }) {
+  return {
+    src: scene.src.replace(/\.svg$/, '-square.svg'),
+    alt: scene.alt,
+    width: 1080,
+    height: 1080,
+  };
+}
 
 /**
  * /website-development's words. It leaves WordPress to its variation (owner, 2026-11-21) and carries
@@ -16,6 +30,12 @@ export const WEBSITE_COPY: WebsitePageCopy = {
     accentTitle: 'fixed-price packages',
     lead: 'Custom web design and development for Perth businesses. Three packages, each at a fixed price.',
     trustLine: 'Fixed prices · The site is yours · Perth-based',
+    video: {
+      src: '/videos/freethedesk-ad.mp4',
+      poster: '/images/website-development/ad-opening.png',
+      posterAt: 1.5,
+      alt: 'See your new website before you pay: a phone showing a rebuilt pool builder’s site, with a Free preview sticker.',
+    },
   },
   packages: {
     keyword: 'Web design',
@@ -37,7 +57,7 @@ export const WEBSITE_COPY: WebsitePageCopy = {
       accentTitle: 'built to rank on Google',
       description:
         'Every service gets its own page, titled the way people search for it. Structured data tells Google what you do and where, your pages link to each other, and many more SEO techniques are built into every package.',
-      picture: '/images/guides/business-not-showing-up-on-google.webp',
+      picture: squareScene(SCENES.opener),
       link: BUILT_SITE_LINK,
     },
     {
@@ -47,7 +67,7 @@ export const WEBSITE_COPY: WebsitePageCopy = {
       accentTitle: 'no plugins, no page builder',
       description:
         'Custom code loads only what each page needs, so pages open fast on a phone. Slow pages lose customers and rankings.',
-      picture: '/images/redesign/why-not-wordpress.webp',
+      picture: squareScene(SCENES.team),
       link: BUILT_SITE_LINK,
     },
     {
@@ -57,7 +77,7 @@ export const WEBSITE_COPY: WebsitePageCopy = {
       accentTitle: 'from click to sale',
       description:
         'Every page is designed for the phone first, with your reviews, your work and a call button within reach.',
-      picture: '/images/pages/website-development.webp',
+      picture: squareScene(SCENES.evidence),
       link: BUILT_SITE_LINK,
     },
   ],
@@ -94,6 +114,7 @@ export const SUBIACO_COPY: WebsitePageCopy = {
   ...WEBSITE_COPY,
   hero: {
     ...WEBSITE_COPY.hero,
+    video: undefined,
     titleLines: ['Web design and development'],
     accentTitle: 'in Subiaco',
     lead: 'Custom web design and development for Subiaco businesses, from Rokeby Road shopfronts to the clinics and offices off Hay Street. Three packages, each at a fixed price.',
