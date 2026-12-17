@@ -79,28 +79,87 @@ export function HeroVideo({ src, poster, posterAt, alt, width, height }: HeroVid
             playing ? 'opacity-100' : 'opacity-0'
           }`}
         />
-      </div>
-      {/* Under the video, not on it: on it, it covered the video's own titles. */}
-      <div className="mt-s flex min-h-[var(--tap-min)] justify-end gap-xl">
+        {/* Two symbols over the right end of the video's own dark caption bar (its bottom tenth),
+            where the captions never reach (owner, 2026-12-17). */}
         {playing && (
-          <button
-            type="button"
-            onClick={togglePlay}
-            className="inline-flex min-h-[var(--tap-min)] cursor-pointer items-center gap-xs border-b border-text-primary bg-transparent text-body-sm font-heavy text-text-primary"
+          <div
+            className="absolute right-0 bottom-0 flex items-center gap-2xs pr-xs"
+            style={{ height: '10%' }}
           >
-            {paused ? 'Play' : 'Pause'} <span aria-hidden="true">{paused ? '▶' : '❚❚'}</span>
-          </button>
-        )}
-        {playing && (
-          <button
-            type="button"
-            onClick={() => setMuted((value) => !value)}
-            className="inline-flex min-h-[var(--tap-min)] cursor-pointer items-center gap-xs border-b border-text-primary bg-transparent text-body-sm font-heavy text-text-primary"
-          >
-            {muted ? 'Play with sound' : 'Mute'} <span aria-hidden="true">{muted ? '♪' : '×'}</span>
-          </button>
+            <button
+              type="button"
+              onClick={togglePlay}
+              aria-label={paused ? 'Play the video' : 'Pause the video'}
+              className={ICON_BUTTON}
+            >
+              {paused ? <PlayIcon /> : <PauseIcon />}
+            </button>
+            <button
+              type="button"
+              onClick={() => setMuted((value) => !value)}
+              aria-label={muted ? 'Turn the sound on' : 'Turn the sound off'}
+              className={ICON_BUTTON}
+            >
+              {muted ? <MutedIcon /> : <SoundIcon />}
+            </button>
+          </div>
         )}
       </div>
     </div>
+  );
+}
+
+const ICON_BUTTON =
+  'inline-flex size-[var(--tap-min)] cursor-pointer items-center justify-center rounded-full bg-transparent text-text-on-dark opacity-85 transition-opacity hover:opacity-100';
+
+function Icon({ children }: { children: React.ReactNode }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="20"
+      height="20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {children}
+    </svg>
+  );
+}
+
+function PauseIcon() {
+  return (
+    <Icon>
+      <path d="M8 5v14M16 5v14" />
+    </Icon>
+  );
+}
+
+function PlayIcon() {
+  return (
+    <Icon>
+      <path d="M7 5l12 7-12 7z" fill="currentColor" />
+    </Icon>
+  );
+}
+
+function MutedIcon() {
+  return (
+    <Icon>
+      <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
+      <path d="M17 9l4 6M21 9l-4 6" />
+    </Icon>
+  );
+}
+
+function SoundIcon() {
+  return (
+    <Icon>
+      <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
+      <path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12" />
+    </Icon>
   );
 }
