@@ -191,7 +191,7 @@ export const STATIC_PAGES = {
     },
   },
   '/automation': {
-    updated: '2026-11-26',
+    updated: '2026-12-17',
     label: 'Automation',
     title: 'Business & AI Automation Perth',
     description:
@@ -200,6 +200,20 @@ export const STATIC_PAGES = {
       name: 'Business Automation Perth',
       serviceType: 'Workflow automation and systems integration',
       areaServed: { type: 'City', name: 'Perth' },
+    },
+  },
+  // Custom Claude workflows for Australian businesses (owner, 2026-12-17). In no menu: /automation
+  // links here. No offer yet: the owner hasn't set prices.
+  '/claude-developer-australia': {
+    updated: '2026-12-17',
+    label: 'Claude developer',
+    title: 'Claude Developer Australia: Custom Claude Workflows',
+    description:
+      'Custom Claude workflows for Australian businesses: instructions, MCP connectors to your apps and a set result, tested on your past work. You approve what matters.',
+    service: {
+      name: 'Claude Developer Australia',
+      serviceType: 'Custom Claude workflow and MCP server development',
+      areaServed: { type: 'Country', name: 'Australia' },
     },
   },
   '/seo': {

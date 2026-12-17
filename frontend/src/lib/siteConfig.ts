@@ -35,7 +35,15 @@ export const PRIMARY_NAVIGATION = [
       { href: '/b2c-seo-website-builder', label: 'Claude plugin' },
     ],
   },
-  { href: '/automation', label: 'Automation' },
+  {
+    href: '/automation',
+    label: 'Automation',
+    // A menu since the Claude developer page (owner, 2026-12-17).
+    items: [
+      { href: '/automation', label: 'Business automation' },
+      { href: '/claude-developer-australia', label: 'Claude workflows' },
+    ],
+  },
   // Login is not here: the header puts it after the Contact button, plain, since
   // a new visitor has no account and Contact is the CTA.
 ] as const;
@@ -49,6 +57,7 @@ export const FOOTER_NAVIGATION = [
   { href: '/wordpress-web-design-perth', label: 'WordPress website redesign' },
   { href: '/tradie-web-design-perth', label: 'Tradie web design' },
   { href: '/automation', label: 'Automation' },
+  { href: '/claude-developer-australia', label: 'Claude workflows' },
   { href: '/dealers', label: 'Dealerships' },
   { href: '/licensing', label: 'Online licensing' },
   { href: '/guides', label: 'SEO & website guides' },

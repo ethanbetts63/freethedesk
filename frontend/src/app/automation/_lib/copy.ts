@@ -21,6 +21,13 @@ export const AUTOMATION_FAQS: FaqItem[] = [
   },
 
   {
+    question: 'Can you automate work that needs judgement, like reading PDFs or drafting replies?',
+    answer:
+      'Yes. For messy inputs and judgement calls we build custom Claude workflows, with you approving the step that matters.',
+    links: [{ phrase: 'custom Claude workflows', href: '/claude-developer-australia' }],
+  },
+
+  {
     question: 'How do we get started?',
     answer:
       "Describe the process in plain English—we'll help you work out whether it's worth automating before any development begins.",

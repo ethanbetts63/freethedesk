@@ -242,6 +242,10 @@ const RELATED: Record<string, { title: string; links: readonly OwnKey[] }> = {
     title: 'Websites, WordPress redesigns, SEO audits and an automation guide',
     links: ['seo', 'whatToAutomate'],
   },
+  '/claude-developer-australia': {
+    title: 'Websites, WordPress redesigns, business automation and an automation guide',
+    links: ['automation', 'whatToAutomate'],
+  },
   '/dealers': {
     title: 'Websites, WordPress redesigns, SEO audits and online licensing',
     links: ['seo', 'licensing'],
