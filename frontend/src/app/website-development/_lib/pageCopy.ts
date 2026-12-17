@@ -36,7 +36,8 @@ export interface WebsitePageCopy {
   /** The question in the line under the packages that leads to the call-back form. */
   nudge: string;
   introduction: { eyebrow: string; title: string; accentTitle: string; body: string };
-  sections: readonly [WebsiteSectionCopy, WebsiteSectionCopy, WebsiteSectionCopy];
+  /** Three on most website pages; four on /website-development, with speed its own (owner, 2026-12-17). */
+  sections: readonly WebsiteSectionCopy[];
   caseStudy: { label: string; title: string; body: string; points: readonly string[] };
   /** Built per request so the answers quote the prices the admin has set. */
   faq: { label: string; title: string; items: (prices: ServicePrices) => FaqItem[] };

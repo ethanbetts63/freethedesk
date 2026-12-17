@@ -56,7 +56,7 @@ export const WEBSITE_COPY: WebsitePageCopy = {
       title: 'SEO optimised web design:',
       accentTitle: 'built to rank on Google',
       description:
-        'Every service gets its own page, titled the way people search for it. Structured data tells Google what you do and where, your pages link to each other, and many more SEO techniques are built into every package.',
+        'Every service gets its own page, titled the way people search for it. Structured data tells Google what you do and where, your pages link to each other, and many more SEO techniques are built into every package. Then the page people land on turns their click into a call.',
       picture: squareScene(SCENES.opener),
       link: BUILT_SITE_LINK,
     },
@@ -66,7 +66,22 @@ export const WEBSITE_COPY: WebsitePageCopy = {
       title: 'Built for website speed:',
       accentTitle: 'no plugins, no page builder',
       description:
-        'Custom code loads only what each page needs, so pages open fast on a phone. Slow pages lose customers and rankings.',
+        'Custom code loads only what each page needs, so pages open fast on a phone and our builds score 100 on Google PageSpeed Insights. Slow pages lose customers and rankings.',
+      picture: {
+        src: '/images/website-development/pagespeed-100-square.svg',
+        alt: 'Animated scene: a Google PageSpeed Insights Performance score dials up to 100 on mobile, then Accessibility, Best Practices and SEO show 100 too.',
+        width: 1080,
+        height: 1080,
+      },
+      link: BUILT_SITE_LINK,
+    },
+    {
+      id: 'development',
+      label: 'Website development',
+      title: 'Custom website development:',
+      accentTitle: 'every part checked',
+      description:
+        'Your site is built step by step. Your photos are looked at one by one, your five-star reviews quoted word for word, every old page redirected, the pages written from your own words, the site tested on phones and desktops, and every claim checked against what you told us.',
       picture: squareScene(SCENES.team),
       link: BUILT_SITE_LINK,
     },
@@ -74,9 +89,9 @@ export const WEBSITE_COPY: WebsitePageCopy = {
       id: 'design',
       label: 'Website design',
       title: 'Sales-first web design:',
-      accentTitle: 'from click to sale',
+      accentTitle: 'backed by research',
       description:
-        'Every page is designed for the phone first, with your reviews, your work and a call button within reach.',
+        'Clear labels, a call button up top, real reviews, plain service names, your hours and area, and contact on every page. Each one is there because studies show it turns visitors into customers.',
       picture: squareScene(SCENES.evidence),
       link: BUILT_SITE_LINK,
     },

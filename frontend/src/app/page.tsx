@@ -36,8 +36,9 @@ export default function Home() {
       />
 
       <HomePricingMosaic />
-      <HomeSeoFeature />
+      {/* Websites before SEO (owner, 2026-12-17). */}
       <WebsiteDevelopmentFeature />
+      <HomeSeoFeature />
       <AutomationFeature />
       <CallRequest source="/" title="Ready to be found?" />
       <FaqSection

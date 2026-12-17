@@ -1,5 +1,6 @@
 import Image from 'next/image';
 
+import { SCENES } from '@/app/b2c-seo-website-builder/_lib/copy';
 import { CtaButton } from '@/components/CtaButton';
 import { SplitFeatureSection } from '@/components/SplitFeatureSection';
 
@@ -23,17 +24,22 @@ export function WebsiteDevelopmentFeature() {
           Explore website development
         </CtaButton>
       }
+      /* The website page's first section's scene, square (owner, 2026-12-17): served as it is
+         (next/image leaves an .svg unoptimized), so its CSS animation runs. */
       visual={
         <Image
-          src="/images/guides/website-cost-perth.webp"
-          alt=""
-          width={1536}
-          height={1024}
-          sizes="(min-width: 1024px) 60vw, 100vw"
-          className="aspect-[3/2] h-auto w-full rounded-lg border border-border-default object-cover"
+          src={SCENES.opener.src.replace(/\.svg$/, '-square.svg')}
+          alt={SCENES.opener.alt}
+          width={1080}
+          height={1080}
+          unoptimized
+          loading="lazy"
+          sizes="(min-width: 1024px) 520px, 100vw"
+          className="block h-auto w-full"
         />
       }
-      textSide="right"
+      visualShape="square"
+      textSide="left"
       spacing="joined"
     />
   );

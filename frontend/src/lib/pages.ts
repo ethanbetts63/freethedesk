@@ -40,7 +40,7 @@ export interface StaticPage {
 
 export const STATIC_PAGES = {
   '/': {
-    updated: '2026-12-15',
+    updated: '2026-12-17',
     label: 'Home',
     title: 'Websites, SEO & Business Automation Perth - freethedesk',
     description:
@@ -81,7 +81,7 @@ export const STATIC_PAGES = {
     },
   },
   '/web-design-subiaco': {
-    updated: '2026-12-15',
+    updated: '2026-12-17',
     label: 'Web design Subiaco',
     title: 'Web Design & Development Subiaco',
     description:

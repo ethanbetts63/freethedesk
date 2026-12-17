@@ -28,11 +28,10 @@ import { WebsitePackages } from './WebsitePackages';
 
 const CALL_FORM = '#page-cta';
 
-/* /seo's three sections alternate sides, the outer two on white. */
+/* The sections alternate sides, as /seo's do, every other one on white. */
 const SECTION_LAYOUT = [
   { textSide: 'left', background: 'white' },
   { textSide: 'right', background: 'transparent' },
-  { textSide: 'left', background: 'white' },
 ] as const;
 
 /**
@@ -159,8 +158,8 @@ export async function WebsiteLandingPage({
           accentTitle={section.accentTitle}
           description={section.description}
           visual={<SectionPicture picture={section.picture} />}
-          textSide={SECTION_LAYOUT[index].textSide}
-          background={SECTION_LAYOUT[index].background}
+          textSide={SECTION_LAYOUT[index % 2].textSide}
+          background={SECTION_LAYOUT[index % 2].background}
           spacing="joined"
           visualShape={typeof section.picture === 'string' ? 'wide' : 'square'}
           action={<SectionLink link={section.link} />}
