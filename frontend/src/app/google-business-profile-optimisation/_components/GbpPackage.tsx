@@ -7,16 +7,14 @@ import { trackSelectPlanOnce } from '@/lib/analytics';
 import type { Plan } from '@/lib/plans';
 import { scrollToId } from '@/lib/scrollToId';
 
-import type { GBP_COPY } from '../_lib/copy';
+import { CALL_FORM_ID, type GBP_COPY } from '../_lib/copy';
 import { GBP_PRODUCT_NAME, type GbpPlanCode } from '../_lib/plan';
 
-/** The call-back form at the foot of the page. */
-export const GBP_CALL_FORM_ID = 'page-cta';
-
 /**
- * The one card, laid out as the website packages are. It has no terms or checkout of its own yet
- * (_docs/to_do.md), so the button leads to the call-back form and names the job in its note,
- * unless the visitor has already written one.
+ * The one card, laid out as the website packages are: the optional paid job, under the free
+ * report (owner, 2026-12-17). It has no terms or checkout of its own yet (_docs/to_do.md), so the
+ * button leads to the call-back form and names the job in its note, unless the visitor has already
+ * written one. No picture: the page's pictures are its animated scenes.
  */
 export function GbpPackage({
   plan,
@@ -27,11 +25,9 @@ export function GbpPackage({
 }) {
   const bookCall = () => {
     trackSelectPlanOnce('seo', plan.code);
-    const notes = document.querySelector<HTMLTextAreaElement>(
-      `#${GBP_CALL_FORM_ID} [name="notes"]`,
-    );
+    const notes = document.querySelector<HTMLTextAreaElement>(`#${CALL_FORM_ID} [name="notes"]`);
     if (notes && !notes.value) notes.value = `Interested in ${GBP_PRODUCT_NAME}.`;
-    scrollToId(GBP_CALL_FORM_ID);
+    scrollToId(CALL_FORM_ID);
   };
 
   return (
@@ -40,8 +36,8 @@ export function GbpPackage({
       endId="package-end"
       keyword={copy.keyword}
       title={copy.title}
+      lead={copy.lead}
       plans={[plan]}
-      picture="/images/guides/small-business-seo-perth.webp"
       kicker="Includes"
       cardTitle={() => GBP_PRODUCT_NAME}
       chooseLabel={() => 'Book a call'}

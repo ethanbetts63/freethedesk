@@ -20,7 +20,7 @@ export function gbpPlan(price: string): Plan<GbpPlanCode> {
     features: [
       'Categories, services and prices',
       'Description, attributes, hours and service area',
-      'Photos, a first post and replies to your reviews',
+      'Photos and a first post',
       'Booking link and a tracked website link',
       'Name, address and phone matching your website',
     ],

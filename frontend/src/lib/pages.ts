@@ -228,13 +228,14 @@ export const STATIC_PAGES = {
     },
   },
   '/google-business-profile-optimisation': {
-    updated: '2026-11-26',
+    updated: '2026-12-17',
     label: 'Business Profile optimisation',
     // "Local SEO" leads for its volume; the heading and copy carry the Business Profile searches
-    // (_docs/gbp-page-research.md). No price here: it is the admin's, and metadata is static.
+    // (_docs/gbp-page-research.md). Since 2026-12-17 the page leads with a free report; the paid
+    // job stays. No price here: it is the admin's, and metadata is static.
     title: 'Local SEO Perth: Google Business Profile Optimisation',
     description:
-      'Local SEO for Perth businesses: your Google Business Profile filled in properly at one fixed price, paid once. Categories, services, photos, reviews and a website that agrees.',
+      'A free Google Business Profile report for Perth businesses: the issues on your profile, why each matters and the fix, each linked to its source.',
     service: {
       name: 'Google Business Profile Optimisation Perth',
       serviceType: 'Local SEO and Google Business Profile optimisation',
