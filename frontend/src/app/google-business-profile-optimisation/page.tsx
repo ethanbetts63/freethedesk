@@ -4,6 +4,7 @@ import { FloatingPageCta } from '@/components/FloatingPageCta';
 import { CallRequest } from '@/components/marketing/CallRequest';
 import { FaqSection } from '@/components/marketing/FaqSection';
 import { Hero } from '@/components/marketing/Hero';
+import { HeroVideo } from '@/components/marketing/HeroVideo';
 import { Introduction } from '@/components/marketing/Introduction';
 import { RelatedPages } from '@/components/marketing/RelatedPages';
 import { PageSchema } from '@/components/PageSchema';
@@ -15,14 +16,8 @@ import { getSiteSettingsServer } from '@/lib/serverApi';
 import { money } from '@/lib/servicePricing';
 
 import { GbpPackage } from './_components/GbpPackage';
-import {
-  HowItWorks,
-  ScenePicture,
-  SectionLink,
-  SourcesList,
-  VideoSlot,
-} from './_components/GbpSections';
-import { CALL_FORM, CALL_FORM_ID, GBP_COPY, GBP_VIDEO_SRC, gbpFaqs } from './_lib/copy';
+import { HowItWorks, ScenePicture, SectionLink, SourcesList } from './_components/GbpSections';
+import { CALL_FORM, CALL_FORM_ID, GBP_COPY, gbpFaqs } from './_lib/copy';
 import { GBP_PRODUCT_NAME, gbpPlan } from './_lib/plan';
 
 const PATH = '/google-business-profile-optimisation';
@@ -40,11 +35,10 @@ export const metadata: Metadata = metadataFor(PATH);
 export const dynamic = 'force-dynamic';
 
 /**
- * A free Google Business Profile report (owner, 2026-12-17): the hero and its scene, the
+ * A free Google Business Profile report (owner, 2026-12-17): the hero video, the
  * introduction, three square-scene sections (what the report holds, its sources, the small fixes),
  * how it works, the sources themselves, the optional paid job, the questions and the call-back
- * form, which takes the website or profile link. The video slot under the hero renders nothing
- * until `GBP_VIDEO_SRC` is set. The words are in `_lib/copy.ts`.
+ * form, which takes the website or profile link. The words are in `_lib/copy.ts`.
  */
 export default async function GoogleBusinessProfileOptimisationPage() {
   const settings = await getSiteSettingsServer(['gbp_optimisation_price']);
@@ -77,10 +71,8 @@ export default async function GoogleBusinessProfileOptimisationPage() {
         trustLine={copy.hero.trustLine}
         endId="hero-end"
         showRating={false}
-        visual={<ScenePicture name="hero" eager />}
+        visual={<HeroVideo {...copy.hero.video} width={1080} height={1080} />}
       />
-
-      <VideoSlot src={GBP_VIDEO_SRC} label="Video: the free Business Profile report" />
 
       <Introduction
         id="gbp-overview"

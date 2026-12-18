@@ -228,7 +228,7 @@ export const STATIC_PAGES = {
     },
   },
   '/google-business-profile-optimisation': {
-    updated: '2026-12-17',
+    updated: '2026-12-18',
     label: 'Business Profile optimisation',
     // "Local SEO" leads for its volume; the heading and copy carry the Business Profile searches
     // (_docs/gbp-page-research.md). Since 2026-12-17 the page leads with a free report; the paid

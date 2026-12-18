@@ -18,10 +18,6 @@ function scene(name: string, alt: string) {
 }
 
 export const GBP_SCENES = {
-  hero: scene(
-    'hero',
-    'Animated scene: a made-up Business Profile is read as a customer sees it. Three issues are found: a category that is too broad, hours that differ from the website and a Book online button that opens the home page. A free report slides up listing each fix with the issue, why it matters, the fix and a source link.',
-  ),
   fix: scene(
     'fix',
     'Animated scene: one item from the report. The issue: the main category is Contractor. Why it matters: Google says the categories you select affect your local ranking on Google. The fix: change it to Plumber, with a Copy button, and where in the profile to change it. The source: Google Business Profile Help, linked.',
@@ -36,12 +32,6 @@ export const GBP_SCENES = {
   ),
 } as const;
 
-/**
- * The page's video, once there is one: a path under /public, such as
- * '/videos/google-business-profile.mp4'. Empty, the slot renders nothing.
- */
-export const GBP_VIDEO_SRC = '';
-
 export const CALL_FORM_ID = 'page-cta';
 export const CALL_FORM = `#${CALL_FORM_ID}`;
 
@@ -51,6 +41,12 @@ export const GBP_COPY = {
     accentTitle: 'a free Google Business Profile report',
     lead: 'Send us your website or your Google Business Profile. We check the profile against Google’s own guidance and published research, then give you what to fix: each issue, why it matters and the fix, in plain English.',
     trustLine: 'Free, nothing owed · A source for every fix · Perth-based',
+    video: {
+      src: '/videos/google-business-profile-report.mp4',
+      poster: '/images/google-business-profile/video-opening.png',
+      posterAt: 1,
+      alt: 'Your Google Listing, optimized for free: a listing is checked, a free report lists each fix with its source, and the ending shows more calls, more clicks and more directions.',
+    },
   },
   introduction: {
     eyebrow: 'How Business Profile optimisation works',

@@ -10,9 +10,9 @@ const outside = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
 /**
  * An animated scene, served as it is (next/image leaves an .svg unoptimized) so its CSS animation
- * runs, square and uncropped, as the Claude developer page shows its scenes. Eager in the hero only.
+ * runs, square and uncropped, as the Claude developer page shows its scenes.
  */
-export function ScenePicture({ name, eager = false }: { name: GbpSceneName; eager?: boolean }) {
+export function ScenePicture({ name }: { name: GbpSceneName }) {
   const scene = GBP_SCENES[name];
   return (
     <Image
@@ -21,7 +21,7 @@ export function ScenePicture({ name, eager = false }: { name: GbpSceneName; eage
       width={scene.width}
       height={scene.height}
       unoptimized
-      loading={eager ? 'eager' : 'lazy'}
+      loading="lazy"
       sizes="(min-width: 1024px) 520px, 100vw"
       className="block h-auto w-full"
     />
@@ -33,25 +33,6 @@ export function SectionLink({ href, label }: { href: string; label: string }) {
     <Link className={secondaryLinkClassName} href={href}>
       {label} <span>→</span>
     </Link>
-  );
-}
-
-/**
- * The page's video, once there is one. With no `src` it renders nothing, so the slot can sit in
- * the page before the video exists.
- */
-export function VideoSlot({ src, label }: { src: string; label: string }) {
-  if (!src) return null;
-  return (
-    <section className="site-shell pb-section-half" aria-label={label}>
-      <video
-        src={src}
-        controls
-        playsInline
-        preload="metadata"
-        className="mx-auto block h-auto w-full max-w-[880px] rounded-xl border border-border-default bg-surface-page shadow-l"
-      />
-    </section>
   );
 }
 
