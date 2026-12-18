@@ -1,6 +1,8 @@
-"""The parts of a report page at ``freethedesk.com.au/reports/<business>-<token>`` that are the site's: the robots
-meta, the strip's styles and icons, the site's footer and the headers. The report itself is a sample's companion report
-(``SeoSampleReport``, ``sample_links``): every report the site serves is one, the full build's and the preview's alike.
+"""The parts of a report page that are the site's: its address, the robots meta, the link-preview tags, the strip over
+it, the site's footer and the headers. The report itself is a ``HostedReport``: a sample's companion report at
+``freethedesk.com.au/reports/<business>-<token>`` (``SeoSampleReport``, ``sample_links``), a plugin preview's and a
+full build's alike, or a Google Business Profile audit at ``/gbp-report/<business>-<token>`` (``SeoGbpReport``,
+``gbp_links``; owner, 2026-12-18).
 
 The business's name leads the address so it reads as the business's own page; the token after it is the key,
 unguessable, and the page is noindexed and linked from nowhere (owner, 2026-11-06). The prospect reports that shared
@@ -8,6 +10,11 @@ the address were retired on 2026-12-13 (owner).
 """
 
 from datetime import date
+from html import escape
+
+from django.utils.text import slugify
+
+from core.utils.urls import site_url
 
 #: The most of the business's name the address carries, so a long trading name does not swallow the token.
 NAME_LENGTH = 60
@@ -17,6 +24,21 @@ def token_of(key: str) -> str:
     """The token out of a link's path segment: what follows the last hyphen (the token's alphabet has none), or
     the whole segment for a link from before the name was added."""
     return key.rsplit("-", 1)[-1]
+
+
+def report_key(report) -> str:
+    """The last part of a report's address: the business's name, then the token."""
+    name = slugify(report.business)[:NAME_LENGTH].strip("-")
+    return f"{name}-{report.link_token}" if name else report.link_token
+
+
+def report_link(report) -> str:
+    """A report's address on the site: ``/<LINK_PATH>/<business>-<token>``."""
+    return f"{site_url()}/{report.LINK_PATH}/{report_key(report)}"
+
+
+#: The picture a chat or text app shows beside the link: the site's own.
+PREVIEW_IMAGE = "/og-images/og-default.webp"
 
 
 ROBOTS = '<meta name="robots" content="noindex, nofollow, noarchive">'
@@ -114,6 +136,50 @@ def site_footer() -> str:
         f"<span>&copy; {date.today().year} freethedesk</span><span>ABN 11 493 753 896</span>"
         "<span>Perth-based, with clients across Australia</span></div></footer>"
     )
+
+
+def _preview_tags(report, title: str, line: str) -> str:
+    title, line = escape(title), escape(line)
+    image = escape(f"{site_url()}{PREVIEW_IMAGE}")
+    url = escape(report_link(report))
+    return "\n".join((
+        f'<meta property="og:title" content="{title}">',
+        f'<meta property="og:description" content="{line}">',
+        f'<meta property="og:image" content="{image}">',
+        f'<meta property="og:url" content="{url}">',
+        '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="freethedesk">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        f'<meta name="twitter:title" content="{title}">',
+        f'<meta name="twitter:description" content="{line}">',
+    ))
+
+
+def _bar(button: tuple[str, str] | None) -> str:
+    """The strip over the report: how to reach us, and the report's own button (its address and words) if it has
+    one."""
+    cta = ""
+    if button:
+        href, label = button
+        cta = (f'<a class="ftd-bar__cta" href="{escape(href, quote=True)}" target="_blank" rel="noopener">'
+               f"{escape(label)}</a>")
+    return (
+        '<div class="ftd-bar">'
+        f'<a href="tel:+61423853830">{_PHONE_ICON}0423 853 830</a>'
+        f'<a href="mailto:analytics@freethedesk.com.au">{_MAIL_ICON}analytics@freethedesk.com.au</a>'
+        f"{cta}</div>"
+    )
+
+
+def report_document(report, document: str, title: str, line: str, button: tuple[str, str] | None = None) -> str:
+    """The report's HTML with the robots meta and the link-preview tags (``title``, ``line``) in its head, the strip
+    over it and the site's footer last. The report's own file is left as it was uploaded; this is added as it is
+    served."""
+    document = document.replace("<head>", f"<head>\n{ROBOTS}\n{_preview_tags(report, title, line)}\n{_STYLE}", 1)
+    document = document.replace("<body>", "<body>\n" + _bar(button), 1)
+    foot = document.rfind("</body>")
+    tail = site_footer() + "\n"
+    return document[:foot] + tail + document[foot:] if foot >= 0 else document + tail
 
 
 def page_headers(response):

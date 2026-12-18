@@ -9,7 +9,7 @@ from django.urls import reverse
 from freetheplatform.messaging import Message, suppress
 
 from seo.models import SeoSampleReport
-from seo.utils.sample_links import sample_link
+from seo.utils.report_page import report_link
 from seo.utils.sample_sending import body_for, subject_for
 
 pytestmark = pytest.mark.django_db
@@ -53,8 +53,8 @@ def test_the_email_is_the_owners_words_with_four_titles_and_the_link(held):
 
 My name's Ethan Betts. I'm from Perth. I've rebuilt your website to look, rank and load better. I've hosted it on the links below so you can take a look. There's obviously no obligation but if you like it I'd love to talk to you about it.
 
-See the redesign itself here: https://samples.freethedesk.com.au/emby-cabinets/
-You can read an explanation of the changes here: {sample_link(held)}
+Click through the interactive redesign here: https://samples.freethedesk.com.au/emby-cabinets/
+You can read an explanation of the changes here: {report_link(held)}
 
 The explanation report goes through every change: what your site does now, what the redesign does instead, and why it matters to your customers or to Google. A few of them:
 

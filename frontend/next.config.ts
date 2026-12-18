@@ -163,6 +163,8 @@ const nextConfig: NextConfig = {
       // served by Django, noindexed and linked from nowhere (_docs/sample-outreach.md). The prospect reports'
       // /r/, /pdf, /seo and cover.jpg addresses were retired with them on 2026-12-13.
       { source: '/reports/:key', destination: `${apiUrl}/api/seo/r/:key/` },
+      // A Google Business Profile audit, /gbp-report/<business>-<token>, served the same way (owner, 2026-12-18).
+      { source: '/gbp-report/:key', destination: `${apiUrl}/api/seo/g/:key/` },
     ];
   },
 };

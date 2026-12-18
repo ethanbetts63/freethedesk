@@ -8,7 +8,7 @@ follow-up were retired on 2026-12-13). The pipeline's own copy of the email is
 """
 
 from ..models import SeoSampleReport
-from .sample_links import sample_link
+from .report_page import report_link
 
 #: How many change titles the email lists: the report's first four cards, in the order it shows them.
 TITLES_SHOWN = 4
@@ -24,7 +24,7 @@ BODY = """Hi {first_name},
 
 My name's Ethan Betts. I'm from Perth. I've rebuilt your website to look, rank and load better. I've hosted it on the links below so you can take a look. There's obviously no obligation but if you like it I'd love to talk to you about it.
 
-See the redesign itself here: {demo}
+Click through the interactive redesign here: {demo}
 You can read an explanation of the changes here: {link}
 
 The explanation report goes through every change: what your site does now, what the redesign does instead, and why it matters to your customers or to Google. A few of them:
@@ -53,6 +53,6 @@ def listing(sample: SeoSampleReport) -> str:
 
 def body_for(sample: SeoSampleReport) -> str:
     # 'there' when no name is known, as the prospect emails greet (owner, 2026-11-19: a name is a bonus).
-    return BODY.format(first_name=sample.first_name.strip() or "there", listing=listing(sample), link=sample_link(sample),
+    return BODY.format(first_name=sample.first_name.strip() or "there", listing=listing(sample), link=report_link(sample),
                        demo=sample.demo_url)
 

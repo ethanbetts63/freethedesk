@@ -285,3 +285,11 @@ A sample's report link carries a random token (`/reports/legan-painting-rvx5j5hf
 preview. The owner wants the previews given an unguessable part too, at some point. Touches the publish to R2
 (`../ftp_search/_samples/tools/publish/publish.py`), `SeoSampleReport.demo_url`, the visit counter's folder match
 (`SeoSampleVisitView`) and every link already emailed (those must keep working).
+
+## GBP audits hosted at /gbp-report/: deploy (2026-12-18)
+
+Built 2026-12-18 ([`sample-outreach.md`](sample-outreach.md#google-business-profile-audits-owner-2026-12-18)), not
+yet live. In order: deploy the backend (migration `seo` 0039 makes `SeoGbpReport` and `SeoGbpOpen`), then the frontend
+(`npm run deploy` in `frontend/`: the `/gbp-report/:key` rewrite in `next.config.ts`). Then from `../ftp_search`:
+`.venv/bin/python -I _samples/tools/publish/publish.py --gbp <audit>`, and open the link once in a browser carrying the
+owner's mark to check it. The read API cannot see `seo.SeoGbpReport` until `readapi grant-view` is run for it, if wanted.

@@ -1,7 +1,8 @@
 """Who opened a sample's companion report link, and who visited its redesign: one way of logging and one way of
 counting (owner, 2026-11-23).
 
-Every open by anyone but the owner is a row (``ReportOpen``: ``SeoSampleOpen``), with where the link came from,
+Every open by anyone but the owner is a row (``ReportOpen``: ``SeoSampleOpen``, or ``SeoGbpOpen`` for a Google Business
+Profile audit), with where the link came from,
 whether a person or a link preview did it, and the browser's anonymous visitor ID (``VISITOR_COOKIE``), so the counts
 can tell one person opening four times from four people (owner, 2026-12-16). The owner is a browser signed in to the
 dashboard as staff, or one carrying the owner's mark (``OWNER_COOKIE``), which a staff browser is given. The counts
@@ -13,7 +14,7 @@ import re
 import uuid
 
 from django.contrib.auth import get_user_model
-from django.db.models import F, Q
+from django.db.models import Count, F, Max, Q
 from freetheplatform.auth.conf import cookie_names, cookie_secure
 from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework_simplejwt.settings import api_settings
@@ -121,3 +122,16 @@ def counted(*kinds: str) -> Q:
     (previews and crawlers left out), and at or after the email went. A report not yet sent has none (owner,
     2026-11-14)."""
     return Q(opens__likely_bot=False, opens__opened_at__gte=F("sent_at"), opens__kind__in=kinds)
+
+
+def opened_counts() -> dict:
+    """The counts of a report's page opens, as annotations on a queryset of one kind of report (``counted``): opens
+    by people since the email went (``open_count``), the last of them, the people behind them (``report_people``), and
+    the opens from before the visitor ID (``opens_no_id``), which are never people."""
+    opened = counted(ReportOpen.Kind.PAGE)
+    return {
+        "open_count": Count("opens", filter=opened, distinct=True),
+        "last_opened_at": Max("opens__opened_at", filter=opened),
+        "report_people": Count("opens__visitor", filter=opened, distinct=True),
+        "opens_no_id": Count("opens", filter=opened & Q(opens__visitor__isnull=True), distinct=True),
+    }

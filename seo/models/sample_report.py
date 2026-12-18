@@ -1,11 +1,10 @@
 from django.db import models
 from django.db.models import Q
 
-from .prospect import new_link_token
-from .storage import private_prospect_report_storage
+from .hosted_report import HostedReport
 
 
-class SeoSampleReport(models.Model):
+class SeoSampleReport(HostedReport):
     """A sample's companion report: what a concept redesign of a business's website changed, and why.
 
     The demo itself is a static site; its report lives here, at ``/reports/<business>-<token>`` (owner, 2026-11-18),
@@ -21,18 +20,15 @@ class SeoSampleReport(models.Model):
     ``_docs/sample-outreach.md``.
     """
 
-    # The sample's project in ../ftp_search/_search/projects/, the row's key.
-    project = models.CharField(max_length=64, unique=True)
-    business = models.CharField(max_length=255)
-    # The business's own domain, as the email's subject names it ("A redesign of {domain}").
-    domain = models.CharField(max_length=255, blank=True)
+    LINK_PATH = "reports"
+    FILE_PREFIX = "sample"
+
+    # From ``HostedReport``: ``project`` (the sample's project in ../ftp_search/_samples/projects/), ``business``,
+    # ``domain`` (as the email's subject names it), ``report_html``, ``page_sha256`` (answered by the hold, so the
+    # pipeline knows which page it held), ``link_token``, ``sent_at``, ``created_at`` and ``updated_at``.
+
     # The hosted demo the report links to and the page's button opens.
     demo_url = models.URLField(max_length=500)
-    report_html = models.FileField(storage=private_prospect_report_storage, upload_to="", max_length=255)
-    # The page's SHA-256 as last uploaded, answered by the hold so the pipeline knows which page it held.
-    page_sha256 = models.CharField(max_length=64, blank=True)
-    # The unguessable tail of the link, set once and kept when the page is replaced.
-    link_token = models.CharField(max_length=16, unique=True, default=new_link_token)
     # Who opened the link, and who visited the redesign: ``SeoSampleOpen`` rows (``opens``), logged and counted by
     # ``report_opens``.
 
@@ -50,19 +46,15 @@ class SeoSampleReport(models.Model):
     held_at = models.DateTimeField(null=True, blank=True)
     # The owner's word that it may be emailed, from before the server's sending was retired (2026-12-13).
     approved_at = models.DateTimeField(null=True, blank=True, db_index=True)
-    # When the email went: set by the retired hourly run's claim before its send, and for a sample sent by hand by the
-    # pipeline (``POST /api/seo/samples/sent/``, from ``outreach.py sent``). ``report_opens.counted`` counts from it.
-    sent_at = models.DateTimeField(null=True, blank=True, db_index=True)
+    # ``sent_at`` (``HostedReport``): set by the retired hourly run's claim before its send, and for a sample sent by
+    # hand by the pipeline (``POST /api/seo/samples/sent/``, from ``outreach.py sent``).
     # The follow-up the retired hourly run sent, on the owner's word.
     follow_up_queued_at = models.DateTimeField(null=True, blank=True)
     followed_up_at = models.DateTimeField(null=True, blank=True)
     # Set by hand to hold one back; read by nothing since the server's sending was retired.
     excluded_reason = models.TextField(blank=True)
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
 
-    class Meta:
-        ordering = ["created_at"]
+    class Meta(HostedReport.Meta):
         constraints = [
             # One sample email per address; rows never held have none.
             models.UniqueConstraint(fields=["email"], condition=~Q(email=""), name="seo_sample_unique_email"),

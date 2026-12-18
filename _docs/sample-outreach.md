@@ -39,7 +39,7 @@ Hi {first_name},
 
 My name's Ethan Betts. I'm from Perth. I've rebuilt your website to look, rank and load better. I've hosted it on the links below so you can take a look. There's obviously no obligation but if you like it I'd love to talk to you about it.
 
-See the redesign itself here: {demo}
+Click through the interactive redesign here: {demo}
 You can read an explanation of the changes here: {link}
 
 The explanation report goes through every change: what your site does now, what the redesign does instead, and why it matters to your customers or to Google. A few of them:
@@ -130,6 +130,29 @@ One endpoint is public, with its own throttle scope (`sample-visit`): `POST /api
 
 `GET /api/seo/samples/ignore-me/` (throttle `report`) takes the staff sign-in, not the secret: it sets the owner's
 mark and answers a plain page; 403 for a browser neither signed in as staff nor already marked.
+
+## Google Business Profile audits (owner, 2026-12-18)
+
+A business's Google Business Profile audit (the plugin's audit-gbp, `../redesigns/gbp-audit/<audit>/report.html`, the
+audit being the domain with dots as hyphens) is hosted exactly as a sample's report is: "copy exactly what the website
+reports have done" (owner). One `SeoGbpReport` row each (`seo/models/gbp_report.py`), on the same abstract base as
+`SeoSampleReport` (`HostedReport`: project, business, domain, the page, its hash, the link token, `sent_at`), served at
+`freethedesk.com.au/gbp-report/<business>-<token>` (`/api/seo/g/<key>/`, `SeoGbpReportPageView`, the same view as
+`/reports/`). The same noindex header and meta, no caching, the site's strip (without a button: there is no redesign)
+and footer added as it is served; the file is stored as uploaded. Each open is a `SeoGbpOpen` row, logged by the same
+`record_open` (the owner's mark, visitor IDs, previews marked) and counted the same way, from its own `sent_at`.
+
+- `POST /api/seo/gbp-reports/` (the secret): `project`, `business`, `domain`, `report_html`. As `/api/seo/samples/`
+  without `demo_url`: a new audit gets a link, a known one has its page replaced and keeps it. From
+  `../ftp_search/_samples/tools/publish/publish.py --gbp <audit>`, which puts the link on the business's outbox row
+  (matched by domain) as `gbp_link`.
+- `POST /api/seo/gbp-reports/sent/` (the secret): `project` (the audit), `sent_at`. As `/api/seo/samples/sent/`. From
+  `outreach.py sent <project> --gbp` when the owner sends the audit's link by hand.
+- `GET /api/seo/gbp-reports/status/` (the secret): every audit's `opens`, `last_opened_at`, `people` and
+  `opens_no_id` since its link went. `outreach.py sync` keeps them on the row as `gbp_opens` and so on; `todo` shows
+  them.
+
+No hold: the audit's email is written by hand. Tests: `seo/tests/view_tests/test_gbp_report_views.py`.
 
 ## The pipeline side
 

@@ -15,7 +15,7 @@ from rest_framework_simplejwt.tokens import AccessToken
 from core.utils.urls import site_url
 from seo.models import SeoSampleOpen, SeoSampleReport
 from seo.utils.report_opens import COOKIE_AGE, OWNER_COOKIE, VISITOR_COOKIE
-from seo.utils.sample_links import sample_key
+from seo.utils.report_page import report_key
 
 pytestmark = pytest.mark.django_db
 
@@ -61,7 +61,7 @@ def test_the_page_serves_the_report_noindexed_with_the_redesign_button(api_clien
     upload(api_client, internal_key)
     sample = SeoSampleReport.objects.get()
 
-    page = client.get(reverse("seo-report-page", args=[sample_key(sample)]), HTTP_USER_AGENT=PHONE_UA)
+    page = client.get(reverse("seo-report-page", args=[report_key(sample)]), HTTP_USER_AGENT=PHONE_UA)
     document = page.content.decode()
 
     assert page.status_code == 200
@@ -72,7 +72,7 @@ def test_the_page_serves_the_report_noindexed_with_the_redesign_button(api_clien
     assert "Open the redesign" in document
     assert '<meta property="og:title" content="Joondalup Sports Remedial Massage: website redesign">' in document
     # Logged: one row, by a person, with where the link came from.
-    client.get(reverse("seo-report-page", args=[sample_key(sample)]) + "?s=text", HTTP_USER_AGENT=PHONE_UA)
+    client.get(reverse("seo-report-page", args=[report_key(sample)]) + "?s=text", HTTP_USER_AGENT=PHONE_UA)
     opens = list(sample.opens.order_by("id"))
     assert [(o.kind, o.source, o.likely_bot) for o in opens] == [("page", "", False), ("page", "text", False)]
 
@@ -81,12 +81,12 @@ def test_a_preview_fetch_is_not_an_open_and_the_token_alone_is_sent_on(api_clien
     upload(api_client, internal_key)
     sample = SeoSampleReport.objects.get()
 
-    client.get(reverse("seo-report-page", args=[sample_key(sample)]), HTTP_USER_AGENT=PREVIEW_UA)
+    client.get(reverse("seo-report-page", args=[report_key(sample)]), HTTP_USER_AGENT=PREVIEW_UA)
     assert [o.likely_bot for o in sample.opens.all()] == [True]
 
     bare = client.get(reverse("seo-report-page", args=[sample.link_token]))
     assert bare.status_code == 302
-    assert bare["Location"].endswith(f"/reports/{sample_key(sample)}")
+    assert bare["Location"].endswith(f"/reports/{report_key(sample)}")
 
 
 def test_an_unknown_token_is_not_found(client):
@@ -104,7 +104,7 @@ def test_the_owner_signed_in_opens_and_visits_nothing(api_client, internal_key, 
     sample = SeoSampleReport.objects.get()
     client.cookies[cookie_names()[0]] = str(AccessToken.for_user(staff_user))
 
-    assert client.get(reverse("seo-report-page", args=[sample_key(sample)]), HTTP_USER_AGENT=PHONE_UA).status_code == 200
+    assert client.get(reverse("seo-report-page", args=[report_key(sample)]), HTTP_USER_AGENT=PHONE_UA).status_code == 200
     assert visit(client).status_code == 204
     assert not SeoSampleOpen.objects.exists()
 
@@ -135,7 +135,7 @@ def test_a_visit_names_a_redesign_that_exists(api_client, internal_key, client):
 def test_the_status_counts_people_since_the_email_went(api_client, internal_key, client):
     upload(api_client, internal_key)
     sample = SeoSampleReport.objects.get()
-    page = reverse("seo-report-page", args=[sample_key(sample)])
+    page = reverse("seo-report-page", args=[report_key(sample)])
 
     def status():
         answer = api_client.get(reverse("seo-sample-status"), HTTP_X_INTERNAL_API_KEY=internal_key)
@@ -172,7 +172,7 @@ def test_a_link_no_sample_holds_is_a_404(client):
 # -- the owner's mark, visitor IDs and the hand-sent date (owner, 2026-12-16) ----------------------------------------
 
 def _page(client, sample, agent=PHONE_UA):
-    return client.get(reverse("seo-report-page", args=[sample_key(sample)]), HTTP_USER_AGENT=agent)
+    return client.get(reverse("seo-report-page", args=[report_key(sample)]), HTTP_USER_AGENT=agent)
 
 
 def test_a_staff_browser_is_given_the_owners_mark_and_is_then_ignored_signed_out(api_client, internal_key, client,

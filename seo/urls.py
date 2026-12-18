@@ -8,6 +8,8 @@ from .views.samples import (
     SeoSampleUploadView,
     SeoSampleVisitView,
 )
+from .views.gbp_reports import SeoGbpSentView, SeoGbpStatusView, SeoGbpUploadView
+from .views.reports import SeoGbpReportPageView
 from .views.call_request import (
     AdminSeoCallRequestDetailView,
     AdminSeoCallRequestListView,
@@ -54,8 +56,15 @@ urlpatterns = [
     # Staff sign-in: marks the browser as the owner's, so its opens and visits are never logged. Once per browser.
     path("seo/samples/ignore-me/", SeoSampleIgnoreMeView.as_view(), name="seo-sample-ignore-me"),
     # The report's link, which the site serves at /reports/<business>-<token>: the page. No sign-in; the
-    # token at the end is the key (``sample_links.sample_key``).
+    # token at the end is the key (``report_page.report_key``).
     path("seo/r/<str:key>/", SeoReportPageView.as_view(), name="seo-report-page"),
+    # Google Business Profile audits, hosted as the samples' reports are (owner, 2026-12-18). The pipeline, by the
+    # same secret: an audit's page, from publish.py --gbp, for its link; when its link was sent by hand; its opens.
+    path("seo/gbp-reports/", SeoGbpUploadView.as_view(), name="seo-gbp-upload"),
+    path("seo/gbp-reports/sent/", SeoGbpSentView.as_view(), name="seo-gbp-sent"),
+    path("seo/gbp-reports/status/", SeoGbpStatusView.as_view(), name="seo-gbp-status"),
+    # The audit's link, which the site serves at /gbp-report/<business>-<token>: the page, as /reports/ above.
+    path("seo/g/<str:key>/", SeoGbpReportPageView.as_view(), name="seo-gbp-report-page"),
     # Staff: the call-back requests, and one request.
     path("admin/seo/calls/", AdminSeoCallRequestListView.as_view(), name="admin-seo-call-list"),
     path("admin/seo/calls/<int:pk>/", AdminSeoCallRequestDetailView.as_view(), name="admin-seo-call-detail"),

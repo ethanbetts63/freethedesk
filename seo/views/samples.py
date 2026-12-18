@@ -17,9 +17,8 @@ from rest_framework.views import APIView
 from affiliates.utils.permissions import IsInternalApiRequest
 
 from ..models import SeoSampleOpen, SeoSampleReport
-from ..utils.report_opens import SOURCES, counted, mark_owner, owners_browser, record_open, signed_in_staff
-from ..utils.report_page import page_headers
-from ..utils.sample_links import sample_link
+from ..utils.report_opens import SOURCES, counted, mark_owner, opened_counts, owners_browser, record_open, signed_in_staff
+from ..utils.report_page import page_headers, report_link
 from ..utils.sample_sending import TITLES_SHOWN, body_for, subject_for
 
 #: A report page is one self-contained HTML file, its screenshots inline; a few MB each.
@@ -47,18 +46,18 @@ def _upload_sha256(upload) -> str:
     return digest.hexdigest()
 
 
-def stored_sha256(sample: SeoSampleReport) -> str:
+def stored_sha256(report) -> str:
     """The page as stored: the row's record of it, or read from the file for a row uploaded before it was kept."""
-    if not sample.page_sha256 and sample.report_html:
-        sample.page_sha256 = _sha256(sample.report_html)
-        SeoSampleReport.objects.filter(pk=sample.pk).update(page_sha256=sample.page_sha256)
-    return sample.page_sha256
+    if not report.page_sha256 and report.report_html:
+        report.page_sha256 = _sha256(report.report_html)
+        type(report).objects.filter(pk=report.pk).update(page_sha256=report.page_sha256)
+    return report.page_sha256
 
 
 def _outreach(sample: SeoSampleReport) -> dict:
     """What the outbox shows of a row's email."""
     return {
-        "project": sample.project, "link": sample_link(sample), "email": sample.email,
+        "project": sample.project, "link": report_link(sample), "email": sample.email,
         "held_at": sample.held_at, "approved_at": sample.approved_at, "sent_at": sample.sent_at,
         "follow_up_queued_at": sample.follow_up_queued_at, "followed_up_at": sample.followed_up_at,
         "page_sha256": stored_sha256(sample),
@@ -66,11 +65,14 @@ def _outreach(sample: SeoSampleReport) -> dict:
     }
 
 
-class SampleUploadSerializer(serializers.Serializer):
-    project = serializers.RegexField(r"^[a-z0-9][a-z0-9-]{0,63}$", max_length=64)
+#: A project's name: the pipeline's folder.
+PROJECT = r"^[a-z0-9][a-z0-9-]{0,63}$"
+
+
+class ReportUploadSerializer(serializers.Serializer):
+    project = serializers.RegexField(PROJECT, max_length=64)
     business = serializers.CharField(max_length=255)
     domain = serializers.CharField(max_length=255, required=False, allow_blank=True)
-    demo_url = serializers.URLField(max_length=500)
     report_html = serializers.FileField()
 
     def validate_report_html(self, value):
@@ -81,50 +83,79 @@ class SampleUploadSerializer(serializers.Serializer):
         return value
 
 
-class SeoSampleUploadView(APIView):
-    """`POST /api/seo/samples/`: a sample's companion report, from ``publish.py`` each time the demos go up.
+class SampleUploadSerializer(ReportUploadSerializer):
+    demo_url = serializers.URLField(max_length=500)
 
-    A new project gets a row and a link (``/reports/<business>-<token>``); a project already here has its page and
-    details replaced and keeps its link, so a link already sent stays good. Nothing is emailed from here. A row
-    approved before the server's sample sending was retired (2026-12-13) whose page, business or domain changes loses
-    the approval (``held_again``). Answers the link.
+
+class ReportUploadView(APIView):
+    """A report page from the pipeline, by shared secret, for a ``HostedReport`` (``model``).
+
+    A new project gets a row and a link; a project already here has its page and details replaced and keeps its
+    link, so a link already sent stays good. Nothing is emailed from here. Answers the link. Each kind adds its own
+    details (``details``) and anything its answer says of the change (``changed``).
     """
 
     throttle_scope = "internal"  # A load limit; access is the shared secret.
     authentication_classes = []
     permission_classes = [IsInternalApiRequest]
     parser_classes = [MultiPartParser, FormParser]
+    model = None
+    serializer_class = ReportUploadSerializer
+
+    def details(self, report, data) -> None:
+        """The kind's own fields, from the upload."""
+
+    def changed(self, report, before) -> dict:
+        """What the answer says of a replaced page, ``before`` being (page, business, domain) as they were."""
+        return {}
 
     def post(self, request):
-        upload = SampleUploadSerializer(data=request.data)
+        upload = self.serializer_class(data=request.data)
         upload.is_valid(raise_exception=True)
         data = upload.validated_data
-        sample = SeoSampleReport.objects.filter(project=data["project"]).first()
-        created = sample is None
+        report = self.model.objects.filter(project=data["project"]).first()
+        created = report is None
         if created:
-            sample = SeoSampleReport(project=data["project"])
-        before = (stored_sha256(sample), sample.business, sample.domain) if not created else None
-        sample.business = data["business"]
-        sample.domain = data.get("domain", "")
-        sample.demo_url = data["demo_url"]
-        sample.page_sha256 = _upload_sha256(data["report_html"])
-        old = sample.report_html.name if sample.report_html else ""
-        sample.report_html.save(f"sample_{data['project']}.html", data["report_html"], save=False)
-        held_again = bool(before and sample.approved_at and not sample.sent_at
-                          and before != (sample.page_sha256, sample.business, sample.domain))
-        if held_again:
-            sample.approved_at = None
-        sample.save()
-        if old and old != sample.report_html.name:
-            sample.report_html.storage.delete(old)
+            report = self.model(project=data["project"])
+        before = (stored_sha256(report), report.business, report.domain) if not created else None
+        report.business = data["business"]
+        report.domain = data.get("domain", "")
+        self.details(report, data)
+        report.page_sha256 = _upload_sha256(data["report_html"])
+        old = report.report_html.name if report.report_html else ""
+        report.report_html.save(f"{self.model.FILE_PREFIX}_{data['project']}.html", data["report_html"], save=False)
+        extra = self.changed(report, before)
+        report.save()
+        if old and old != report.report_html.name:
+            report.report_html.storage.delete(old)
         return Response(
-            {"outcome": "created" if created else "replaced", "link": sample_link(sample), "held_again": held_again},
+            {"outcome": "created" if created else "replaced", "link": report_link(report), **extra},
             status=status.HTTP_201_CREATED if created else status.HTTP_200_OK,
         )
 
 
+class SeoSampleUploadView(ReportUploadView):
+    """`POST /api/seo/samples/`: a sample's companion report, from ``publish.py`` each time the demos go up, and its
+    link (``/reports/<business>-<token>``), as ``ReportUploadView``. A row approved before the server's sample sending
+    was retired (2026-12-13) whose page, business or domain changes loses the approval (``held_again``).
+    """
+
+    model = SeoSampleReport
+    serializer_class = SampleUploadSerializer
+
+    def details(self, report, data) -> None:
+        report.demo_url = data["demo_url"]
+
+    def changed(self, report, before) -> dict:
+        held_again = bool(before and report.approved_at and not report.sent_at
+                          and before != (report.page_sha256, report.business, report.domain))
+        if held_again:
+            report.approved_at = None
+        return {"held_again": held_again}
+
+
 class SampleHoldSerializer(serializers.Serializer):
-    project = serializers.RegexField(r"^[a-z0-9][a-z0-9-]{0,63}$", max_length=64)
+    project = serializers.RegexField(PROJECT, max_length=64)
     email = serializers.EmailField(max_length=254)
     first_name = serializers.CharField(max_length=60, required=False, allow_blank=True)
     contact_name = serializers.CharField(max_length=255, required=False, allow_blank=True)
@@ -256,17 +287,14 @@ class SeoSampleStatusView(APIView):
 
     def get(self, request):
         kinds = SeoSampleOpen.Kind.PAGE, SeoSampleOpen.Kind.DEMO
-        opened, visited, either = counted(kinds[0]), counted(kinds[1]), counted(*kinds)
+        visited, either = counted(kinds[1]), counted(*kinds)
         no_id = Q(opens__visitor__isnull=True)
         rows = SeoSampleReport.objects.annotate(
-            open_count=Count("opens", filter=opened, distinct=True),
-            last_opened_at=Max("opens__opened_at", filter=opened),
+            **opened_counts(),
             visit_count=Count("opens", filter=visited, distinct=True),
             last_visited_at=Max("opens__opened_at", filter=visited),
-            report_people=Count("opens__visitor", filter=opened, distinct=True),
             redesign_people=Count("opens__visitor", filter=visited, distinct=True),
             people=Count("opens__visitor", filter=either, distinct=True),
-            opens_no_id=Count("opens", filter=opened & no_id, distinct=True),
             visits_no_id=Count("opens", filter=visited & no_id, distinct=True),
         ).order_by("created_at")
         return Response({"samples": [
@@ -281,7 +309,7 @@ class SeoSampleStatusView(APIView):
 
 
 class SampleSentSerializer(serializers.Serializer):
-    project = serializers.RegexField(r"^[a-z0-9][a-z0-9-]{0,63}$", max_length=64)
+    project = serializers.RegexField(PROJECT, max_length=64)
     sent_at = serializers.DateTimeField()
 
     def validate_sent_at(self, value):
@@ -290,31 +318,38 @@ class SampleSentSerializer(serializers.Serializer):
         return value
 
 
-class SeoSampleSentView(APIView):
-    """`POST /api/seo/samples/sent/` (``project``, ``sent_at``): the owner sent a sample's email by hand, at this time,
-    from ``outreach.py sent``. The counts start from it (``counted``). A row with no send yet takes it (``set``); the
-    same time again is ``unchanged``; another time is refused with 409, the server's own kept (a send already made
-    is not moved). 404 for a project not published."""
+class ReportSentView(APIView):
+    """(``project``, ``sent_at``): the owner sent the email carrying a report's link by hand, at this time, from
+    ``outreach.py sent``. The counts start from it (``counted``). A row with no send yet takes it (``set``); the same
+    time again is ``unchanged``; another time is refused with 409, the server's own kept (a send already made is not
+    moved). 404 for a project not published. ``model`` is the kind of report."""
 
     throttle_scope = "internal"  # A load limit; access is the shared secret.
     authentication_classes = []
     permission_classes = [IsInternalApiRequest]
     parser_classes = [JSONParser, FormParser]
+    model = None
 
     def post(self, request):
         sent = SampleSentSerializer(data=request.data)
         sent.is_valid(raise_exception=True)
         data = sent.validated_data
-        sample = SeoSampleReport.objects.filter(project=data["project"]).first()
-        if sample is None:
-            return Response({"outcome": "unknown", "detail": "No sample has this project."},
+        report = self.model.objects.filter(project=data["project"]).first()
+        if report is None:
+            return Response({"outcome": "unknown", "detail": "No report has this project."},
                             status=status.HTTP_404_NOT_FOUND)
-        if sample.sent_at is None:
-            SeoSampleReport.objects.filter(pk=sample.pk, sent_at__isnull=True).update(sent_at=data["sent_at"])
+        if report.sent_at is None:
+            self.model.objects.filter(pk=report.pk, sent_at__isnull=True).update(sent_at=data["sent_at"])
             return Response({"outcome": "set", "sent_at": data["sent_at"]})
-        if sample.sent_at == data["sent_at"]:
-            return Response({"outcome": "unchanged", "sent_at": sample.sent_at})
-        return Response({"outcome": "already_sent", "sent_at": sample.sent_at}, status=status.HTTP_409_CONFLICT)
+        if report.sent_at == data["sent_at"]:
+            return Response({"outcome": "unchanged", "sent_at": report.sent_at})
+        return Response({"outcome": "already_sent", "sent_at": report.sent_at}, status=status.HTTP_409_CONFLICT)
+
+
+class SeoSampleSentView(ReportSentView):
+    """`POST /api/seo/samples/sent/`: a sample's email, as ``ReportSentView``."""
+
+    model = SeoSampleReport
 
 
 _IGNORE_PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8">

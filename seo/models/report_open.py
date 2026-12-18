@@ -1,5 +1,6 @@
 from django.db import models
 
+from .gbp_report import SeoGbpReport
 from .sample_report import SeoSampleReport
 
 
@@ -10,8 +11,9 @@ class ReportOpen(models.Model):
     the counts need to tell people from bots, and a random visitor ID tells one browser from another.
 
     Abstract since the prospect reports' own opens (``SeoProspectOpen``) were retired with them on 2026-12-13 (owner):
-    a sample's companion report logs one row each time, by ``report_opens.record_open``, counted only from the
-    email's send on (``report_opens.counted``).
+    a sample's companion report (``SeoSampleOpen``) and a Google Business Profile audit (``SeoGbpOpen``) each log one
+    row each time, by ``report_opens.record_open``, counted only from the email's send on (``report_opens.counted``).
+    Each kind of report names its own as ``opens``.
     """
 
     class Kind(models.TextChoices):
@@ -48,3 +50,12 @@ class SeoSampleOpen(ReportOpen):
 
     def __str__(self) -> str:
         return f"{self.sample.project} {self.kind} {self.opened_at:%Y-%m-%d %H:%M}"
+
+
+class SeoGbpOpen(ReportOpen):
+    """An open of a Google Business Profile audit's link (``kind`` ``page``)."""
+
+    report = models.ForeignKey(SeoGbpReport, on_delete=models.CASCADE, related_name="opens")
+
+    def __str__(self) -> str:
+        return f"{self.report.project} {self.kind} {self.opened_at:%Y-%m-%d %H:%M}"
