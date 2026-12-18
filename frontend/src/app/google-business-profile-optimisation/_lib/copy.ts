@@ -3,8 +3,7 @@ import type { FaqItem } from '@/types/FaqItem';
 /*
  * Every word on the Business Profile page. Since 2026-12-17 (owner) the page leads with a free
  * report: the business sends its website or profile link, and gets back the issues on its profile,
- * why each matters and the fix, each linked to its source. The paid job stays, lower down, for those
- * who would rather we made the changes. Customers need the sources, not the tooling, so no tool is
+ * why each matters and the fix, each linked to its source. Customers need the sources, not the tooling, so no tool is
  * named. No ranking promise, no "best", and no mention of reviews (owner, 2026-12-17). Headings
  * still carry the searches the page has had impressions for: local SEO Perth, Google Business
  * Profile, Google My Business and Google Maps (_docs/gbp-page-research.md).
@@ -79,7 +78,6 @@ export const GBP_COPY = {
       description:
         'A lot of SEO advice comes down to “trust us”. You don’t have to. Every recommendation in the report links to where it comes from: Google’s own Business Profile guidelines and help pages, or published research such as Whitespark’s study of 1.8 million listings. Read the source before you change anything.',
       bullets: [],
-      link: { label: 'See the sources we use', href: '#sources' },
       scene: 'sources',
     },
     {
@@ -114,73 +112,6 @@ export const GBP_COPY = {
       ],
       ['Ask us anything', 'Not sure about a change? We’ll walk you through it.'],
     ],
-    note: 'The report is free and nothing is owed. If you’d rather we made the changes for you, that is the paid job below; you don’t need it to use the report.',
-  },
-  sources: {
-    id: 'sources',
-    label: 'Our sources',
-    title: 'Where the advice',
-    accentTitle: 'comes from',
-    note: 'The main pages and studies behind the report’s fixes. Each fix in your report links to the one it rests on. Checked 17 December 2026.',
-    groups: [
-      {
-        title: 'Google’s own guidance',
-        items: [
-          {
-            label: 'Guidelines for representing your business on Google',
-            href: 'https://support.google.com/business/answer/3038177',
-            body: 'The rules every profile follows: its name, address, service area and links.',
-          },
-          {
-            label: 'Tips to improve your local ranking on Google',
-            href: 'https://support.google.com/business/answer/7091',
-            body: 'Relevance, distance and prominence, and why complete, accurate details matter.',
-          },
-          {
-            label: 'Manage your business category',
-            href: 'https://support.google.com/business/answer/7249669',
-            body: 'Choosing the most specific category: “Nail salon”, not “Salon”.',
-          },
-          {
-            label: 'Manage your service areas for service-area & hybrid businesses',
-            href: 'https://support.google.com/business/answer/9157481',
-            body: 'Up to 20 service areas, as specific as possible.',
-          },
-          {
-            label: 'Resolve duplicate profiles & ownership issues',
-            href: 'https://support.google.com/business/answer/12756178',
-            body: 'Why a duplicate profile can hide a business, and how to resolve it.',
-          },
-        ],
-      },
-      {
-        title: 'Published research',
-        items: [
-          {
-            label:
-              'Whitespark: Precision Google Business Profile Category Optimization from Analyzing 1.8M Listings',
-            href: 'https://whitespark.ca/research/study-precision-google-business-profile-category-optimization-from-analyzing-1-8m-listings/',
-            body: 'A specific main category made the top 10 more often than a generic one.',
-          },
-          {
-            label: 'Whitespark: Local Search Ranking Factors',
-            href: 'https://whitespark.ca/local-search-ranking-factors/',
-            body: 'A yearly survey of local search specialists, scoring 187 factors.',
-          },
-          {
-            label:
-              'Sterling Sky: Does the Service Area in Your Google Business Profile Impact Ranking?',
-            href: 'https://www.sterlingsky.ca/does-the-service-area-in-google-my-business-impact-ranking/',
-            body: 'Tests showing service areas tell customers where you work rather than move rank.',
-          },
-        ],
-      },
-    ],
-  },
-  packages: {
-    keyword: 'Local SEO',
-    title: 'Google Business Profile optimisation package',
-    lead: 'Optional. If you’d rather we made the changes, it is one job, paid once.',
   },
   faq: {
     label: 'Local SEO questions',
@@ -194,8 +125,8 @@ export const GBP_COPY = {
 
 export type GbpSceneName = keyof typeof GBP_SCENES;
 
-/** Built per request, so the cost answer quotes the price the admin has set. */
-export function gbpFaqs(price: string): FaqItem[] {
+/** The questions on the page. */
+export function gbpFaqs(): FaqItem[] {
   return [
     {
       question: 'Is the Google Business Profile report really free?',
@@ -215,8 +146,7 @@ export function gbpFaqs(price: string): FaqItem[] {
     {
       question: 'Where do the recommendations come from?',
       answer:
-        'Google’s own Business Profile guidelines and help pages, and published research. Each fix links to its source, and the main ones are listed on this page.',
-      links: [{ phrase: 'listed on this page', href: '#sources' }],
+        'Google’s own Business Profile guidelines and help pages, and published research. Each fix links to its source.',
     },
     {
       question: 'Will you help me make the changes?',
@@ -226,10 +156,6 @@ export function gbpFaqs(price: string): FaqItem[] {
       question: 'Will this get me into the top three on Google Maps?',
       answer:
         'No one can promise that. Google ranks local results on relevance, distance and prominence, and nobody can change distance. A complete, accurate profile is the part you can control.',
-    },
-    {
-      question: 'How much does it cost if you make the changes?',
-      answer: `${price}, paid once, with no subscription. It is optional: the report tells you what to change so you can do it yourself. Perth agencies that publish prices charge from $500 a month to manage a profile or run local SEO.`,
     },
     {
       question: 'Is this the same as Google My Business?',

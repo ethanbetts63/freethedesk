@@ -6,8 +6,6 @@ import { SectionHeader } from '@/components/SectionHeader';
 
 import { GBP_COPY, GBP_SCENES, type GbpSceneName } from '../_lib/copy';
 
-const outside = { target: '_blank', rel: 'noopener noreferrer' } as const;
-
 /**
  * An animated scene, served as it is (next/image leaves an .svg unoptimized) so its CSS animation
  * runs, square and uncropped, as the Claude developer page shows its scenes.
@@ -69,61 +67,6 @@ export function HowItWorks({ eyebrow }: { eyebrow: string }) {
             </li>
           ))}
         </ol>
-        <p className="m-0 mt-xl border-t border-border-default pt-l text-lead leading-relaxed text-text-secondary">
-          {copy.note}
-        </p>
-      </div>
-    </section>
-  );
-}
-
-/** The sources the report's fixes cite, published here with their links. */
-export function SourcesList({ eyebrow }: { eyebrow: string }) {
-  const copy = GBP_COPY.sources;
-  return (
-    <section
-      className="site-shell py-section-half"
-      id={copy.id}
-      aria-labelledby={`${copy.id}-title`}
-    >
-      <div className="grid gap-xl lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-split">
-        <div>
-          <SectionHeader
-            eyebrow={eyebrow}
-            title={copy.title}
-            accentTitle={copy.accentTitle}
-            titleId={`${copy.id}-title`}
-            size="display-sm"
-          />
-          <p className="m-0 mt-ml max-w-copy text-body leading-relaxed text-text-muted">
-            {copy.note}
-          </p>
-        </div>
-        <div className="grid gap-xl">
-          {copy.groups.map((group) => (
-            <div key={group.title}>
-              <h3 className="m-0 text-label font-strong tracking-label-tight text-action-primary uppercase">
-                {group.title}
-              </h3>
-              <ul className="m-0 mt-s list-none border-t border-border-default p-0">
-                {group.items.map((item) => (
-                  <li key={item.href} className="border-b border-border-default py-m">
-                    <a
-                      className="text-lead font-strong text-text-primary underline underline-offset-[3px] hover:opacity-70"
-                      href={item.href}
-                      {...outside}
-                    >
-                      {item.label} <span aria-hidden="true">↗</span>
-                    </a>
-                    <p className="mt-2xs mb-0 text-body leading-relaxed text-text-muted">
-                      {item.body}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );
