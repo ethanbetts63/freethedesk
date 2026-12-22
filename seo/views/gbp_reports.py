@@ -15,6 +15,12 @@ class SeoGbpUploadView(ReportUploadView):
 
     model = SeoGbpReport
 
+    def details(self, report, data) -> None:
+        """The page's kind, from the uploaded file's name: ``setup.html`` is a set-up report, anything else an
+        audit."""
+        name = data["report_html"].name.rsplit("/", 1)[-1].lower()
+        report.kind = SeoGbpReport.Kind.SETUP if name == "setup.html" else SeoGbpReport.Kind.AUDIT
+
 
 class SeoGbpSentView(ReportSentView):
     """`POST /api/seo/gbp-reports/sent/` (``project``, ``sent_at``): the owner sent an audit's link by hand, from

@@ -25,12 +25,12 @@ PHONE_UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/
 PREVIEW_UA = "facebookexternalhit/1.1"
 
 
-def upload(api_client, key, html=HTML, **fields):
+def upload(api_client, key, html=HTML, name="report.html", **fields):
     data = {
         "project": "verlek-com-au",
         "business": "Verlek Electrical Solutions",
         "domain": "verlek.com.au",
-        "report_html": SimpleUploadedFile("report.html", html, content_type="text/html"),
+        "report_html": SimpleUploadedFile(name, html, content_type="text/html"),
         **fields,
     }
     return api_client.post(reverse("seo-gbp-upload"), data, format="multipart", HTTP_X_INTERNAL_API_KEY=key)
@@ -110,6 +110,30 @@ def test_the_page_serves_the_audit_noindexed_without_a_redesign_button(api_clien
     page(client, report, query="?s=text")
     assert [(o.kind, o.source, o.likely_bot) for o in report.opens.order_by("id")] == [
         ("page", "", False), ("page", "text", False)]
+
+
+def test_a_set_up_report_has_its_own_preview_text_and_keeps_its_link(api_client, internal_key, client):
+    first = upload(api_client, internal_key)
+    report = SeoGbpReport.objects.get()
+    assert report.kind == SeoGbpReport.Kind.AUDIT
+
+    # The same project uploaded again as setup.html: a set-up report, at the same link.
+    second = upload(api_client, internal_key, name="setup.html")
+    assert second.status_code == 200 and second.json()["link"] == first.json()["link"]
+    report.refresh_from_db()
+    assert report.kind == SeoGbpReport.Kind.SETUP
+    document = page(client, report).content.decode()
+    assert ('<meta property="og:title" content="Verlek Electrical Solutions: Google Business Profile set-up">'
+            in document)
+    assert ('<meta name="twitter:description" content="The Google Business Profile to create for Verlek Electrical '
+            'Solutions, field by field, ready to copy. By freethedesk.">' in document)
+    assert "audit" not in document.split("<title>")[0]
+
+    # Back to report.html: an audit again.
+    upload(api_client, internal_key)
+    report.refresh_from_db()
+    assert report.kind == SeoGbpReport.Kind.AUDIT
+    assert "Google Business Profile audit" in page(client, report).content.decode()
 
 
 def test_the_token_alone_is_sent_on_and_a_sample_token_is_not_an_audit(api_client, internal_key, client):

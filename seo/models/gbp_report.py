@@ -1,3 +1,5 @@
+from django.db import models
+
 from .hosted_report import HostedReport
 
 
@@ -17,5 +19,14 @@ class SeoGbpReport(HostedReport):
     LINK_PATH = "gbp-report"
     FILE_PREFIX = "gbp"
 
+    class Kind(models.TextChoices):
+        AUDIT = "audit", "An audit of a profile (report.html)"
+        SETUP = "setup", "A profile to create, for a business with none (setup.html)"
+
+    # Which page it is, from the uploaded file's name (the stored file is renamed), for its link-preview text
+    # (``gbp_links``). Rows from before it was kept are audits.
+    kind = models.CharField(max_length=8, choices=Kind.choices, default=Kind.AUDIT)
+
     def __str__(self) -> str:
-        return f"{self.business} (Google Business Profile audit)"
+        what = "set-up" if self.kind == self.Kind.SETUP else "audit"
+        return f"{self.business} (Google Business Profile {what})"
