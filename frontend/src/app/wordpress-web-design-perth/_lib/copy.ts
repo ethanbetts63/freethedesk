@@ -105,7 +105,8 @@ function wordpressFaqs(prices: ServicePrices): FaqItem[] {
     },
     {
       question: 'Do you offer WordPress support or WordPress help in Perth?',
-      answer: `Not for WordPress sites. If your WordPress site is slow, broken or hacked, what we offer is the rebuild, which removes the plugins and updates that cause most of the trouble. ${AFTER_LAUNCH} Faults reported in the first 30 days are fixed free, and changes are ${prices.hourlyRate} an hour, quoted before we start.`,
+      answer: `Not for WordPress sites. If your WordPress site is slow, broken or hacked, what we offer is the rebuild, which removes the plugins and updates that cause most of the trouble. If it has been hacked, our hacked website page covers what to do first. ${AFTER_LAUNCH} Faults reported in the first 30 days are fixed free, and changes are ${prices.hourlyRate} an hour, quoted before we start.`,
+      links: [{ phrase: 'hacked website page', href: '/hacked-website-perth' }],
     },
     HOW_IT_WORKS_FAQ,
     {

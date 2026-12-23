@@ -31,6 +31,7 @@ export const PRIMARY_NAVIGATION = [
       { href: '/website-development', label: 'Website development' },
       { href: '/wordpress-web-design-perth', label: 'WordPress website redesign' },
       { href: '/tradie-web-design-perth', label: 'Tradie web design' },
+      { href: '/hacked-website-perth', label: 'Hacked website replacement' },
       // In the Websites menu too (owner, 2026-12-11).
       { href: '/b2c-seo-website-builder', label: 'Claude plugin' },
     ],
@@ -56,6 +57,7 @@ export const FOOTER_NAVIGATION = [
   { href: '/website-development', label: 'Website development' },
   { href: '/wordpress-web-design-perth', label: 'WordPress website redesign' },
   { href: '/tradie-web-design-perth', label: 'Tradie web design' },
+  { href: '/hacked-website-perth', label: 'Hacked website replacement' },
   { href: '/automation', label: 'Automation' },
   { href: '/claude-developer-australia', label: 'Claude workflows' },
   { href: '/dealers', label: 'Dealerships' },

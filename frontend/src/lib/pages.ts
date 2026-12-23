@@ -154,6 +154,19 @@ export const STATIC_PAGES = {
       areaServed: { type: 'City', name: 'Perth' },
     },
   },
+  // A whole new site for a business whose site was hacked, not a clean-up service (owner, 2026-12-23).
+  '/hacked-website-perth': {
+    updated: '2026-12-23',
+    label: 'Hacked website replacement',
+    title: 'Hacked Website Perth: Replace It at a Fixed Price',
+    description:
+      'Website hacked, or hacked again? We replace it with a whole new site for your Perth business at a fixed price, built from your own pages, words and photos.',
+    service: {
+      name: 'Hacked Website Replacement Perth',
+      serviceType: 'Website replacement and website development',
+      areaServed: { type: 'City', name: 'Perth' },
+    },
+  },
   '/tradie-web-design-perth': {
     updated: '2026-12-23',
     label: 'Tradie web design',

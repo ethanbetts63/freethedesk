@@ -214,6 +214,10 @@ const RELATED: Record<string, { title: string; links: readonly OwnKey[] }> = {
     title: 'New websites, WordPress costs, migration SEO and SEO audits',
     links: ['wordpressCost', 'migration', 'seo'],
   },
+  '/hacked-website-perth': {
+    title: 'New websites, WordPress redesigns, WordPress costs and migration SEO',
+    links: ['wordpressCost', 'migration'],
+  },
   '/tradie-web-design-perth': {
     title: 'Websites, WordPress redesigns, profile optimisation and choosing a designer',
     links: ['gbp', 'chooseDesigner'],
