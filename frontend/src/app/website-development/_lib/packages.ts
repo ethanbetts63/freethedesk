@@ -17,6 +17,10 @@ export const AFTER_LAUNCH = `After launch, hosting and security updates are ${mo
 /** The line under the package cards: true of all three. */
 export const PACKAGES_NOTE = `${AFTER_LAUNCH} The site and domain stay in your name.`;
 
+/** The line under that one, word for word as the owner approved it (2026-12-23). */
+export const TAX_NOTE =
+  'A website for your business is generally tax deductible, and many small businesses can claim the full cost in the year it goes live. Check with your accountant.';
+
 /** The three packages, by what the site does rather than how many pages it has (owner, 2026-11-21). */
 export const WEBSITE_PLANS: Plan<WebsitePackageCode>[] = [
   {

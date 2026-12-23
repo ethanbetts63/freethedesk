@@ -6,7 +6,7 @@ import { scrollToId } from '@/lib/scrollToId';
 
 import type { WebsitePackageCode } from '@/lib/servicePricing';
 
-import { PACKAGES_NOTE, WEBSITE_PLANS } from '../_lib/packages';
+import { PACKAGES_NOTE, TAX_NOTE, WEBSITE_PLANS } from '../_lib/packages';
 import type { WebsitePageCopy } from '../_lib/pageCopy';
 
 const CALL_FORM_ID = 'page-cta';
@@ -34,7 +34,12 @@ export function WebsitePackages({ copy }: { copy: WebsitePageCopy['packages'] })
       lead={copy.lead}
       plans={WEBSITE_PLANS}
       kicker="Includes"
-      note={PACKAGES_NOTE}
+      note={
+        <>
+          {PACKAGES_NOTE}
+          <span className="mt-s block">{TAX_NOTE}</span>
+        </>
+      }
       chooseLabel={() => 'Book a call'}
       onChoose={bookCall}
     />
