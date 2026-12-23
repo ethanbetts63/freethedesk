@@ -32,7 +32,9 @@
 
   --paper: #ffffff;
   --surface: #ffffff;
-  --surface-2: var(--slate-50);
+  /* Not --surface-2: --surface-* is the sites' token prefix, and a site that copies this sheet checks it against its
+   * own tokens. */
+  --paper-2: var(--slate-50);
   --ink: #09121b;
   --ink-2: var(--slate-700);
   --ink-3: var(--slate-500);
@@ -186,7 +188,7 @@ a {
 code {
   font-family: var(--mono);
   font-size: 0.85em;
-  background: var(--surface-2);
+  background: var(--paper-2);
   padding: 0.13em 0.38em;
   border-radius: 4px;
   color: var(--ink);
@@ -366,7 +368,7 @@ thead th {
 
 /* Checks, callouts and tags read --tone-wash, --tone-fill and --tone-ink, bound once per variant in their own file:
  *
- *   .callout        { --tone-wash: var(--surface-2); … }
+ *   .callout        { --tone-wash: var(--paper-2); … }
  *   .callout--limit { --tone-wash: var(--warn-wash); … }
  *
  * A variant that breaks the pattern overrides the property outright, so an exception reads as one. */
@@ -519,7 +521,7 @@ thead th {
   gap: 5px;
   height: 26px;
   padding: 0 10px;
-  background: var(--surface-2);
+  background: var(--paper-2);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -579,6 +581,13 @@ thead th {
   width: 100%;
   height: auto;
   border-radius: 19px;
+}
+
+/* The phone with no browser behind it: the desktop was shown a bot check, so only the phone's picture is the page. */
+.phone-shot--alone {
+  position: static;
+  width: 32%;
+  margin: 28px auto 0;
 }
 
 /* -- the readings --------------------------------------------------------- */
@@ -684,8 +693,12 @@ thead th {
   }
 
   .masthead h1 {
-    margin-top: 15mm;
+    margin-top: 10mm;
     font-size: 50pt;
+  }
+
+  .masthead h1.masthead__long {
+    font-size: 38pt;
   }
 
   .masthead__meta {
@@ -694,11 +707,19 @@ thead th {
   }
 
   .browser-shot {
-    margin-top: 11mm;
+    margin-top: 7mm;
+  }
+
+  /* A two-line name pushed the byline off the sheet (dpearceconstructions r1): the shot keeps its top and gives up
+   * its foot, so the name's lines never cost the credits. */
+  .browser-shot img {
+    max-height: 100mm;
+    object-fit: cover;
+    object-position: top;
   }
 
   .stat-row {
-    margin-top: 9mm;
+    margin-top: 6mm;
   }
 
   .stat__value {
@@ -757,6 +778,10 @@ thead th {
 
   .phone-shot img {
     border-radius: 13px;
+  }
+
+  .phone-shot--alone {
+    width: 55%;
   }
 
   .stat-row {
@@ -1003,7 +1028,7 @@ a.guide__where {
   margin-top: 10px;
   padding: 20px 22px;
   border-radius: 6px;
-  background: var(--surface-2);
+  background: var(--paper-2);
   color: var(--ink-2);
   break-inside: avoid;
 }
@@ -1373,7 +1398,7 @@ tbody tr:last-child td {
   margin: 22px 0;
   padding: 16px 18px;
   border-radius: 0 8px 8px 0;
-  --tone-wash: var(--surface-2);
+  --tone-wash: var(--paper-2);
   --tone-fill: var(--accent-bright);
   --tone-ink: var(--accent);
   background: var(--tone-wash);
@@ -1627,7 +1652,7 @@ tbody tr:last-child td {
   gap: 4px;
   height: 20px;
   padding: 0 8px;
-  background: var(--surface-2);
+  background: var(--paper-2);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -1895,7 +1920,7 @@ tbody tr:last-child td {
   padding: 28px 28px 24px;
   border: 1px solid var(--rule);
   border-radius: 14px;
-  background: var(--surface-2);
+  background: var(--paper-2);
   overflow: hidden;
   break-inside: avoid;
   page-break-inside: avoid;
@@ -2404,8 +2429,33 @@ tbody tr:last-child td {
     page-break-after: always;
   }
 
+  /* The sheet's spare room is split evenly above the title and below the shot (owner, 2026-11-10): the cover fills
+   * the sheet as a column, the eyebrow and host stay at the top, and the title's and the shot's auto margins share
+   * what is left. The credits sit at the foot. */
   .cover {
     width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cover .masthead {
+    display: contents;
+  }
+
+  .cover .masthead h1 {
+    margin-top: auto;
+  }
+
+  /* The phone hangs below the frame (it is anchored to the shot's box, so the allowance cannot sit there), the
+   * title's box starts above its letters and the credits' rule sits under their padding: the cover's bottom padding
+   * carries the difference, so the two gaps the eye sees come out equal. */
+  .cover .cover-shots {
+    margin-bottom: auto;
+  }
+
+  .cover-page .cover {
+    padding-bottom: 55px;
   }
 
   .credits {
@@ -2415,7 +2465,7 @@ tbody tr:last-child td {
 
   /* The cover has no page margins of its own, so its credits take the body's 18mm in from each side. */
   .credits--cover {
-    margin: auto 18mm 12mm;
+    margin: 0 18mm 12mm;
   }
 
   .contents__page {
@@ -2540,7 +2590,7 @@ tbody tr:last-child td {
   }
 
   .contents__fold:hover {
-    background: var(--surface-2);
+    background: var(--paper-2);
     color: var(--ink);
   }
 

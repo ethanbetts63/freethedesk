@@ -39,10 +39,11 @@ checkFormLedger({
     { file: 'app/portal/setup/page.tsx', track: 'B' },
     { file: 'app/portal/setup/_components/TradingDetails.tsx', track: 'B' },
     { file: 'app/reset-password/page.tsx', track: 'B' },
-    { file: 'app/seo/payment/complete/VerifyEmailForm.tsx', track: 'B' },
+    { file: 'components/auth/VerifyEmailCodeForm.tsx', track: 'B' },
     { file: 'app/reset-password/[uid]/[token]/page.tsx', track: 'B' },
     { file: 'app/affiliate-portal/_components/AffiliateCodes.tsx', track: 'B' },
     { file: 'app/seo-portal/account/page.tsx', track: 'B' },
+    { file: 'app/affiliate-portal/account/page.tsx', track: 'B' },
     { file: 'components/marketing/AiReadinessForm.tsx', track: 'B' },
     {
       file: 'components/marketing/CallRequestForm.tsx',
@@ -76,6 +77,11 @@ checkFormLedger({
       file: 'components/checkout/CheckoutShell.tsx',
       track: 'excluded',
       why: 'Stripe. The standard excludes payment forms by name.',
+    },
+    {
+      file: 'components/layout/SessionLink.tsx',
+      track: 'excluded',
+      why: 'The Log out button in the header: a fieldless <form> around the logout Server Action, nothing typed and nothing to validate.',
     },
     {
       file: 'components/dashboard/AdminList.tsx',

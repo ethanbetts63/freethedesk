@@ -64,13 +64,14 @@ export function DateInput({
           placeholder="DD/MM/YYYY"
           className={cn(adminFormControlClassName, 'pr-xl')}
         />
+        {/* The button and the hidden picker sit in the text input's pr-xl, so they take that rung as their width. */}
         <button
           type="button"
           aria-label="Choose a date"
           onClick={openPicker}
           className={cn(
             focusRingClassName,
-            'absolute top-2xs right-0 bottom-0 flex w-xl cursor-pointer items-center justify-center',
+            'absolute top-2xs right-0 bottom-0 flex w-[var(--spacing-xl)] cursor-pointer items-center justify-center',
             'rounded-xs border-0 bg-transparent text-text-muted hover:text-text-primary',
           )}
         >
@@ -81,7 +82,7 @@ export function DateInput({
           type="date"
           tabIndex={-1}
           aria-hidden
-          className="pointer-events-none absolute top-2xs right-0 bottom-0 w-xl opacity-0"
+          className="pointer-events-none absolute top-2xs right-0 bottom-0 w-[var(--spacing-xl)] opacity-0"
           onChange={(event) => {
             if (event.target.value) onPick(formatDayMonthYear(event.target.value));
           }}
