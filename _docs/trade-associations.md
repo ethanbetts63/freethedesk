@@ -105,8 +105,8 @@ never the opening.
 The podcast affiliates get `affiliate_share_percent` = 50. The owner decided
 the association share is 20%, and that 50% devalues the product and should go
 to 20% for affiliates too. An association will hear from a member if a
-podcast host earns more than it does. Still to do (listed in
-[`to_do.md`](to_do.md)): change the setting, the "$220 to $560 an audit" copy
+podcast host earns more than it does. Still to do (a to-do kept
+by the owner): change the setting, the "$220 to $560 an audit" copy
 in `frontend/src/lib/pages.ts` and the pitch emails together, and decide
 whether existing affiliates keep 50% for a fixed period.
 

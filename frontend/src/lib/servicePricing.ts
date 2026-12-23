@@ -16,7 +16,7 @@ import { formatMoney } from './formatting';
 
 export type WebsitePackageCode = 'basic' | 'growth' | 'complete';
 
-/** The three website packages' prices, typed here until they move to the admin (see _docs/to_do.md). */
+/** The three website packages' prices, typed here until they move to the admin. */
 export const WEBSITE_PACKAGE_PRICES: Record<WebsitePackageCode, number> = {
   basic: 899,
   growth: 1499,
