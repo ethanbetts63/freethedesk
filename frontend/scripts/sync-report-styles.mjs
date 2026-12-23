@@ -18,7 +18,7 @@
  *   node scripts/sync-report-styles.mjs            rewrite the copy
  *   node scripts/sync-report-styles.mjs --check    fail when the copy is stale
  *
- * When freetheplatform is not beside this repo (Vercel, a lone clone) there is nothing to compare, so the check
+ * When freetheplatform is not beside this repo (a deploy build, a lone clone) there is nothing to compare, so the check
  * says so and exits 0; the committed copy is what builds.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';

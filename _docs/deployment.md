@@ -3,9 +3,8 @@
 Read [`../../freetheplatform/_docs/deployment-standard.md`](../../freetheplatform/_docs/deployment-standard.md)
 first. It owns the family-wide GitHub credential, PythonAnywhere sequence and
 backend/frontend ordering. This file records the FreeTheDesk-specific values,
-and where FreeTheDesk differs: since 2026-12-15 its frontend runs on Cloudflare
-Workers, not Vercel (see [Frontend](#frontend-cloudflare-workers)). The Vercel
-project was deleted the same day; there is no Vercel deployment to fall back to.
+and where FreeTheDesk differs. Its frontend runs on Cloudflare Workers since
+2026-12-15 (see [Frontend](#frontend-cloudflare-workers)).
 
 ## Runtime floors
 
@@ -119,7 +118,7 @@ PythonAnywhere.
   `.env.local`, so never deploy its output.
 - **Analytics**: Cloudflare Web Analytics, injected by the zone's automatic
   setup (nothing in the code); Clarity on when `SITE_ENV=production`, GA when
-  its id is set. Vercel Analytics and Speed Insights were removed with Vercel.
+  its id is set.
 - **Roll back** to a previous Worker version: dashboard → Workers →
   freethedesk → Deployments, or `npx wrangler rollback`.
 
@@ -171,11 +170,3 @@ ones such as `GITHUB_TOKEN`. Before a deploy, `colima start`; then run Kamal as
 reads the machine account's access token from `~/.config/ftd/bws-token` into
 `BWS_ACCESS_TOKEN` for that one command: `kamal-ftd deploy -d rehearsal`.
 New values go in with `../ftd-infra/bin/bws-secret`, never typed or printed.
-
-### Vercel, retired 2026-12-15
-
-The Vercel project `freethedesk` (team `nahte12321-3250s-projects`) was deleted
-on 2026-12-15, with its domains, deployments and environment variables. There is
-no rollback to Vercel: roll back to an earlier Worker version (above). The other
-family sites (allbikes, bloomprint, splitcart, punchnotes, ftd-samples) are
-still on Vercel; `samples.freethedesk.com.au` belongs to ftd-samples.

@@ -20,7 +20,7 @@
  *   change; that is the step becoming permanent.
  *
  * Run from any repo in the family. When the sibling repos are not present
- * (Vercel, CI, a lone clone) there is nothing to compare, so it says so and
+ * (a deploy build, CI, a lone clone) there is nothing to compare, so it says so and
  * exits 0 — the check is about the family, and only means something where
  * the family is.
  *
@@ -64,8 +64,6 @@ const PINNED = [
   'zod',
   { name: 'lucide-react', repos: ['allbikes', 'bloomprint', 'freethedesk', 'splitcart'] },
   { name: 'marked', repos: ['allbikes', 'freethedesk'] },
-  // freethedesk dropped it on 2026-12-15, when its frontend left Vercel for Cloudflare Workers.
-  { name: '@vercel/analytics', repos: ['allbikes', 'bloomprint', 'splitcart'] },
   { name: 'tw-animate-css', repos: ['allbikes', 'bloomprint', 'splitcart'] },
   // Replaced `isomorphic-dompurify`, which sat in BASELINE drifting between
   // ^4.1.0 and ^4.2.0. It arrives leveled in one change, so it is pinned from
