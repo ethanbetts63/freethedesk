@@ -2,7 +2,6 @@
 # kept, disabled, as the rollback until it is cancelled). See _docs/deployment.md and
 # redesigns/.notes/backend-hosting-runbook.md (outside this repository).
 #
-# Rehearsal first: `kamal setup -d rehearsal` (config/deploy.rehearsal.yml, api-next.freethedesk.com.au).
 # Secrets come from Bitwarden Secrets Manager (.kamal/secrets*): run Kamal as `kamal-ftd` (../ftd-infra/bin).
 service: freethedesk
 image: freethedesk-api
