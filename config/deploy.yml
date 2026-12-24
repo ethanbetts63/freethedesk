@@ -1,5 +1,5 @@
-# Kamal: the API on the OVH server (ftd-syd-1), behind Cloudflare Tunnel. Prepared 15 Dec 2026, not live:
-# api.freethedesk.com.au still points at PythonAnywhere. See _docs/deployment.md and
+# Kamal: the API on the OVH server (ftd-syd-1), behind Cloudflare Tunnel. Live since 15 Dec 2026 (PythonAnywhere is
+# kept, disabled, as the rollback until it is cancelled). See _docs/deployment.md and
 # redesigns/.notes/backend-hosting-runbook.md (outside this repository).
 #
 # Rehearsal first: `kamal setup -d rehearsal` (config/deploy.rehearsal.yml, api-next.freethedesk.com.au).
@@ -86,7 +86,7 @@ env:
     - MAILGUN_API_KEY
     - MAILGUN_DOMAIN
     - MAILGUN_WEBHOOK_SIGNING_KEY
-    # No TWILIO_* yet: PythonAnywhere has none set, so SMS is off in production today. When it is set up, add
+    # No TWILIO_* yet: none were set on PythonAnywhere, so SMS is off in production today. When it is set up, add
     # TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_MESSAGING_SERVICE_SID and TWILIO_PHONE_NUMBER here and in
     # .kamal/secrets (as FREETHEDESK_TWILIO_*).
     # Not secret, but personal (the owner's address and number), so kept out of the repository too.
