@@ -7,25 +7,16 @@
 #     pip-compile --upgrade-package django                            # move one deliberately
 #     pip-sync requirements-dev.txt                                   # make this venv match
 #
-# Python 3.12, the version the PythonAnywhere web app runs -- not whatever is
-# newest locally. The lockfile must be resolved with this interpreter too;
+# Python 3.12, the container's (`ARG PYTHON` in the Dockerfile) -- not whatever
+# is newest locally. The lockfile must be resolved with this interpreter too;
 # resolving on 3.14 previously admitted a package set production could not
-# install, while the server's user-level pip-sync runs under 3.13 and is not the
-# web runtime either. See ../freetheplatform/_docs/strategy.md.
+# install. See ../freetheplatform/_docs/strategy.md.
 #
 # Pins are the versions that are installed and passing tests, not the newest
 # available. Every upgrade after that is a `--upgrade-package` with a diff
 # someone can read.
 
-# Capped below 6.1, which raised Django's minimum MySQL to 8.4. PythonAnywhere
-# serves 8.0.42, so 6.1 refuses to open a connection at all:
-# "MySQL 8.4 or later is required (found 8.0.42)". 6.0 still accepts 8.0.11+.
-#
-# This line was bare `Django`, and the lock -- resolved on a machine that never
-# talks to production -- picked exactly 6.1. The cap is the production
-# database's constraint written down, so a later recompile cannot quietly step
-# over it. Lifting it means moving MySQL first, not the other way round.
-Django<6.1
+Django
 djangorestframework
 djangorestframework-simplejwt
 mysqlclient
@@ -55,7 +46,7 @@ reportlab
 stripe
 
 # The application server and static files in the container on the OVH server
-# (Kamal; see _docs/deployment.md). PythonAnywhere runs its own WSGI server and
-# ignores gunicorn; WhiteNoise serves the admin's and DRF's static files there too.
+# (Kamal; see _docs/deployment.md). WhiteNoise serves the admin's and DRF's
+# static files.
 gunicorn
 whitenoise

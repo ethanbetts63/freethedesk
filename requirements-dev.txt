@@ -36,7 +36,7 @@ colorama==0.4.6
     #   pytest
 cryptography==50.0.2
     # via freetheplatform
-django==6.0.8
+django==6.1.4
     # via
     #   -r requirements.in
     #   djangorestframework

@@ -14,8 +14,8 @@ and the frontend on Cloudflare Workers since 2026-12-15 (see
   version both lockfiles are resolved with. The development machine's Python
   doesn't count.
 - **MySQL 8.4** — the server's shared `infra-mysql` (8.4.13, pinned in
-  `ftd-infra/config/deploy.yml`). `requirements.in` still caps Django below 6.1,
-  which was for PythonAnywhere's MySQL 8.0; that reason went with the move.
+  `ftd-infra/config/deploy.yml`), and Django 6.1's floor. Django was capped
+  below 6.1 while PythonAnywhere served MySQL 8.0; the cap went on 2026-12-28.
 - **FreeThePlatform v0.25.0 or later** — v0.25.0 is the first release that
   supports both Python 3.13 and Django 6.0. The previous v0.22.0 metadata
   required Python 3.14 and cannot be installed in the image.
