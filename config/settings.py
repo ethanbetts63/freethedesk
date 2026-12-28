@@ -333,7 +333,7 @@ if not DEBUG:
     SECURE_HSTS_SECONDS = 63072000
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 
-# Two `check --deploy` warnings are decisions, not oversights. They are silenced
+# Three `check --deploy` warnings are decisions, not oversights. They are silenced
 # by name so the gate can be read as pass/fail: a gate that always prints two
 # warnings is a gate people stop reading, and then the third one -- the real one
 # -- arrives unnoticed. Remove an entry here the day the decision changes.
@@ -346,6 +346,12 @@ SILENCED_SYSTEM_CHECKS = [
     # present and future subdomain to HTTPS, and it takes a manual submission
     # to hstspreload.org that nothing here performs. Neither sibling sets it.
     "security.W021",
+    # A conditional UniqueConstraint on MySQL, which has no partial indexes, so
+    # Django never creates it: SeoSampleReport's one-email-per-sample. The hold
+    # view refuses a second sample with the same email itself. Django 6.1's
+    # `check` runs the database checks by default, and without this the
+    # entrypoint's `--fail-level WARNING` would refuse to start the container.
+    "models.W036",
 ]
 
 # No default. Stripe return URLs and every link in staff and customer email
