@@ -19,9 +19,10 @@ type HeroProps = {
   path?: PagePath;
   /**
    * The page's h1, in the words people search for: the plain lines, then the accent line in blue.
-   * Read together they are the whole heading, so no slogan sits in its place.
+   * Read together they are the whole heading, so no slogan sits in its place. A line is a node only
+   * where part of it is set differently: the small "®" on the Bitwarden page.
    */
-  titleLines: readonly string[];
+  titleLines: readonly ReactNode[];
   accentTitle: string;
   lead: string;
   primaryHref: string;

@@ -229,6 +229,21 @@ export const STATIC_PAGES = {
       areaServed: { type: 'Country', name: 'Australia' },
     },
   },
+  // Setting up a password manager for a team (owner, 2026-12-28), in the Automation menu. The
+  // software's name is in the title and address as a description; the service's own name leaves it out,
+  // because Bitwarden's trademark guidelines don't allow it in a service name.
+  '/bitwarden-setup-for-business': {
+    updated: '2026-12-28',
+    label: 'Bitwarden set-up',
+    title: 'Bitwarden Set-up for Businesses, Australia-wide',
+    description:
+      'A password manager for your small business, set up with you over video call: who sees what, moving your logins in and staff training. One-off price, Australia-wide.',
+    service: {
+      name: 'Password Manager Set-up for Businesses',
+      serviceType: 'Password manager set-up and staff training',
+      areaServed: { type: 'Country', name: 'Australia' },
+    },
+  },
   '/seo': {
     updated: '2026-11-26',
     label: 'SEO',

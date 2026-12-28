@@ -43,6 +43,7 @@ export const PRIMARY_NAVIGATION = [
     items: [
       { href: '/automation', label: 'Business automation' },
       { href: '/claude-developer-australia', label: 'Claude workflows' },
+      { href: '/bitwarden-setup-for-business', label: 'Password manager set-up' },
     ],
   },
   // Login is not here: the header puts it after the Contact button, plain, since
@@ -60,6 +61,7 @@ export const FOOTER_NAVIGATION = [
   { href: '/hacked-website-perth', label: 'Hacked website replacement' },
   { href: '/automation', label: 'Automation' },
   { href: '/claude-developer-australia', label: 'Claude workflows' },
+  { href: '/bitwarden-setup-for-business', label: 'Password manager set-up' },
   { href: '/dealers', label: 'Dealerships' },
   { href: '/licensing', label: 'Online licensing' },
   { href: '/guides', label: 'SEO & website guides' },
