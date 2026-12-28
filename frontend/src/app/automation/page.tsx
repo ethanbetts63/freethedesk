@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 
+import { ScenePicture } from '@/app/claude-developer-australia/_components/ClaudeSections';
 import { FaqSection } from '@/components/marketing/FaqSection';
 import { RelatedPages } from '@/components/marketing/RelatedPages';
 import { FloatingPageCta } from '@/components/FloatingPageCta';
 import { CallRequest } from '@/components/marketing/CallRequest';
 import { AdminAutomationSection } from '@/components/marketing/AdminAutomationSection';
 import { Hero } from '@/components/marketing/Hero';
+import { HeroVideo } from '@/components/marketing/HeroVideo';
 import { PageSchema } from '@/components/PageSchema';
 import { ServicePackages } from '@/components/marketing/ServicePackages';
 import { metadataFor } from '@/lib/pages';
@@ -18,7 +20,7 @@ import { AutomationBudgetSplit } from './_components/AutomationBudgetSplit';
 import { AutomationIdentify } from './_components/AutomationIdentify';
 import { AutomationIntroduction } from './_components/AutomationIntroduction';
 import { AutomationWorkflowList } from './_components/AutomationWorkflowList';
-import { AUTOMATION_FAQS } from './_lib/copy';
+import { AUTOMATION_FAQS, AUTOMATION_SCENES, AUTOMATION_VIDEO } from './_lib/copy';
 
 const sections = numberSections([
   'What to automate',
@@ -51,6 +53,7 @@ export default async function AutomationPage() {
         primaryLabel="Automate your admin"
         secondaryHref="#workflows"
         secondaryLabel="Explore workflows"
+        visual={<HeroVideo {...AUTOMATION_VIDEO} />}
       />
 
       <ServicePackages
@@ -67,6 +70,7 @@ export default async function AutomationPage() {
       <AdminAutomationSection
         id="automate"
         eyebrow={sections['Business automation']}
+        squareVisual={<ScenePicture scene={AUTOMATION_SCENES.connect} />}
         spacing="joined"
       />
       <AutomationWorkflowList eyebrow={sections['Automation examples']} />

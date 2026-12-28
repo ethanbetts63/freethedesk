@@ -15,6 +15,7 @@ export function AdminAutomationSection({
   jobs,
   panelEyebrow,
   panelTitle,
+  squareVisual,
 }: {
   eyebrow: string;
   id?: string;
@@ -23,6 +24,8 @@ export function AdminAutomationSection({
   jobs?: readonly string[];
   panelEyebrow?: string;
   panelTitle?: string;
+  /** A square picture in place of the checklist panel: the automation page's animated scene. */
+  squareVisual?: ReactNode;
 }) {
   return (
     <SplitFeatureSection
@@ -31,7 +34,12 @@ export function AdminAutomationSection({
       title="Admin automation"
       accentTitle="built into your website"
       description={description}
-      visual={<AdminAutomationVisual jobs={jobs} eyebrow={panelEyebrow} title={panelTitle} />}
+      visual={
+        squareVisual ?? (
+          <AdminAutomationVisual jobs={jobs} eyebrow={panelEyebrow} title={panelTitle} />
+        )
+      }
+      visualShape={squareVisual ? 'square' : 'wide'}
       textSide="left"
       spacing={spacing}
     />

@@ -204,7 +204,7 @@ export const STATIC_PAGES = {
     },
   },
   '/automation': {
-    updated: '2026-12-17',
+    updated: '2026-12-28',
     label: 'Automation',
     title: 'Business & AI Automation Perth',
     description:
