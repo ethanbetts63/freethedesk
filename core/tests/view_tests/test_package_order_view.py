@@ -28,7 +28,8 @@ def staff_client(api_client, staff_user):
     return api_client
 
 
-def test_a_website_order_records_the_admin_price_and_half_due_now(api_client, outbox):
+def test_a_website_order_records_the_admin_price_and_half_due_now(api_client, outbox, settings):
+    settings.ADMIN_EMAIL = "staff@example.com"  # not whatever the local .env says
     response = order(
         api_client,
         phone="0400 000 000",

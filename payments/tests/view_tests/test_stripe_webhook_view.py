@@ -249,8 +249,11 @@ def _package_order():
 
 @stripe_settings
 def test_a_paid_package_order_is_marked_paid_and_everyone_is_told(
-    client, outbox, django_capture_on_commit_callbacks
+    client, outbox, django_capture_on_commit_callbacks, settings
 ):
+    # Staff's address and number, not whatever the local .env says.
+    settings.ADMIN_EMAIL = "staff@example.com"
+    settings.ADMIN_NUMBER = "+61400000000"
     order = _package_order()
     payment = make_payment(order, flow=PACKAGE_ORDER, mode="payment", total="3000.00")
 
