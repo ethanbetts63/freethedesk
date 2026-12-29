@@ -23,8 +23,12 @@ function isRouteOrDescendant(pathname: string, route: string) {
 
 /**
  * Installs gtag.js once. `send_page_view: false` because the built-in view fires once per load and App Router
- * navigations are not loads; the route effect sends every view. `page_location` is given from the
- * first command, so no hit falls back to `document.location` and its query.
+ * navigations are not loads; the route effect sends every view.
+ *
+ * `page_location` goes in a `set` before the `config`, never in the `config` itself: a config parameter outranks
+ * every later `set` (gtag's order is event > config > set), so a location given there stays on every hit that does not
+ * name its own, and each custom event of the visit is reported against its landing page. Set first, no hit falls back
+ * to `document.location` and its query; set again on each navigation, every hit carries the page it came from.
  */
 function installGtag(measurementId: string, pageLocation: string) {
   if (window.gtag) return;
@@ -38,7 +42,8 @@ function installGtag(measurementId: string, pageLocation: string) {
   };
 
   window.gtag('js', new Date());
-  window.gtag('config', measurementId, { send_page_view: false, page_location: pageLocation });
+  window.gtag('set', { page_location: pageLocation });
+  window.gtag('config', measurementId, { send_page_view: false });
 
   const script = document.createElement('script');
   script.id = GA_SCRIPT_ID;
@@ -75,6 +80,55 @@ function allowedQuery(searchParams: URLSearchParams): string {
   return query ? `?${query}` : '';
 }
 
+/** Origin, path and the allow-listed parameters: all of a URL GA may receive. */
+function gaPageLocation(pathname: string, search: string): string {
+  return `${window.location.origin}${pathname}${allowedQuery(new URLSearchParams(search))}`;
+}
+
+/** The tracker's exclusions, once it has mounted; `null` until then, so early events wait for it. */
+let activeExclusions: readonly string[] | null = null;
+
+/** Events sent before gtag was installed (a landing page's own mount effects run before the tracker's). */
+let pendingEvents: [string, Record<string, unknown>, string][] = [];
+
+const MAX_PENDING_EVENTS = 20;
+
+function isExcluded(pathname: string) {
+  return (activeExclusions ?? []).some((route) => isRouteOrDescendant(pathname, route));
+}
+
+/**
+ * Sends a GA4 event named for the page it happened on. The location is read when the event is sent, so an event
+ * fired from a page's mount effect, which runs before the tracker's effect on the same navigation, still carries its
+ * own page. An event sent before gtag is installed is held until the tracker installs it, and dropped if that page is
+ * one GA must not see; so is an event on an excluded route.
+ */
+export function sendGaEvent(name: string, params: Record<string, unknown> = {}) {
+  if (typeof window === 'undefined') return;
+  const { pathname, search } = window.location;
+  if (window.gtag && activeExclusions) {
+    if (isExcluded(pathname)) return;
+    window.gtag('event', name, { ...params, page_location: gaPageLocation(pathname, search) });
+    return;
+  }
+  if (pendingEvents.length < MAX_PENDING_EVENTS) {
+    pendingEvents.push([name, params, `${pathname}${search}`]);
+  }
+}
+
+function flushPendingEvents() {
+  const queued = pendingEvents;
+  pendingEvents = [];
+  for (const [name, params, url] of queued) {
+    const parsed = new URL(url, window.location.origin);
+    if (isExcluded(parsed.pathname)) continue;
+    window.gtag?.('event', name, {
+      ...params,
+      page_location: gaPageLocation(parsed.pathname, parsed.search),
+    });
+  }
+}
+
 function GoogleAnalyticsTracker({
   measurementId,
   excludedRoutes,
@@ -93,21 +147,27 @@ function GoogleAnalyticsTracker({
 
   useEffect(() => {
     const routes = excluded ? excluded.split('\n') : [];
-    if (routes.some((route) => isRouteOrDescendant(pathname, route))) return;
+    activeExclusions = routes;
+    if (routes.some((route) => isRouteOrDescendant(pathname, route))) {
+      // Nothing here may reach GA, including anything queued before this effect ran.
+      pendingEvents = [];
+      return;
+    }
 
     // Only allow-listed parameters leave the browser: a query can carry secrets.
-    const pageLocation = `${window.location.origin}${pathname}${allowedQuery(new URLSearchParams(searchParams.toString()))}`;
+    const pageLocation = gaPageLocation(pathname, searchParams.toString());
     if (lastSent.current === pageLocation) return;
     lastSent.current = pageLocation;
 
     installGtag(measurementId, pageLocation);
 
-    // Later hits (enhanced measurement, user_engagement) take the location from `set`, not the address bar.
+    // Every later hit without a location of its own (custom events, user_engagement, enhanced measurement) takes it from here.
     window.gtag?.('set', { page_location: pageLocation });
     window.gtag?.('event', 'page_view', {
       page_path: pathname,
       page_location: pageLocation,
     });
+    flushPendingEvents();
   }, [pathname, searchParams, measurementId, excluded]);
 
   return null;
