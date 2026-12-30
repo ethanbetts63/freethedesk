@@ -76,7 +76,7 @@ export const KINGSLEY_COPY: WebsitePageCopy = {
         'If you work from home or from a ute, the site names the suburbs you cover and leaves your street address off. On Growth we set your Google Business Profile up to match. Before launch, every service, suburb and phone number is checked against what you gave us.',
       picture: TOPIC_SCENES.development,
       link: {
-        label: 'What profile optimisation covers',
+        label: 'Your free Business Profile report',
         href: '/google-business-profile-optimisation',
       },
     },

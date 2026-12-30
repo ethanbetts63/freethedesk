@@ -55,7 +55,7 @@ export const INGLEWOOD_COPY: WebsitePageCopy = {
         "Inglewood shares Beaufort Street with Mount Lawley and Bedford, so a competitor a few blocks away may be listed under a different suburb's name. Your service pages say Inglewood, and structured data gives Google your exact address. Growth adds up to five suburb pages, such as Mount Lawley, Bedford and Maylands, and optimises your Google Business Profile.",
       picture: TOPIC_SCENES.seo,
       link: {
-        label: 'What profile optimisation covers',
+        label: 'Your free Business Profile report',
         href: '/google-business-profile-optimisation',
       },
     },

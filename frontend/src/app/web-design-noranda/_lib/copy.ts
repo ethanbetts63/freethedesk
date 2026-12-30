@@ -77,7 +77,7 @@ export const NORANDA_COPY: WebsitePageCopy = {
         'A Google Business Profile works best when it and the website say the same thing. So we take your services, hours and area from you once and build the site from them. On Growth we bring your profile into line and give you a review link and QR cards that take a customer straight to the review box.',
       picture: TOPIC_SCENES.development,
       link: {
-        label: 'What profile optimisation covers',
+        label: 'Your free Business Profile report',
         href: '/google-business-profile-optimisation',
       },
     },
