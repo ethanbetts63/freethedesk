@@ -7,8 +7,7 @@
  * The ledger below is the repo-specific part and is the whole point: a new
  * form cannot be added without a row saying which track it is on, and a row
  * saying `excluded` cannot be added without a reason. See
- * `../../freetheplatform/_docs/forms-standard.md` for the tracks and
- * `../../_docs/forms-migration.md` for what is still outstanding.
+ * `../../freetheplatform/_docs/forms-standard.md` for the tracks.
  */
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -56,7 +55,7 @@ checkFormLedger({
     {
       file: 'app/portal/setup/_components/SpecialConditions.tsx',
       track: 'excluded',
-      why: 'Track A on useFieldArray, deliberately unvalidated: a dealer’s own clauses are never reviewed or commented on (licensing/open-questions.md Q2).',
+      why: 'Track A on useFieldArray, deliberately unvalidated: a dealer’s own clauses are never reviewed or commented on (freethemind freethedesk/decisions/licensing.md).',
     },
     {
       file: 'app/portfolio/_components/SpeedCheckForm.tsx',

@@ -1,11 +1,9 @@
 # The sale flow — specification
 
-The spine of the product. `00-app-overview.md` settles the architecture around
-it; this settles what actually happens, in what order, and why each order is
-forced.
+The spine of the product: what actually happens, in what order, and why each
+order is forced.
 
-Decided 19 Sep 2026. Supersedes anything in `00-app-overview.md` it contradicts —
-corrections are listed at the end.
+Decided 19 Sep 2026.
 
 ## Scope of v1
 
@@ -37,7 +35,7 @@ Everything else is preference. These are not.
 3. **Identity has to be bound before a vehicle is licensed in someone's name.**
    Not a legal duty — there is no prescribed procedure and therefore no safe
    harbour — which is exactly why it goes early and why the policy is written
-   down. See `research/online_licensing.md` section 3.
+   down. See `../freethemind/freethedesk/notes/licensing-identity.md`.
 
 ## Status
 
@@ -203,7 +201,7 @@ assumed.
 Applying a bright-line statutory test with no discretion is automation, not legal
 practice — the same way payroll software applying award rates is not. That
 distinction is what keeps this side of the line drawn in
-`research/findings-2026-08-30.md` section 6.
+`../freethemind/freethedesk/notes/licensing-sale-contract.md`.
 
 **An acknowledgement stops counting when its inputs change.** Price, condition,
 year and odometer are hashed into a fingerprint stored on the sale; if any of them
@@ -266,7 +264,7 @@ This replaces the hand-rolled `conditions_version` / `conditions_accepted_at` /
 
 ## Special conditions
 
-The model settled in `open-questions.md` Q2, now scheduled into v1.
+The model settled in `../freethemind/freethedesk/decisions/licensing.md`.
 
 - **One default set**, reviewed once by a WA lawyer before shipping, published as
   an agreements version.
@@ -313,7 +311,7 @@ FreeTheDesk_. No purge job, no expiry, no `deleted_at`.
 Licence images and a selfie are the most sensitive category either system holds.
 Allbikes had `purge_bike_order_identity` for exactly this and it was deleted with
 nothing behind it. The second benefit of Stripe Identity named in
-`research/online_licensing.md` is that it retires the retention problem rather than
+the identity research is that it retires the retention problem rather than
 scheduling around it — and v1 does not have that benefit.
 
 So the **schedule** ships with the identity step, not after it, and the security
@@ -355,23 +353,11 @@ Online**, and those are the dealers most likely to buy. This does not block v1 �
 the documents are still produced and still correct — but the dealer sales pitch
 must not promise more than the used path can deliver until DVS has answered.
 
-## Corrections to `00-app-overview.md`
-
-| Claim there                                | Actually                                                                     |
-| ------------------------------------------ | ---------------------------------------------------------------------------- |
-| Seven new apps                             | Three: `sales`, `identity`, `documents`                                      |
-| A `staff` app                              | No. `01-staff-app.md` already corrected this — staff is `core` and `dealers` |
-| A `billing` app                            | No. `payments` exists and already runs the subscriptions                     |
-| A `customers` app                          | No. A customer exists only within one sale; the fields live on `Sale`        |
-| Customer flow entered by signed link       | Correct, and it must be kept out of `PROTECTED_PREFIXES`                     |
-| Lapse is a real state reached by the clock | Derived and displayed, never transitioned — a deliberate scope decision      |
-| Stripe Identity                            | Deferred; manual review in v1 behind the same gate                           |
-| Licence images stay at Stripe              | Only after the swap. Until then they are ours, and kept — see the schedule   |
-
 ## Open
 
 None of these stops anything being built. They are listed so they are not
-forgotten, not because the work waits on them — see `07-build-sequence.md`.
+forgotten, not because the work waits on them — see
+`../freethemind/freethedesk/notes/licensing-product.md`.
 
 - **The product has no name.** "Online licensing" is a description, and it is what
   the marketing page, the plan codes and these documents all use. Copy, settled

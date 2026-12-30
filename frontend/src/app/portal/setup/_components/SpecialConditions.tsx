@@ -21,7 +21,7 @@ import {
 /**
  * Per-clause approval, and the part of this screen with the most care in it.
  *
- * Three rules it carries, from `_docs/licensing/open-questions.md` Q2:
+ * Three rules it carries, from `../freethemind/freethedesk/decisions/licensing.md`:
  *
  * - **SC2 and SC6 cannot be removed**, and the reason shown says so plainly.
  *   Without the authority to lodge and the consent to sign electronically the

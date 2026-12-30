@@ -6,7 +6,8 @@ import type { FaqItem } from '@/types/FaqItem';
  * why each matters and the fix, each linked to its source. Customers need the sources, not the tooling, so no tool is
  * named. No ranking promise, no "best", and no mention of reviews (owner, 2026-12-17). Headings
  * still carry the searches the page has had impressions for: local SEO Perth, Google Business
- * Profile, Google My Business and Google Maps (_docs/gbp-page-research.md).
+ * Profile, Google My Business and Google Maps
+ * (../freethemind/freethedesk/notes/rivals-business-profile.md).
  */
 
 const SCENE_DIR = '/images/google-business-profile';

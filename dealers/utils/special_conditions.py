@@ -8,8 +8,8 @@ from it. A terms page would be the reg 14 problem rather than a way around it.
 **Draft wording, not reviewed by a WA lawyer.** That review is a version bump:
 the set below is published as a `freetheplatform.agreements` version, so
 replacing the text is publishing a new version rather than a migration or a
-redeploy. Nothing waits on it. Source:
-`_docs/licensing/research/contract_special_conditions.md`.
+redeploy. Nothing waits on it. The legal questions behind it:
+`../freethemind/freethedesk/notes/licensing-sale-contract.md`.
 
 Two things are deliberately absent.
 
@@ -24,7 +24,7 @@ closing it, so a contract from either system is comparable clause by clause.
 
 **There is no clause library.** A catalogue of optional extras with guidance on
 when each applies is the shape that crosses the line drawn in
-`_docs/licensing/research/findings-2026-08-30.md` section 6. A dealer reads each
+`../freethemind/freethedesk/notes/licensing-sale-contract.md`. A dealer reads each
 default, keeps or removes it, and writes their own if they want more. Their
 additions are never reviewed, validated or commented on.
 """

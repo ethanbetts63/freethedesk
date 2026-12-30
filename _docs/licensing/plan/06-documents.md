@@ -156,7 +156,7 @@ has a real `balance_transaction.fee` to point at. FreeTheDesk never touches the
 money; it moves customer-to-dealer by BSB. A clause whose amount is a fee nobody
 in the transaction incurred is not a genuine pre-estimate under cl 8.3.
 
-So the clause is dropped, per `open-questions.md` Q11, and **prescribed cl 8.2
+So the clause is dropped (`../freethemind/freethedesk/decisions/licensing.md`), and **prescribed cl 8.2
 operates unmodified** — pre-estimated damages capped at 5% of the total purchase
 price. A dealer who does take card deposits by their own means and wants the
 narrower cap can add it as one of their own conditions, which is exactly the case

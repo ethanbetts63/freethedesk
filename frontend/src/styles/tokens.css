@@ -2,9 +2,8 @@
    other stylesheet - global, colocated or route-scoped - can rely on these
    being defined, and so every semantic alias below is also available as a
    Tailwind utility (bg-surface-page, text-text-primary, gap-m, rounded-md...).
-   See freetheplatform/_docs/token-contract.md for the shared vocabulary and
-   freethedesk/_docs/tailwind-migration.md for the history of the conversion. Palette
-   ramps are private to this file; components consume the roles below. */
+   See freetheplatform/_docs/token-contract.md for the shared vocabulary.
+   Palette ramps are private to this file; components consume the roles below. */
 
 @theme inline {
   /* The full navigation needs slightly more measure than Tailwind's lg
@@ -408,20 +407,13 @@
      as the screen grows - never undoes a desktop assumption.
 
      Canonical breakpoints - matches Tailwind's stock sm/md/lg/xl/2xl scale,
-     converging with allbikes (freetheplatform/_docs/tailwind-migration.md
-     Phase 1). Reuse these for any new media query:
+     as allbikes does (freetheplatform/_docs/lint-rules.md). Reuse these for any new media query:
 
        @media (min-width: 640px)    sm - large phone / small tablet
        @media (min-width: 768px)    md - tablet
        @media (min-width: 1024px)   lg - small laptop / desktop
        @media (min-width: 1280px)   xl - desktop
        @media (min-width: 1536px)   2xl - wide desktop
-
-     900px and 1080px are freethedesk's pre-migration values. They're still
-     allowed by Stylelint but only for existing consumers - do not add new
-     uses. Each is converted to its canonical neighbour (900 -> 1024,
-     1080 -> 1024 or 1280 depending on content) as its file migrates in
-     Phase 4; see tailwind-migration-inventory.md for the file list.
 
      Prefer fluid scales for type and spacing. Media queries may still adjust
      fixed-size illustrations or layout-dependent type when the content needs

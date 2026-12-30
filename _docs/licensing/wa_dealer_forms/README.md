@@ -1,12 +1,11 @@
 # WA prescribed motor vehicle dealer forms
 
 Downloaded 21 Aug 2026 from Consumer Protection WA and the WA legislation site;
-DVS forms added 26 Aug 2026. Reference copies for
-`../dealer_direct_to_your_door.md`. **Check for newer versions before relying on
+DVS forms added 26 Aug 2026. **Check for newer versions before relying on
 any of these** — Consumer Protection reissues them and the regulations
 consolidation below is out of date in one known respect.
 
-**Read `../online_licensing.md` first.** We hold a Dealer Online account, so the
+**Read `../freethemind/freethedesk/notes/licensing-wa-rules.md` first.** We hold a Dealer Online account, so the
 DVS forms below are the fallback path rather than the working one: Dealer Online
 licenses factory-new stock and transfers dealership-owned vehicles directly in
 the DVS system, which removes VL17 and MR9B from the customer's experience
@@ -114,7 +113,7 @@ what proof of identity a vehicle licence application needs:
 For anyone who already holds a WA licence, the number *is* the proof — checked
 against DoT's own records. That is why Dealer Online can transact without anyone
 sighting a document, and it is the root of the impersonation gap. See
-`../online_licensing.md` for what that means for us and what closes it.
+`../freethemind/freethedesk/notes/licensing-identity.md` for what that means for us and what closes it.
 
 **On the 15% figure:** older copies of these regulations show clause 8.2 as
 **15%**. That was correct until two amendments changed it:

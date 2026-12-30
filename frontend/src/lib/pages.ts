@@ -259,7 +259,7 @@ export const STATIC_PAGES = {
     updated: '2026-12-30',
     label: 'Business Profile optimisation',
     // "Local SEO" leads for its volume; the heading and copy carry the Business Profile searches
-    // (_docs/gbp-page-research.md). Since 2026-12-18 the page is the free report only; the paid job
+    // (../freethemind/freethedesk/notes/rivals-business-profile.md). Since 2026-12-18 the page is the free report only; the paid job
     // and its price are gone (owner).
     title: 'Local SEO Perth: Google Business Profile Optimisation',
     description:

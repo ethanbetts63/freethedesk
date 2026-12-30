@@ -40,7 +40,7 @@ const ctaButtonVariants = cva(
         // Deliberately no background/text classes: MovingColourButton supplies
         // them via `.moving-colour-button` in styles/motion.css instead (an
         // animated gradient - a legitimate complex-animation exception per
-        // tailwind-migration.md, not translatable to arbitrary utilities).
+        // freetheplatform/_docs/lint-rules.md, not translatable to arbitrary utilities).
         // Emitting Tailwind bg-*/text-* here would sit in the `utilities`
         // layer and beat that `components`-layer class outright.
         moving: '',

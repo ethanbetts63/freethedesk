@@ -123,7 +123,6 @@ lockfile and are covered.
 | Licensing                                   | [`_docs/licensing/README.md`](_docs/licensing/README.md)                                                         |
 | Security                                    | [`../freetheplatform/_docs/security-standard.md`](../freetheplatform/_docs/security-standard.md)                 |
 | Personal data                               | [`_docs/pii_inventory.md`](_docs/pii_inventory.md)                                                               |
-| Tailwind migration                          | [`_docs/tailwind-migration.md`](_docs/tailwind-migration.md)                                                     |
 | Shared strategy, testing, lint, and tokens  | `../freetheplatform/_docs/README.md`                                                                             |
 
 Apply migrations and run `py manage.py createsuperuser` to access the local staff

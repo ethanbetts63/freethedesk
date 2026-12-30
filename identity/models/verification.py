@@ -15,7 +15,7 @@ rejection clears that image and keeps the others.
 Not a legal duty — there is no prescribed procedure for a dealer verifying a
 purchaser's identity and therefore no safe harbour — which is exactly why this
 goes early in the flow and why the policy is written down. See
-`_docs/licensing/research/online_licensing.md` section 3.
+`../freethemind/freethedesk/notes/licensing-identity.md`.
 
 Retention is in `_docs/licensing/retention.md`: **the images are kept.** They
 are the dealer's evidence that they satisfied themselves about the person a

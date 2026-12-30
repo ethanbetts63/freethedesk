@@ -197,7 +197,8 @@ add their own, in their own words. On save, the choices are written to
 of what they removed, and when, and who did it, is immutable and separate from
 the current state.
 
-Three rules the interface has to carry, from `open-questions.md` Q2:
+Three rules the interface has to carry, from
+`../freethemind/freethedesk/decisions/licensing.md`:
 
 - **SC2 and SC6 cannot be removed**, and the reason shown says so plainly: SC2
   is the authority to lodge and SC6 is the consent to sign electronically, and
@@ -206,7 +207,7 @@ Three rules the interface has to carry, from `open-questions.md` Q2:
 - **Their additions are never reviewed, validated or commented on.** No
   suggestions, no warnings, no "you might also want". The moment the interface
   has an opinion about which clause suits them it has crossed the line drawn in
-  `research/findings-2026-08-30.md` section 6.
+  `../freethemind/freethedesk/notes/licensing-sale-contract.md`.
 - **No clause library.** No catalogue of optional extras with guidance on when
   each applies. That shape is the problem, not the wording of any one entry.
 
@@ -258,8 +259,7 @@ sale page is a long detail page, which is the shape `AccountDetail` and
 ## Notifications
 
 Through `core/utils/notifications.py` and `freetheplatform.messaging`, each one
-a real template extending the shared base — `01-staff-app.md` established that
-layer and named this phase as the reason to do it properly.
+a real template extending the shared base.
 
 | Event                | To       | Carries                                    |
 | -------------------- | -------- | ------------------------------------------ |

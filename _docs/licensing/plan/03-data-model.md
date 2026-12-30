@@ -2,7 +2,7 @@
 
 The models behind `02-sale-flow.md`. Settled once, up front, because all three
 portals read and write the same aggregate and rediscovering its shape while
-building the customer flow is the failure `00-app-overview.md` warns about.
+building the customer flow is the failure to avoid.
 
 ## Multi-tenancy
 
@@ -182,7 +182,7 @@ three files makes the customer re-upload all of them.
 
 Stripe-only fields, added with the swap: `stripe_verification_session_id`,
 `stripe_report_id`, `document_address` (for the licence-address comparison in
-`research/online_licensing.md` control 3).
+`../freethemind/freethedesk/notes/licensing-identity.md`, check 3).
 
 Images use the existing `dealers/utils/uploads.py` pipeline — sniffed by bytes,
 fully parsed with bounded pixel and page counts, renamed to the verified type —

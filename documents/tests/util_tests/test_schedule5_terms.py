@@ -1,7 +1,6 @@
 """The prescribed terms, checked against the regulations themselves.
 
-This is the golden test `_docs/licensing/plan/07-build-sequence.md` asks for, and
-it is deliberately not a stored hash of our own file. A hash proves the text has
+This is a golden test, and it is deliberately not a stored hash of our own file. A hash proves the text has
 not changed since somebody last looked at it; reading every clause back out of
 the legislation proves it was right when they did. A reword is then caught
 rather than reviewed.

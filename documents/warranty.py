@@ -16,7 +16,7 @@ why this is its own gate ahead of signing rather than a page in the pack.
 Applying a bright-line statutory test with no discretion in it is automation,
 not legal practice — the same way payroll software applying award rates is not.
 That distinction is what keeps this on the right side of the line drawn in
-`_docs/licensing/research/findings-2026-08-30.md` section 6. There is nothing to
+`../freethemind/freethedesk/notes/licensing-sale-contract.md`. There is nothing to
 weigh here: three numbers decide it.
 
 New stock gets neither form. The manufacturer's warranty information is shown
@@ -73,7 +73,7 @@ def vehicle_age_years(year, today=None) -> int | None:
 
     Perth is a stand-in for the dealer's own timezone, which is what this should
     read once FreeTheDesk sells outside WA. See
-    `_docs/licensing/open-questions.md`.
+    `../freethemind/freethedesk/notes/licensing-product.md`.
     """
     if not year:
         return None
