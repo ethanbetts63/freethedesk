@@ -1,8 +1,11 @@
+import { sendGaEvent } from '@/components/analytics/GoogleAnalytics';
+
 /**
  * GA4 events beyond the page views `GoogleAnalytics` sends.
  *
- * Every call is a no-op until gtag is installed, so a route GA never loaded on
- * (the staff dashboard, the portals) sends nothing. Names are GA4's recommended
+ * Every event goes through `sendGaEvent`: one fired before gtag is installed
+ * (a payment return's mount effect on a fresh load) waits for it, and one on a
+ * route GA skips (the staff dashboard, the portals) is dropped. Names are GA4's recommended
  * events where one fits (`generate_lead`, `begin_checkout`, `purchase`), so the
  * reports that understand them light up without custom definitions.
  *
@@ -24,8 +27,7 @@ export type AnalyticsItem = {
 export type CheckoutDetails = { value?: number; items: AnalyticsItem[] };
 
 export function trackEvent(name: string, params: Record<string, unknown> = {}) {
-  if (typeof window === 'undefined') return;
-  window.gtag?.('event', name, params);
+  sendGaEvent(name, params);
 }
 
 /** An admin price string as a number, or undefined when it is blank or not a number. */
