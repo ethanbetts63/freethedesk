@@ -6,6 +6,7 @@ import {
   supportFaq,
 } from '@/app/website-development/_lib/packages';
 import type { WebsitePageCopy } from '@/app/website-development/_lib/pageCopy';
+import { TOPIC_SCENES } from '@/app/website-development/_lib/scenes';
 import { SCOOTER_SHOP_GROWTH } from '@/lib/caseStudies';
 import type { ServicePrices } from '@/lib/servicePricing';
 import type { FaqItem } from '@/types/FaqItem';
@@ -22,18 +23,20 @@ import type { FaqItem } from '@/types/FaqItem';
  *
  * Only facts we can stand behind: we are in Dianella, which borders Inglewood to the north, and no
  * client of ours is in Inglewood. The case study is the dealership's and says so.
+ *
+ * Its four sections follow the website page's topics, in their own words (owner, 2026-12-30).
  */
 export const INGLEWOOD_COPY: WebsitePageCopy = {
   hero: {
     titleLines: ['Web design Inglewood:'],
     accentTitle: 'websites that bring people in',
-    lead: 'Custom web design for Inglewood businesses, from the shops, cafes and clinics along Beaufort Street to the services run from the streets behind it. Three packages, each at a fixed price.',
-    trustLine: 'Fixed prices · The site is yours · Based next door in Dianella',
+    lead: 'Custom web design for Inglewood businesses, from the shops, cafes and clinics along Beaufort Street to the services run from the streets behind it. Choose from three packages, each with its price fixed.',
+    trustLine: 'Fixed prices · You own the site · Based next door in Dianella',
   },
   packages: {
     keyword: 'Web design Inglewood',
     title: 'Inglewood website design packages',
-    lead: 'Fixed prices: half upfront, the rest before launch. Online shops and bookings are add-ons.',
+    lead: 'Every price is fixed. A business with a website to update sees a preview before paying, then pays half upfront for the full build and the rest before launch. Taking bookings or selling online is an add-on.',
   },
   nudge: 'Not sure which package your business needs?',
   introduction: {
@@ -44,40 +47,50 @@ export const INGLEWOOD_COPY: WebsitePageCopy = {
   },
   sections: [
     {
-      id: 'found',
+      id: 'seo',
       label: 'Local SEO Inglewood',
       title: 'Found in Inglewood searches:',
       accentTitle: 'not lost to the next suburb',
       description:
-        "Inglewood shares Beaufort Street with Mount Lawley on one side and Bedford on the other, so a competitor a few blocks away may be listed under a different suburb's name. Every service gets its own page, titled the way people search for it, with structured data that tells Google what you do and exactly where you are. Growth adds up to five suburb pages, so you can be found in Mount Lawley, Bedford and Maylands as well, and optimises your Google Business Profile.",
-      picture: '/images/guides/business-not-showing-up-on-google.webp',
+        "Inglewood shares Beaufort Street with Mount Lawley and Bedford, so a competitor a few blocks away may be listed under a different suburb's name. Your service pages say Inglewood, and structured data gives Google your exact address. Growth adds up to five suburb pages, such as Mount Lawley, Bedford and Maylands, and optimises your Google Business Profile.",
+      picture: TOPIC_SCENES.seo,
       link: {
         label: 'What profile optimisation covers',
         href: '/google-business-profile-optimisation',
       },
     },
     {
-      id: 'bookings',
-      label: 'Bookings and online shops',
+      id: 'speed',
+      label: 'Website speed',
+      title: 'Quick, even with pictures:',
+      accentTitle: 'and a menu that is a real page',
+      description:
+        'Photos of the food, the room or the finished work help people choose, and they can also slow a site down. We keep the rest light: custom code, and no page builder running underneath. A menu can be a proper page instead of a PDF, so nobody has to pinch and zoom to read it.',
+      picture: TOPIC_SCENES.speed,
+      link: BUILT_SITE_LINK,
+    },
+    {
+      id: 'development',
+      label: 'Website development',
       title: 'More than a brochure:',
       accentTitle: 'online bookings and an online shop',
       description:
-        'A restaurant needs its menu and a way to book a table. A salon or a clinic needs appointments. A shop may want to sell online as well as over the counter. Online booking and an online shop are add-ons to any package, quoted on a call before any work starts, and a menu can be a proper page instead of a PDF, so it opens fast on a phone with no pinching and zooming.',
-      picture: '/images/pages/website-development.webp',
-      link: BUILT_SITE_LINK,
+        'A restaurant needs tables booked, a salon or a clinic needs appointments, and a shop may want to sell after it closes for the day. We develop the site around that job. Online booking and an online shop are add-ons to any package, quoted on a call before any work starts.',
+      picture: TOPIC_SCENES.development,
+      link: {
+        label: 'Website builder or web designer?',
+        href: '/website-builder-vs-web-designer-perth',
+      },
     },
     {
       id: 'design',
       label: 'Website design',
       title: 'Designed around your photos:',
-      accentTitle: 'quick, even with pictures',
+      accentTitle: 'a site that looks like the place',
       description:
-        'An Inglewood business usually has something worth looking at: the room, the food, the finished work. We design each page for the phone first, around your own photos and words, with your reviews and a call button within reach. Custom code, with no plugins or page builder underneath, loads only what each page needs, so the site stays quick with pictures on it.',
-      picture: '/images/redesign/why-not-wordpress.webp',
-      link: {
-        label: 'Website builder or web designer?',
-        href: '/website-builder-vs-web-designer-perth',
-      },
+        'A cafe, a clinic and a homewares shop should not look alike online. We lay out each page around your own pictures and words, for a phone screen first, so visitors recognise the place when they arrive. Your opening hours, your reviews and the call button are never far away.',
+      picture: TOPIC_SCENES.design,
+      link: BUILT_SITE_LINK,
     },
   ],
   caseStudy: {
@@ -107,14 +120,14 @@ function inglewoodFaqs(prices: ServicePrices): FaqItem[] {
   return [
     costFaq('Inglewood'),
     {
-      question: 'Do you build websites for businesses in Inglewood?',
+      question: 'Do you work with Inglewood businesses?',
       answer:
-        'Yes. We are a web design team based in Dianella, the suburb directly north of Inglewood, and we build for businesses across Perth. It starts with a phone call about your business and what you want the site to do.',
+        'Yes. Dianella, where we are based, is directly north of Inglewood, and our work covers all of Perth. We begin on the phone, with your business and what you want the site to do.',
     },
     {
-      question: 'Will my business show up when people search in Inglewood?',
+      question: 'Will people searching in Inglewood find my business?',
       answer:
-        'It is built to. Each service gets its own page naming Inglewood, structured data gives your address, and on Growth your Business Profile is optimised to match. Nobody can promise a position on Google, and we do not, but Search Console is set up at launch so you can see the searches you appear in.',
+        'The site gives them every chance to: a page for each service that names Inglewood, your address in the structured data and, on Growth, a Business Profile that matches. Where you place is up to Google, so we make no promise about it. Search Console, set up at launch, shows you the searches you appear in.',
     },
     {
       question: 'There is more than one Inglewood. Will Google know mine is in Perth?',
@@ -124,15 +137,15 @@ function inglewoodFaqs(prices: ServicePrices): FaqItem[] {
     {
       question: 'Can customers book a table or an appointment through the site?',
       answer:
-        'Yes. Online booking is an add-on to any package, quoted on the call before any work starts. If you already use a booking system, connecting the site to it is quoted the same way.',
+        'Yes. We add online booking to any package for a quoted price. If you already use a booking system, connecting the site to it is quoted the same way.',
     },
     HOW_IT_WORKS_FAQ,
     OWNERSHIP_FAQ,
     supportFaq(prices),
     {
-      question: 'Do you work in the suburbs around Inglewood?',
+      question: 'Which suburbs near Inglewood do you cover?',
       answer:
-        'Yes. Mount Lawley, Bedford, Maylands, Bayswater and Yokine all border Inglewood, as does Dianella, where we are based. There are pages like this one for Mirrabooka, Noranda, Kingsley and Subiaco, and our website development page covers the rest of Perth.',
+        'All of them. Mount Lawley, Bedford, Maylands, Bayswater and Yokine border Inglewood, as does Dianella, where we are based. There are pages like this one for Mirrabooka, Noranda, Kingsley and Subiaco, and our website development page covers the rest of Perth.',
       links: [
         { phrase: 'Mirrabooka', href: '/web-design-mirrabooka' },
         { phrase: 'Noranda', href: '/web-design-noranda' },

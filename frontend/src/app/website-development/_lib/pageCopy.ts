@@ -1,7 +1,7 @@
 import type { ServicePrices } from '@/lib/servicePricing';
 import type { FaqItem } from '@/types/FaqItem';
 
-/** One of the three numbered sections under the introduction: words on one side, a picture on the other. */
+/** One of the numbered sections under the introduction: words on one side, a picture on the other. */
 export interface WebsiteSectionCopy {
   id: string;
   /** The numbered eyebrow, carrying the page's search terms: "Website design" reads "01 / Website design". */
@@ -11,7 +11,7 @@ export interface WebsiteSectionCopy {
   description: string;
   /**
    * The picture beside the words: a path under `public/`, in the guide illustrations' style, or one
-   * of the plugin README's animated scenes (owner, 2026-12-17, on /website-development).
+   * of the animated scenes in scenes.ts (the website page and the suburb pages).
    */
   picture: string | { src: string; alt: string; width: number; height: number };
   /** The link under the words, as /seo's sections link its sample report. */
@@ -36,7 +36,7 @@ export interface WebsitePageCopy {
   /** The question in the line under the packages that leads to the call-back form. */
   nudge: string;
   introduction: { eyebrow: string; title: string; accentTitle: string; body: string };
-  /** Three on most website pages; four on /website-development, with speed its own (owner, 2026-12-17). */
+  /** Four on the website page and the suburb pages, speed its own (owner, 2026-12-17 and 30); three on the rest. */
   sections: readonly WebsiteSectionCopy[];
   caseStudy: {
     label: string;

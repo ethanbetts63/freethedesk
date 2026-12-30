@@ -58,6 +58,11 @@ const LINKS = {
     label: 'Web design Noranda',
     line: 'Websites for Noranda businesses, at three fixed prices.',
   },
+  subiaco: {
+    href: '/web-design-subiaco',
+    label: 'Web design Subiaco',
+    line: 'Websites for Rokeby Road, Hay Street and the suburbs around them.',
+  },
   aiSeo: {
     href: '/ai-seo-perth',
     label: 'AI SEO',
@@ -189,11 +194,11 @@ const RELATED: Record<string, { title: string; links: readonly OwnKey[] }> = {
     title: 'WordPress redesigns, tradie websites, SEO audits and a case study',
     links: ['tradies', 'seo', 'bloomprint'],
   },
+  // The five suburb pages link in a ring, so each is on two of the others' blocks.
   '/web-design-subiaco': {
-    title: 'Websites, WordPress redesigns, tradie websites and a case study',
-    links: ['tradies', 'bloomprint'],
+    title: 'Websites, WordPress redesigns, Kingsley and Mirrabooka',
+    links: ['kingsley', 'mirrabooka'],
   },
-  // The four northern-suburb pages link in a ring, so each is on two of the others' blocks.
   '/web-design-kingsley': {
     title: 'Websites, WordPress redesigns, Mirrabooka and Noranda',
     links: ['mirrabooka', 'noranda'],
@@ -203,12 +208,12 @@ const RELATED: Record<string, { title: string; links: readonly OwnKey[] }> = {
     links: ['noranda', 'inglewood'],
   },
   '/web-design-noranda': {
-    title: 'Websites, WordPress redesigns, Inglewood and Kingsley',
-    links: ['inglewood', 'kingsley'],
+    title: 'Websites, WordPress redesigns, Inglewood and Subiaco',
+    links: ['inglewood', 'subiaco'],
   },
   '/web-design-inglewood': {
-    title: 'Websites, WordPress redesigns, Kingsley and Mirrabooka',
-    links: ['kingsley', 'mirrabooka'],
+    title: 'Websites, WordPress redesigns, Subiaco and Kingsley',
+    links: ['subiaco', 'kingsley'],
   },
   '/wordpress-web-design-perth': {
     title: 'New websites, WordPress costs, migration SEO and SEO audits',

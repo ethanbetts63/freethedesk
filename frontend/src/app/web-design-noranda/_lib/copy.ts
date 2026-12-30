@@ -6,6 +6,7 @@ import {
   supportFaq,
 } from '@/app/website-development/_lib/packages';
 import type { WebsitePageCopy } from '@/app/website-development/_lib/pageCopy';
+import { TOPIC_SCENES } from '@/app/website-development/_lib/scenes';
 import { SCOOTER_SHOP_GROWTH } from '@/lib/caseStudies';
 import type { ServicePrices } from '@/lib/servicePricing';
 import type { FaqItem } from '@/types/FaqItem';
@@ -24,18 +25,20 @@ import type { FaqItem } from '@/types/FaqItem';
  *
  * Only facts we can stand behind: we are in Dianella, which borders Noranda to the west, and no
  * client of ours is in Noranda. The case study is the dealership's and says so.
+ *
+ * Its four sections follow the website page's topics, in their own words (owner, 2026-12-30).
  */
 export const NORANDA_COPY: WebsitePageCopy = {
   hero: {
     titleLines: ['Web design Noranda:'],
     accentTitle: 'local websites at fixed prices',
-    lead: "Custom web design for Noranda businesses, from the shops and clinics at Hawaiian's Noranda to the trades and services run from home. Three packages, each at a fixed price.",
-    trustLine: 'Fixed prices · The site is yours · Based next door in Dianella',
+    lead: "Custom web design for Noranda businesses, from the shops and clinics at Hawaiian's Noranda to the trades and services run from home. Three packages, with the fixed price of each on this page.",
+    trustLine: 'Fixed prices · Yours to keep · Based next door in Dianella',
   },
   packages: {
     keyword: 'Web design Noranda',
     title: 'Noranda website design packages',
-    lead: 'Fixed prices: half upfront, the rest before launch. Online shops and bookings are add-ons.',
+    lead: 'Updating a site you already have? Look at a preview before you pay. After that it is half upfront for the full build and the balance before launch. Prices are fixed, with online shops and bookings as add-ons.',
   },
   nudge: 'Not sure which package is right for your business?',
   introduction: {
@@ -46,37 +49,47 @@ export const NORANDA_COPY: WebsitePageCopy = {
   },
   sections: [
     {
-      id: 'found',
+      id: 'seo',
       label: 'Local SEO Noranda',
       title: 'Named in Noranda searches:',
       accentTitle: 'a page for every service',
       description:
-        'Google matches a search to the page that answers it. A search for a physio in Noranda goes to a page about physio that says Noranda, and a business with one page for everything rarely has that page. So every service gets its own, titled the way people search for it, with structured data that tells Google what you do and where. Growth adds up to five suburb pages, for Morley, Dianella, Beechboro or wherever else your customers are.',
-      picture: '/images/guides/business-not-showing-up-on-google.webp',
+        'Google matches a search to the page that answers it. Someone looking for a physio in Noranda needs a page about physio that says Noranda, and a site with one page for everything rarely has it. So each service gets its own. Growth adds up to five suburb pages, for Morley, Dianella, Beechboro or wherever else your customers are.',
+      picture: TOPIC_SCENES.seo,
       link: { label: 'The four SEO basics, explained', href: '/small-business-seo-perth' },
     },
     {
-      id: 'phone',
-      label: 'Mobile web design',
+      id: 'speed',
+      label: 'Website speed',
       title: 'Fast on a phone:',
       accentTitle: 'wherever they are',
       description:
-        "People look for a business in the gaps in their day: on the train from Noranda Station, in the car park at Hawaiian's, on the sideline at Lightning Park. Custom code loads only what each page needs, so your pages open fast on mobile data, with your number and an enquiry form on every one.",
-      picture: '/images/redesign/why-not-wordpress.webp',
+        "People look for a business in the gaps in their day: on the train from Noranda Station, in the car park at Hawaiian's, on the sideline at Lightning Park. With no plugins and no page builder to load, your pages open fast on mobile data, and your number is there when they do.",
+      picture: TOPIC_SCENES.speed,
       link: BUILT_SITE_LINK,
     },
     {
-      id: 'reviews',
-      label: 'Google Business Profile',
-      title: 'On the map:',
-      accentTitle: 'and well reviewed',
+      id: 'development',
+      label: 'Website development',
+      title: 'Developed as a pair:',
+      accentTitle: 'your website and your Google profile',
       description:
-        'The map results come from your Google Business Profile, and a profile works best when it and the website say the same thing. On Growth we optimise the profile, make its details match the site, and give you a review link and QR cards that take a customer straight to the review box.',
-      picture: '/images/pages/google-business-profile-optimisation.webp',
+        'A Google Business Profile works best when it and the website say the same thing. So we take your services, hours and area from you once and build the site from them. On Growth we bring your profile into line and give you a review link and QR cards that take a customer straight to the review box.',
+      picture: TOPIC_SCENES.development,
       link: {
         label: 'What profile optimisation covers',
         href: '/google-business-profile-optimisation',
       },
+    },
+    {
+      id: 'design',
+      label: 'Website design',
+      title: 'Design that says local:',
+      accentTitle: 'a clear choice beside Morley and Malaga',
+      description:
+        'When someone is weighing you up against a bigger name in Morley or Malaga, being close and easy to reach counts. Every page says you are in Noranda, calls your services what customers call them, and shows your reviews next to a way to ring or write to you.',
+      picture: TOPIC_SCENES.design,
+      link: BUILT_SITE_LINK,
     },
   ],
   caseStudy: {
@@ -105,19 +118,19 @@ function norandaFaqs(prices: ServicePrices): FaqItem[] {
   return [
     costFaq('Noranda'),
     {
-      question: 'Do you build websites for businesses in Noranda?',
+      question: 'Are you a local web designer?',
       answer:
-        'Yes. We are a web design team based in Dianella, which borders Noranda to the west, and we build for businesses across Perth. It starts with a phone call, and you review the site on a private link before it goes live.',
+        'We are the next suburb over: our web design team is in Dianella, which borders Noranda to the west. We talk by phone, and you review the site on a private link before it goes live.',
     },
     {
-      question: 'Will my business show up when people search in Noranda?',
+      question: 'Can you get my business to the top of Google in Noranda?',
       answer:
-        'It is built to. Each service gets its own page that names Noranda, with structured data stating what you do and where, and on Growth your Business Profile is optimised to match. Nobody can promise a position on Google, and we do not. On Complete, an SEO audit at three months shows which searches you appear in and fixes what is holding you back.',
+        'Nobody can promise that, us included. What we can do is give Google clear pages to work with: one for each service, naming Noranda, with structured data stating what you do and where. On Complete, an SEO audit at three months shows which searches you appear in and fixes what is holding you back.',
       links: [{ phrase: 'SEO audit', href: '/seo' }],
     },
     {
       question: 'Most of my customers come from Morley and Malaga. Should the site aim there too?',
-      answer: `Yes. Growth includes up to five suburb pages, so Noranda, Morley and Malaga can each have their own, with two to spare. More can be added after launch at ${prices.hourlyRate} an hour, quoted before we start.`,
+      answer: `Yes. Growth includes up to five suburb pages, so Noranda, Morley and Malaga can each have their own, with two to spare. If you want more later, they are ${prices.hourlyRate} an hour and quoted first.`,
     },
     {
       question: 'I already have a website. Can you rebuild it?',
@@ -132,9 +145,9 @@ function norandaFaqs(prices: ServicePrices): FaqItem[] {
     OWNERSHIP_FAQ,
     supportFaq(prices),
     {
-      question: 'Do you work in the suburbs around Noranda?',
+      question: 'Do you build for businesses outside Noranda?',
       answer:
-        'Yes. Morley, Malaga and Beechboro border Noranda, as does Dianella, where we are based. There are pages like this one for Mirrabooka, Inglewood, Kingsley and Subiaco, and our website development page covers the rest of Perth.',
+        'Yes. Morley, Malaga and Beechboro border Noranda, as does Dianella, where we are based. We also have pages for Mirrabooka, Inglewood, Kingsley and Subiaco, and the website development page is for anywhere else in Perth.',
       links: [
         { phrase: 'Mirrabooka', href: '/web-design-mirrabooka' },
         { phrase: 'Inglewood', href: '/web-design-inglewood' },

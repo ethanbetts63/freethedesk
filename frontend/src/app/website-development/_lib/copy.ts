@@ -1,4 +1,3 @@
-import { SCENES } from '@/app/b2c-seo-website-builder/_lib/copy';
 import { SCOOTER_SHOP_GROWTH } from '@/lib/caseStudies';
 import type { ServicePrices } from '@/lib/servicePricing';
 import type { FaqItem } from '@/types/FaqItem';
@@ -12,19 +11,7 @@ import {
   supportFaq,
 } from './packages';
 import type { WebsitePageCopy } from './pageCopy';
-
-/**
- * The plugin README's animated scenes, in the square versions made for this page's half-width
- * column (owner, 2026-12-17): the wide ones read too small beside the words.
- */
-function squareScene(scene: { src: string; alt: string }) {
-  return {
-    src: scene.src.replace(/\.svg$/, '-square.svg'),
-    alt: scene.alt,
-    width: 1080,
-    height: 1080,
-  };
-}
+import { TOPIC_SCENES } from './scenes';
 
 /**
  * /website-development's words. It leaves WordPress to its variation (owner, 2026-11-21) and carries
@@ -64,7 +51,7 @@ export const WEBSITE_COPY: WebsitePageCopy = {
       accentTitle: 'built to rank on Google',
       description:
         'Every service gets its own page, titled the way people search for it. Structured data tells Google what you do and where, your pages link to each other, and many more SEO techniques are built into every package. Then the page people land on turns their click into a call.',
-      picture: squareScene(SCENES.opener),
+      picture: TOPIC_SCENES.seo,
       link: BUILT_SITE_LINK,
     },
     {
@@ -74,12 +61,7 @@ export const WEBSITE_COPY: WebsitePageCopy = {
       accentTitle: 'no plugins, no page builder',
       description:
         'Custom code loads only what each page needs, so pages open fast on a phone and our builds score 100 on Google PageSpeed Insights. Slow pages lose customers and rankings.',
-      picture: {
-        src: '/images/website-development/pagespeed-100-square.svg',
-        alt: 'Animated scene: a Google PageSpeed Insights Performance score dials up to 100 on mobile, then Accessibility, Best Practices and SEO show 100 too.',
-        width: 1080,
-        height: 1080,
-      },
+      picture: TOPIC_SCENES.speed,
       link: BUILT_SITE_LINK,
     },
     {
@@ -89,7 +71,7 @@ export const WEBSITE_COPY: WebsitePageCopy = {
       accentTitle: 'every part checked',
       description:
         'Your site is built step by step. Your photos are looked at one by one, your five-star reviews quoted word for word, every old page redirected, the pages written from your own words, the site tested on phones and desktops, and every claim checked against what you told us.',
-      picture: squareScene(SCENES.team),
+      picture: TOPIC_SCENES.development,
       link: BUILT_SITE_LINK,
     },
     {
@@ -99,7 +81,7 @@ export const WEBSITE_COPY: WebsitePageCopy = {
       accentTitle: 'backed by research',
       description:
         'Clear labels, a call button up top, real reviews, plain service names, your hours and area, and contact on every page. Each one is there because studies show it turns visitors into customers.',
-      picture: squareScene(SCENES.evidence),
+      picture: TOPIC_SCENES.design,
       link: BUILT_SITE_LINK,
     },
   ],
@@ -117,7 +99,7 @@ export const WEBSITE_COPY: WebsitePageCopy = {
   faq: {
     label: 'Web design questions',
     title: 'Website design Perth: common questions.',
-    items: (prices) => websiteFaqs(prices, 'Perth'),
+    items: websiteFaqs,
   },
   call: {
     title: 'Ready for a website that brings in work?',
@@ -125,48 +107,9 @@ export const WEBSITE_COPY: WebsitePageCopy = {
   },
 };
 
-/**
- * /web-design-subiaco: the same page for businesses in Subiaco. Only facts we can stand behind:
- * we are in Dianella and work across Perth, not in Subiaco. It was the trial of one suburb page
- * (2026-10-07), and keeps the website page's words with its hero and questions changed. The four
- * northern-suburb pages that followed (owner, 2026-12-06) each have their own copy beside their
- * page, and link here from their questions and the footer's suburb column.
- */
-export const SUBIACO_COPY: WebsitePageCopy = {
-  ...WEBSITE_COPY,
-  hero: {
-    ...WEBSITE_COPY.hero,
-    video: undefined,
-    titleLines: ['Web design and development'],
-    accentTitle: 'in Subiaco',
-    lead: 'Custom web design and development for Subiaco businesses, from Rokeby Road shopfronts to the clinics and offices off Hay Street. Three packages, each at a fixed price.',
-  },
-  faq: {
-    ...WEBSITE_COPY.faq,
-    title: 'Web design in Subiaco: common questions.',
-    items: (prices) =>
-      websiteFaqs(prices, 'Subiaco', [
-        {
-          question: 'Do you work with businesses in Subiaco?',
-          answer:
-            'Yes. We are a Perth web design team based in Dianella, and we build for businesses across the metro area, Subiaco included.',
-        },
-        {
-          question: 'Will my website show up when people search for businesses in Subiaco?',
-          answer:
-            'That is what the SEO foundations are for: pages that name the suburbs you serve, structured data with your address and service area, and a Google Business Profile that matches. After launch, our SEO audits show which local searches you appear in and what would move you up.',
-          links: [{ phrase: 'SEO audits', href: '/seo' }],
-        },
-      ]),
-  },
-  call: { ...WEBSITE_COPY.call, title: 'Ready for a better Subiaco website?' },
-};
-
-/** A location page names its place in the cost question and adds its own questions straight after it. */
-function websiteFaqs(prices: ServicePrices, place: string, local: FaqItem[] = []): FaqItem[] {
+function websiteFaqs(prices: ServicePrices): FaqItem[] {
   return [
-    costFaq(place),
-    ...local,
+    costFaq('Perth'),
     HOW_IT_WORKS_FAQ,
     {
       question: 'What does each website package include?',
