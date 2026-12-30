@@ -3,9 +3,10 @@ import { Credits } from './Credits';
 import { DesktopMock, PhoneMock } from './SiteMock';
 
 /**
- * Page one, as render.py builds it: the masthead (the version and the site on one line, the business's name over
- * "search report." in blue, a sentence saying what the report reads and when), the site in a browser frame with
- * the phone over its corner, the cover row, and the credits at the foot. The drawn mocks stand where a delivered
+ * Page one, as render.py builds it: the masthead (the version and the site on one line, the heading, a sentence
+ * saying what the report reads and when), the site in a browser frame with the phone over its corner, the cover
+ * row, and the credits at the foot. One part differs: a delivered report is headed with the business's name over
+ * "search report."; this page is headed with what people search for, and the name opens the sentence under it. The drawn mocks stand where a delivered
  * report's screenshots do, since the invented business has no site to capture.
  */
 export function ReportCover() {
@@ -23,11 +24,11 @@ export function ReportCover() {
             <span className="masthead__host">{BUSINESS.host}</span>
           </div>
           <h1>
-            {BUSINESS.fullName}
-            <span className="masthead__second">search report.</span>
+            Sample SEO report: <span className="masthead__second">what an audit includes</span>
           </h1>
           <p className="masthead__meta">
-            How people found and used {BUSINESS.host} in search, <strong>{BUSINESS.period}</strong>.
+            <strong>{BUSINESS.fullName}</strong>: how people found and used {BUSINESS.host} in
+            search, <strong>{BUSINESS.period}</strong>.
           </p>
         </header>
 

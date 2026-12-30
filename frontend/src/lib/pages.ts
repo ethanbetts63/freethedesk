@@ -67,9 +67,9 @@ export const STATIC_PAGES = {
     },
   },
   '/website-development': {
-    updated: '2026-12-23',
+    updated: '2026-12-30',
     label: 'Website development',
-    title: 'Website Design Perth: Fixed-Price Packages',
+    title: 'Custom Website Design Perth: Fixed-Price Packages',
     description:
       'Custom web design and development for Perth businesses: three website packages at fixed prices, built to rank on Google, load fast and bring in enquiries.',
     // Perth rather than Australia, matching the page's own h1 and the local
@@ -156,7 +156,7 @@ export const STATIC_PAGES = {
   },
   // A whole new site for a business whose site was hacked, not a clean-up service (owner, 2026-12-23).
   '/hacked-website-perth': {
-    updated: '2026-12-23',
+    updated: '2026-12-30',
     label: 'Hacked website replacement',
     title: 'Hacked Website Perth: Replace It at a Fixed Price',
     description:
@@ -180,9 +180,9 @@ export const STATIC_PAGES = {
     },
   },
   '/ai-seo-perth': {
-    updated: '2026-11-26',
+    updated: '2026-12-30',
     label: 'AI SEO',
-    title: 'AI SEO Perth: Get Named in ChatGPT & AI Overviews',
+    title: 'AI SEO Perth: AI Search & ChatGPT Optimisation',
     description:
       "AI SEO for Perth businesses: what ChatGPT, Google's AI Overviews, Copilot and Perplexity need to find your site, read it and name you. Audits paid once.",
     service: {
@@ -204,9 +204,9 @@ export const STATIC_PAGES = {
     },
   },
   '/automation': {
-    updated: '2026-12-28',
+    updated: '2026-12-30',
     label: 'Automation',
-    title: 'Business & AI Automation Perth',
+    title: 'Business Automation Perth: Workflow & AI',
     description:
       'Practical workflow automation and custom integrations for Perth small and medium businesses.',
     service: {
@@ -233,9 +233,9 @@ export const STATIC_PAGES = {
   // software's name is in the title and address as a description; the service's own name leaves it out,
   // because Bitwarden's trademark guidelines don't allow it in a service name.
   '/bitwarden-setup-for-business': {
-    updated: '2026-12-28',
+    updated: '2026-12-30',
     label: 'Bitwarden set-up',
-    title: 'Bitwarden Set-up for Businesses, Australia-wide',
+    title: 'Password Manager Set-up for Business: Bitwarden',
     description:
       'A password manager for your small business, set up with you over video call: who sees what, moving your logins in and staff training. One-off price, Australia-wide.',
     service: {
@@ -256,7 +256,7 @@ export const STATIC_PAGES = {
     },
   },
   '/google-business-profile-optimisation': {
-    updated: '2026-12-18',
+    updated: '2026-12-30',
     label: 'Business Profile optimisation',
     // "Local SEO" leads for its volume; the heading and copy carry the Business Profile searches
     // (_docs/gbp-page-research.md). Since 2026-12-17 the page leads with a free report; the paid
@@ -264,6 +264,8 @@ export const STATIC_PAGES = {
     title: 'Local SEO Perth: Google Business Profile Optimisation',
     description:
       'A free Google Business Profile report for Perth businesses: the issues on your profile, why each matters and the fix, each linked to its source.',
+    // The site's name after it would take the title past what Google shows.
+    absoluteTitle: true,
     service: {
       name: 'Google Business Profile Optimisation Perth',
       serviceType: 'Local SEO and Google Business Profile optimisation',
@@ -271,7 +273,7 @@ export const STATIC_PAGES = {
     },
   },
   '/seo/sample-report': {
-    updated: '2026-11-16',
+    updated: '2026-12-30',
     label: 'Sample report',
     title: 'Sample SEO Report: What an Audit Includes',
     description:
@@ -317,9 +319,9 @@ export const STATIC_PAGES = {
       'Earn 50% of every freethedesk SEO audit sold with your code, $220 to $560 a sale. Your audience gets 20% off, your own audit is free, and you are paid fortnightly.',
   },
   '/contact': {
-    updated: '2026-11-16',
+    updated: '2026-12-30',
     label: 'Contact',
-    title: 'Contact Us: SEO in Perth',
+    title: 'Contact Us: Websites, SEO & Automation Perth',
     description:
       'Call or email freethedesk, Dianella-based and by appointment only, or leave your number and we will ring you back about your site.',
   },

@@ -37,7 +37,7 @@ export const CALL_FORM = `#${CALL_FORM_ID}`;
 export const GBP_COPY = {
   hero: {
     titleLines: ['Local SEO Perth:'],
-    accentTitle: 'a free Google Business Profile report',
+    accentTitle: 'Google Business Profile optimisation',
     lead: 'Send us your website or your Google Business Profile. We check the profile against Google’s own guidance and published research, then give you what to fix: each issue, why it matters and the fix, in plain English.',
     trustLine: 'Free, nothing owed · A source for every fix · Perth-based',
     video: {

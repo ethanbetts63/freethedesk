@@ -21,7 +21,7 @@ export default function ContactPage() {
       <Hero
         path="/contact"
         titleLines={['Contact freethedesk:']}
-        accentTitle="SEO in Perth."
+        accentTitle="websites, SEO and automation in Perth"
         lead={`Ring ${CONTACT.phone}, email ${CONTACT.email}, or leave your details below and we'll get back to you.`}
         primaryHref={CONTACT.phoneHref}
         primaryLabel={`Call ${CONTACT.phone}`}

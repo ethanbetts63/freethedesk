@@ -63,10 +63,9 @@ function scene(name: string, alt: string) {
  * plain text and no logo, never a possessive on the page, and the notice in `TRADEMARK_NOTICE`.
  */
 export const HERO = {
-  /* The heading is "Bitwarden® set-up for small businesses"; the page sets the "®" small. */
-  titleName: 'Bitwarden',
-  titleRest: 'set-up',
-  accentTitle: 'for small businesses',
+  /* The heading is "Password manager set-up for small business, with Bitwarden®"; the page adds the "®", set small. */
+  titleLines: ['Password manager set-up'],
+  accentTitle: 'for small business, with Bitwarden',
   lead: 'Your team’s shared logins in one place, not in spreadsheets, texts and someone’s head. We set up the Bitwarden password manager with you over video call, guide you as you move your logins in, and show your staff how to use it.',
   trustLine: 'One-off price · You hold the keys · Perth-based, Australia-wide',
   scene: scene(

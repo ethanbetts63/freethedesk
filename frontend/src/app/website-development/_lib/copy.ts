@@ -26,7 +26,7 @@ function squareScene(scene: { src: string; alt: string }) {
  */
 export const WEBSITE_COPY: WebsitePageCopy = {
   hero: {
-    titleLines: ['Website design Perth:'],
+    titleLines: ['Custom website design Perth:'],
     accentTitle: 'fixed-price packages',
     lead: 'Custom web design and development for Perth businesses. Three packages, each at a fixed price.',
     trustLine: 'Fixed prices · The site is yours · Perth-based',

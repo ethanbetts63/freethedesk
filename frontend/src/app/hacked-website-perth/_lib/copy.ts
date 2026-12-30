@@ -30,8 +30,8 @@ function scene(name: string, alt: string) {
  */
 export const HACKED_COPY: WebsitePageCopy = {
   hero: {
-    titleLines: ['Hacked website?'],
-    accentTitle: "Replace it, don't just clean it.",
+    titleLines: ['Hacked website in Perth?'],
+    accentTitle: 'Replace it at a fixed price',
     lead: 'A whole new website for your Perth business, built from your own pages, words and photos. Three packages, each at a fixed price. In an emergency, as fast as 24 hours.',
     trustLine: 'Fixed prices · The site is yours · Perth-based',
   },

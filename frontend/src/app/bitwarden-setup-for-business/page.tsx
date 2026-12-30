@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Fragment } from 'react';
 
 import { ScenePicture } from '@/app/claude-developer-australia/_components/ClaudeSections';
 import { FloatingPageCta } from '@/components/FloatingPageCta';
@@ -51,16 +50,15 @@ export default function BitwardenSetUpPage() {
       <PageSchema path={PATH} serviceOffers={SET_UP_OFFERS} />
       <Hero
         path={PATH}
-        titleLines={[
-          <Fragment key="name">
-            {HERO.titleName}
+        titleLines={HERO.titleLines}
+        accentTitle={
+          <>
+            {HERO.accentTitle}
             <sup className="relative top-[-1em] align-baseline text-title-sm tracking-normal">
               ®
-            </sup>{' '}
-            {HERO.titleRest}
-          </Fragment>,
-        ]}
-        accentTitle={HERO.accentTitle}
+            </sup>
+          </>
+        }
         lead={HERO.lead}
         primaryHref={CALL_FORM}
         primaryLabel="Book a call"
