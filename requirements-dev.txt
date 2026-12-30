@@ -57,7 +57,7 @@ faker==40.38.0
     # via
     #   -r requirements-dev.in
     #   factory-boy
-freetheplatform @ git+https://github.com/ethanbetts63/freetheplatform@v0.41.0
+freetheplatform @ git+https://github.com/ethanbetts63/freetheplatform@v0.43.0
     # via -r requirements.in
 frozenlist==1.8.0
     # via
@@ -129,6 +129,8 @@ requests==2.32.5
     #   freetheplatform
     #   stripe
     #   twilio
+spylls==0.1.7
+    # via freetheplatform
 sqlparse==0.6.0
     # via django
 stripe==15.6.1
