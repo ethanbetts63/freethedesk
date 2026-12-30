@@ -11,6 +11,7 @@
     "preview:cloudflare": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "node scripts/deploy-cloudflare.mjs",
     "typecheck": "tsc --noEmit",
+    "test": "vitest run",
     "lint": "eslint src",
     "lint:css": "stylelint \"src/**/*.css\"",
     "format": "prettier --write .",
@@ -27,7 +28,7 @@
     "tokens:text-scale": "node scripts/sync-text-scale.mjs",
     "check:report-styles": "node scripts/sync-report-styles.mjs --check",
     "sync:report-styles": "node scripts/sync-report-styles.mjs",
-    "check": "npm run format:check && npm run lint && npm run lint:css && npm run typecheck && npm run check:sitemap && npm run check:crumbs && npm run check:seo-ledger && npm run check:og-images && npm run check:customer-routes && npm run check:forms && npm run check:tokens && npm run check:text-scale && npm run check:report-styles && npm run check:baseline"
+    "check": "npm run format:check && npm run lint && npm run lint:css && npm run typecheck && npm test && npm run check:sitemap && npm run check:crumbs && npm run check:seo-ledger && npm run check:og-images && npm run check:customer-routes && npm run check:forms && npm run check:tokens && npm run check:text-scale && npm run check:report-styles && npm run check:baseline"
   },
   "dependencies": {
     "@freetheplatform/web-security": "github:ethanbetts63/freetheplatform#v0.31.0",
@@ -50,16 +51,22 @@
   },
   "devDependencies": {
     "@opennextjs/cloudflare": "^1.21.0",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "7.0.1",
+    "@testing-library/react": "16.3.3",
     "@types/node": "^24.10.1",
     "@types/react": "^19.2.5",
     "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "6.1.2",
     "eslint": "^9.39.1",
     "eslint-config-next": "^16.5.1",
+    "jsdom": "30.1.3",
     "prettier": "^3.9.6",
     "stylelint": "17.15.0",
     "stylelint-config-standard": "40.0.0",
     "stylelint-declaration-strict-value": "1.12.1",
     "typescript": "5.9.3",
+    "vitest": "4.1.12",
     "wrangler": "^4.173.1"
   }
 }
