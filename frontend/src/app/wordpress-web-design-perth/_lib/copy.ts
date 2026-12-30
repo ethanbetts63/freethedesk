@@ -2,6 +2,7 @@ import {
   AFTER_LAUNCH,
   BUILT_SITE_LINK,
   HOW_IT_WORKS_FAQ,
+  PAYMENT_ORDER,
   WEBSITE_PLANS,
 } from '@/app/website-development/_lib/packages';
 import type { WebsitePageCopy } from '@/app/website-development/_lib/pageCopy';
@@ -27,7 +28,7 @@ export const WORDPRESS_COPY: WebsitePageCopy = {
   packages: {
     keyword: 'WordPress web design',
     title: 'WordPress website redesign packages',
-    lead: 'Fixed prices: half upfront, the rest before launch. Moving your pages and redirecting the old addresses is included.',
+    lead: `${PAYMENT_ORDER} Moving your pages and redirecting the old addresses is included.`,
   },
   nudge: 'Not sure which package fits your WordPress site?',
   introduction: {

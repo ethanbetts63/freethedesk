@@ -43,7 +43,7 @@ export async function HomeSeoFeature() {
             {fromPrice ? `, from ${fromPrice}` : ''}; the AI readiness check is free.
           </span>
           <CtaButton className="self-start tracking-label-tight" href="/seo" size="compact">
-            Explore SEO
+            SEO audits in Perth
           </CtaButton>
         </div>
       }

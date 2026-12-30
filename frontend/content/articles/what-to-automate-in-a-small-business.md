@@ -1,6 +1,6 @@
 ---
 published: 2026-10-14
-updated: 2026-11-10
+updated: 2026-12-30
 title: How to Automate a Small Business: What to Do First
 description: How to spot the admin worth automating in a small business, the usual first candidates, and how to tell whether it will pay for itself.
 takeaways:
@@ -72,7 +72,7 @@ Both have costs. Off-the-shelf tools usually charge monthly, and the price can c
 
 Some things are better left to people:
 
-- **Jobs that change every time.** If each instance needs judgement, automation will either get it wrong or need so many exceptions it is not worth it.
+- **Jobs that change every time.** If each instance needs judgement, automation will either get it wrong or need so many exceptions it is not worth it. Where the judgement is in reading documents or drafting replies, [custom Claude workflows](/claude-developer-australia) can do the work and wait for you to approve the step that matters.
 - **Conversations that win or keep customers.** An automatic thank-you is fine. An automatic reply to an unhappy customer is not.
 - **A process that does not work yet.** Automating a messy process gives you a faster mess. Fix the steps first, then automate them.
 - **Jobs that happen a few times a year.** The time saved rarely covers the effort, and nobody remembers how the automation works when it finally runs.
@@ -80,6 +80,8 @@ Some things are better left to people:
 ## A simple way to begin
 
 Pick the one job on your list that is most frequent and most annoying. Write down every step, including who does it, which systems they touch and where things go wrong. Note how long it takes in a normal week.
+
+If your team shares the logins to those systems through a spreadsheet or a group text, sort that out too. Our [password manager set-up](/bitwarden-setup-for-business) guides you as you move them into one place, with each person seeing only what their job needs.
 
 That one page is most of what anyone needs to tell you whether the job is worth automating, and how. Often the first answer is cheaper than people expect: a setting in software you already own, or one connection between two systems.
 

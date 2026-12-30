@@ -30,15 +30,15 @@ function scene(name: string, alt: string) {
  */
 export const HACKED_COPY: WebsitePageCopy = {
   hero: {
-    titleLines: ['Hacked website?'],
-    accentTitle: "Replace it, don't just clean it.",
+    titleLines: ['Hacked website in Perth?'],
+    accentTitle: 'Replace it at a fixed price',
     lead: 'A whole new website for your Perth business, built from your own pages, words and photos. Three packages, each at a fixed price. In an emergency, as fast as 24 hours.',
     trustLine: 'Fixed prices · The site is yours · Perth-based',
   },
   packages: {
     keyword: 'Hacked website replacement',
     title: 'Website replacement packages',
-    lead: 'The same packages and prices as every website we build: half upfront, the rest before launch. A more complex site sits in a higher package.',
+    lead: "The same packages and prices as every website we build. See a preview of your new site before you pay anything, then it's half upfront for the full build, the rest before launch. A more complex site sits in a higher package.",
   },
   nudge: 'Not sure which package your hacked site needs?',
   introduction: {

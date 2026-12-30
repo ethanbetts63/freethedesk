@@ -136,7 +136,10 @@ function norandaFaqs(prices: ServicePrices): FaqItem[] {
       question: 'I already have a website. Can you rebuild it?',
       answer:
         'Yes, and what already works is kept. Your words and photos move across, every old address is redirected to the page that replaces it, and the titles that already rank stay as they are. If the site is on WordPress, our WordPress redesign page covers the move in detail.',
-      links: [{ phrase: 'WordPress redesign page', href: '/wordpress-web-design-perth' }],
+      links: [
+        { phrase: 'every old address is redirected', href: '/website-migration-seo-perth' },
+        { phrase: 'WordPress redesign page', href: '/wordpress-web-design-perth' },
+      ],
     },
     HOW_IT_WORKS_FAQ,
     OWNERSHIP_FAQ,

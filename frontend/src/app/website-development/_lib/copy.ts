@@ -2,7 +2,14 @@ import { SCOOTER_SHOP_GROWTH } from '@/lib/caseStudies';
 import type { ServicePrices } from '@/lib/servicePricing';
 import type { FaqItem } from '@/types/FaqItem';
 
-import { BUILT_SITE_LINK, costFaq, HOW_IT_WORKS_FAQ, OWNERSHIP_FAQ, supportFaq } from './packages';
+import {
+  BUILT_SITE_LINK,
+  costFaq,
+  HOW_IT_WORKS_FAQ,
+  OWNERSHIP_FAQ,
+  PAYMENT_ORDER,
+  supportFaq,
+} from './packages';
 import type { WebsitePageCopy } from './pageCopy';
 import { TOPIC_SCENES } from './scenes';
 
@@ -13,7 +20,7 @@ import { TOPIC_SCENES } from './scenes';
  */
 export const WEBSITE_COPY: WebsitePageCopy = {
   hero: {
-    titleLines: ['Website design Perth:'],
+    titleLines: ['Custom website design Perth:'],
     accentTitle: 'fixed-price packages',
     lead: 'Custom web design and development for Perth businesses. Three packages, each at a fixed price.',
     trustLine: 'Fixed prices · The site is yours · Perth-based',
@@ -27,7 +34,7 @@ export const WEBSITE_COPY: WebsitePageCopy = {
   packages: {
     keyword: 'Web design',
     title: 'Website design packages',
-    lead: 'Fixed prices: half upfront, the rest before launch. Online shops and bookings are add-ons.',
+    lead: `Already have a website? ${PAYMENT_ORDER} Online shops and bookings are add-ons.`,
   },
   nudge: 'Not sure which package you need?',
   introduction: {

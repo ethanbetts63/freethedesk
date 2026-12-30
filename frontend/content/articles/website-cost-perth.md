@@ -1,12 +1,12 @@
 ---
 published: 2026-11-04
-updated: 2026-12-15
+updated: 2026-12-30
 title: Website Cost in Perth: Prices by Type of Site
 description: What a website costs a Perth business, from DIY builders to custom web applications, with the ranges Perth studios publish and what keeps costing after launch.
 takeaways:
   - Perth studios publish prices from a few hundred dollars to well over $20,000; most professionally built small business sites land between $2,000 and $10,000.
   - Then budget for running costs, which studios put at about $100 to $500 a year for hosting and $100 to $500 a month for maintenance.
-  - freethedesk builds custom-coded sites in three packages at fixed prices, $899, $1,499 and $2,299, half upfront and half before launch, then $35 a month for hosting and security updates.
+  - freethedesk builds custom-coded sites in three packages at fixed prices, $899, $1,499 and $2,299. If you have a site already, you see a preview of it updated before you pay anything. Then it's half upfront, half before launch and $35 a month for hosting and security updates.
 ---
 
 # How much does a website cost in Perth?
@@ -31,7 +31,7 @@ The ranges overlap because the labels do. One studio's "starter site" is another
 
 ### What our websites cost
 
-freethedesk builds custom-coded websites in three packages, at fixed prices published on our [website development page](/website-development). Every package includes a round of changes before launch, and is paid half upfront and the rest before launch.
+freethedesk builds custom-coded websites in three packages, at fixed prices published on our [website development page](/website-development). Every package includes a round of changes before launch. If you already have a website, you see a preview of your updated site before you pay anything. You then pay half upfront for the full build and the rest before launch.
 
 | Package  | Price  | What it includes                                                                                                                                                          |
 | -------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

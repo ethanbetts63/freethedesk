@@ -1,6 +1,6 @@
 ---
 published: 2026-10-14
-updated: 2026-12-15
+updated: 2026-12-30
 title: WordPress Website Cost in Perth: What You Pay
 description: What a WordPress site costs a Perth small business over time: hosting, plugins and upkeep, and when a custom-coded site is the better buy.
 takeaways:
@@ -53,7 +53,7 @@ This is where WordPress budgets go wrong. A typical small business WordPress sit
 
 A WordPress site is WordPress itself plus a theme plus every plugin, each written by a different team and each releasing its own updates. Those updates fix bugs and close security holes, so they need to be applied. Sometimes an update conflicts with another plugin or the theme, and something on the site stops working.
 
-Most published WordPress security problems are found in plugins rather than in WordPress itself. [Patchstack's 2026 report](https://patchstack.com/whitepaper/state-of-wordpress-security-in-2026/) put 91% of the new vulnerabilities it recorded in 2025 in plugins, 9% in themes and just six in WordPress core. The site that tends to get into trouble is the one built and then left alone for a couple of years: an old plugin, an abandoned theme, or a contact form that quietly stopped sending enquiries.
+Most published WordPress security problems are found in plugins rather than in WordPress itself. [Patchstack's 2026 report](https://patchstack.com/whitepaper/state-of-wordpress-security-in-2026/) put 91% of the new vulnerabilities it recorded in 2025 in plugins, 9% in themes and just six in WordPress core. The site that tends to get into trouble is the one built and then left alone for a couple of years: an old plugin, an abandoned theme, or a contact form that quietly stopped sending enquiries. If yours has already been hacked, our page on [replacing a hacked website](/hacked-website-perth) covers what to do first, and when cleaning the old site is the better choice.
 
 So someone has to keep it current. That can be you, if you are comfortable logging in each month, applying updates, checking the site still works and keeping backups. Or it can be a developer or agency, who will usually sell it as a monthly care or maintenance plan. If you are offered one, ask what it actually covers. Applying updates is not the same as testing the site afterwards, and neither is the same as fixing what breaks.
 
@@ -94,4 +94,4 @@ A good developer, WordPress or otherwise, will be glad you asked.
 
 ## Where freethedesk fits
 
-We build custom-coded websites for Perth businesses, in three packages at fixed prices published on the page: $899, $1,499 and $2,299, half upfront and the rest before launch, with a round of changes before it goes live. After launch, hosting and security updates are $35 a month, with no lock-in contract, and the site and domain stay in your name. If WordPress suits you better, we will say so, and our [SEO audits](/seo) work on WordPress sites as well as ours. You can see what a custom build includes on our [website development page](/website-development), and how a move off WordPress keeps your Google rankings on our [website redesign page](/wordpress-web-design-perth).
+We build custom-coded websites for Perth businesses, in three packages at fixed prices published on the page: $899, $1,499 and $2,299, each with a round of changes before it goes live. If you already have a website, you see a preview of your updated site before you pay anything. You then pay half upfront for the full build and the rest before launch. After launch, hosting and security updates are $35 a month, with no lock-in contract, and the site and domain stay in your name. If WordPress suits you better, we will say so, and our [SEO audits](/seo) work on WordPress sites as well as ours. You can see what a custom build includes on our [website development page](/website-development), and how a move off WordPress keeps your Google rankings on our [website redesign page](/wordpress-web-design-perth).

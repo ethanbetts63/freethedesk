@@ -58,6 +58,13 @@ export const AUTOMATION_FAQS: FaqItem[] = [
   },
 
   {
+    question: 'Our team shares logins in a spreadsheet. Can you fix that too?',
+    answer:
+      'Yes, as a separate job. With our password manager set-up, we set up Bitwarden with you over video call and guide you as you move your logins in, so each person sees only what their job needs.',
+    links: [{ phrase: 'password manager set-up', href: '/bitwarden-setup-for-business' }],
+  },
+
+  {
     question: 'How do we get started?',
     answer:
       "Describe the process in plain English—we'll help you work out whether it's worth automating before any development begins.",

@@ -51,6 +51,12 @@ export const SEO_COPY: SeoPageCopy = {
 function seoFaqs(prices: SeoAuditPrices): FaqItem[] {
   return [
     {
+      question: 'How much does an SEO audit cost?',
+      answer: `${prices.essentials}, ${prices.plus} or ${prices.complete}, paid once. The price depends on what we read: your site and searches; your Business Profile, reviews and visitors too; or all of that, your Google Ads and an audit for legal concerns. Our guide to what SEO costs in Perth sets the audits beside the monthly retainers and paid clicks Perth firms publish prices for.`,
+      links: [{ phrase: 'what SEO costs in Perth', href: '/seo-cost-perth' }],
+    },
+
+    {
       question: 'Is there a money-back guarantee?',
       answer:
         "Yes. Make at least three of the report's ranking recommendations within 30 days and tell us the date they went live. We then compare your Google clicks, as your own Search Console counts them, for the next 90 days with the same 90 days a year earlier. If they aren't higher, ask and we refund the full price. It covers every audit; the SEO audit terms set it out in full.",
@@ -68,12 +74,6 @@ function seoFaqs(prices: SeoAuditPrices): FaqItem[] {
       answer:
         "A free audit is usually a tool's scan: a score, a list of warnings and a sales call. It can't tell you which searches you're losing or what a fix is worth, because it never reads your Search Console. Ours does, and every recommendation comes ranked by value. Read the sample report and judge for yourself.",
       links: [{ phrase: 'sample report', href: '/seo/sample-report' }],
-    },
-
-    {
-      question: 'How much does SEO cost in Perth?',
-      answer: `An Essentials audit is ${prices.essentials}, Plus is ${prices.plus} and Complete is ${prices.complete}, each paid once with no subscription. It's a fraction of a typical agency retainer. Our guide to what SEO costs in Perth sets the audits beside the monthly retainers and paid clicks Perth firms publish prices for.`,
-      links: [{ phrase: 'what SEO costs in Perth', href: '/seo-cost-perth' }],
     },
 
     {
@@ -97,8 +97,11 @@ function seoFaqs(prices: SeoAuditPrices): FaqItem[] {
     {
       question: 'Is SEO still worth it now AI answers questions?',
       answer:
-        'Yes. AI answers are built from the same pages search ranks, and they cite the sites that are clear, fast and easy to read. Every audit checks whether AI crawlers can read your site and whether AI answers mention you. Our guide to showing up in AI search has the checklist.',
-      links: [{ phrase: 'showing up in AI search', href: '/how-to-show-up-in-ai-search' }],
+        'Yes. AI answers are built from the same pages search ranks, and they cite the sites that are clear, fast and easy to read. Every audit checks whether AI crawlers can read your site and whether AI answers mention you. Our guide to showing up in AI search has the checklist, and our page on AI SEO for Perth businesses sets out what those tools need from your site.',
+      links: [
+        { phrase: 'showing up in AI search', href: '/how-to-show-up-in-ai-search' },
+        { phrase: 'AI SEO for Perth businesses', href: '/ai-seo-perth' },
+      ],
     },
 
     {
@@ -108,11 +111,12 @@ function seoFaqs(prices: SeoAuditPrices): FaqItem[] {
     },
 
     {
-      question: 'Can you optimise my Google Business Profile for me?',
-      answer: `Yes, as a separate job. The Plus audit reads your Business Profile and says what to change; Google Business Profile optimisation is the change itself, made in your profile by us for ${prices.gbp}, paid once: categories, services and prices, photos, posts, review replies and links that agree with your site.`,
+      question: 'Can you help with my Google Business Profile?',
+      answer:
+        'Yes. Our free Google Business Profile report checks your profile as your customers see it and lists what to change, the most important first: a more specific main category, a service for each job you do, hours that match your website or photos of your work. Each fix comes with why it matters and its source. The Plus audit reads your Business Profile as well.',
       links: [
         {
-          phrase: 'Google Business Profile optimisation',
+          phrase: 'free Google Business Profile report',
           href: '/google-business-profile-optimisation',
         },
       ],

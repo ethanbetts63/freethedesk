@@ -93,7 +93,7 @@ export default async function AiSeoPage() {
       <Hero
         path={PATH}
         titleLines={['AI SEO Perth:']}
-        accentTitle="get named in AI answers"
+        accentTitle="AI search optimisation that gets you named"
         lead="AI SEO for Perth businesses: what ChatGPT, Google's AI Overviews, Copilot and Perplexity need to find your site, read it and name you, checked against your own search data and ranked by what each fix is worth."
         primaryHref="#signup"
         primaryLabel={`Audits from ${fromPrice}`}

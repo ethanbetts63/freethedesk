@@ -21,6 +21,14 @@ export const PACKAGES_NOTE = `${AFTER_LAUNCH} The site and domain stay in your n
 export const TAX_NOTE =
   'A website for your business is generally tax deductible, and many small businesses can claim the full cost in the year it goes live. Check with your accountant.';
 
+/**
+ * When a customer pays (owner, 2026-12-30): a preview of their updated site first, before anything is
+ * paid, then half for the full build and the rest before launch. The preview is of a site to update,
+ * so a page that also sells to a business with none asks "Already have a website?" first.
+ */
+export const PAYMENT_ORDER =
+  'See a preview of your updated site before you pay anything. Every package is a fixed price: half upfront for the full build, the rest before launch.';
+
 /** The three packages, by what the site does rather than how many pages it has (owner, 2026-11-21). */
 export const WEBSITE_PLANS: Plan<WebsitePackageCode>[] = [
   {
@@ -78,7 +86,7 @@ export const BUILT_SITE_LINK = {
 export const HOW_IT_WORKS_FAQ: FaqItem = {
   question: 'How does it work, and when do I pay?',
   answer:
-    'It starts with a short call about what you do, where you work and the jobs you want more of. You pay half upfront, we build the site, and you review it on a private link, with one round of changes included. You pay the rest before it goes live on your own domain.',
+    'It starts with a short call about what you do, where you work and the jobs you want more of. If you already have a website, we show you a preview of your updated site before you pay anything. If you go ahead, you pay half upfront for the full build and review the finished site on a private link, with one round of changes included. You pay the rest before it goes live on your own domain.',
 };
 
 /** What a website costs, asked the way the page's own place is searched. */
