@@ -81,7 +81,7 @@ function SectionLink({ link }: { link: WebsiteSectionCopy['link'] }) {
 /**
  * A website page (owner, 2026-11-21): three packages sold by what the site does rather than by
  * its page count, each card leading to a call rather than a checkout. Below the packages it is
- * /seo's page, section for section: the nudge, the centred introduction, three numbered sections,
+ * /seo's page, section for section: the nudge, the centred introduction, the numbered sections,
  * the case study, the questions and the call-back form. The website page, the suburb pages, the
  * WordPress page and the tradie page are this with different words.
  */

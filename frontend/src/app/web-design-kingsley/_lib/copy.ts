@@ -6,6 +6,7 @@ import {
   supportFaq,
 } from '@/app/website-development/_lib/packages';
 import type { WebsitePageCopy } from '@/app/website-development/_lib/pageCopy';
+import { TOPIC_SCENES } from '@/app/website-development/_lib/scenes';
 import { SCOOTER_SHOP_GROWTH } from '@/lib/caseStudies';
 import type { ServicePrices } from '@/lib/servicePricing';
 import type { FaqItem } from '@/types/FaqItem';
@@ -23,18 +24,20 @@ import type { FaqItem } from '@/types/FaqItem';
  *
  * Only facts we can stand behind: we are in Dianella, not Kingsley, and no client of ours is there.
  * The case study is the dealership's and says so, and the page gives no build time.
+ *
+ * Its four sections follow the website page's topics, in their own words (owner, 2026-12-30).
  */
 export const KINGSLEY_COPY: WebsitePageCopy = {
   hero: {
     titleLines: ['Web design Kingsley:'],
     accentTitle: 'websites that win local work',
-    lead: 'Custom web design for Kingsley businesses, from the shops at Kingsley Village to the trades and services run from home between the freeway and Wanneroo Road. Three packages, each at a fixed price.',
+    lead: 'Custom web design for Kingsley businesses, from the shops at Kingsley Village to the trades and services run from home between the freeway and Wanneroo Road. There are three packages, and the price of each is fixed.',
     trustLine: 'Fixed prices · The site is yours · Based in Dianella',
   },
   packages: {
     keyword: 'Web design Kingsley',
     title: 'Kingsley website design packages',
-    lead: 'Fixed prices: half upfront, the rest before launch. Online shops and bookings are add-ons.',
+    lead: 'If you have a website now, you see a preview of it updated before you pay. Then it is half upfront for the full build and half before launch. Prices are fixed, and bookings and online shops are add-ons.',
   },
   nudge: 'Not sure which package suits your business?',
   introduction: {
@@ -45,36 +48,46 @@ export const KINGSLEY_COPY: WebsitePageCopy = {
   },
   sections: [
     {
-      id: 'found',
+      id: 'seo',
       label: 'Local SEO Kingsley',
       title: 'Found beyond Kingsley:',
       accentTitle: 'a page for each suburb you serve',
       description:
-        'Your customers are in Woodvale, Greenwood, Padbury and Duncraig as well as Kingsley, and many of them search by the name of their own suburb. So every service gets its own page, titled the way people search for it, and Growth adds up to five suburb pages: Kingsley and the four suburbs you most want work from. Structured data tells Google what you do and where you do it.',
-      picture: '/images/guides/small-business-seo-perth.webp',
+        'Your customers are in Woodvale, Greenwood, Padbury and Duncraig too, and many type their own suburb into Google. Each service gets its own page, and Growth adds up to five suburb pages for the places you most want work from. Structured data tells Google which suburbs you cover.',
+      picture: TOPIC_SCENES.seo,
       link: { label: 'The four SEO basics, explained', href: '/small-business-seo-perth' },
     },
     {
-      id: 'map',
-      label: 'Google Business Profile',
-      title: 'On the map:',
+      id: 'speed',
+      label: 'Website speed',
+      title: 'Quick on a phone:',
+      accentTitle: 'no waiting on a page builder',
+      description:
+        "Someone with a burst pipe will not wait long for a plumber's website. Yours is written in custom code, with no page builder or plugins for the phone to download first, so your name and number come up quickly.",
+      picture: TOPIC_SCENES.speed,
+      link: BUILT_SITE_LINK,
+    },
+    {
+      id: 'development',
+      label: 'Website development',
+      title: 'Built around how you work:',
       accentTitle: 'with or without a shopfront',
       description:
-        'If you run the business from home or from a ute, there is no shopfront to pin on the map. Google lets a business that travels to its customers hide its street address and list the suburbs it serves instead. On Growth we set your Business Profile up that way, with a review link and QR cards, and the website names the same suburbs, so the two agree.',
-      picture: '/images/pages/google-business-profile-optimisation.webp',
+        'If you work from home or from a ute, the site names the suburbs you cover and leaves your street address off. On Growth we set your Google Business Profile up to match. Before launch, every service, suburb and phone number is checked against what you gave us.',
+      picture: TOPIC_SCENES.development,
       link: {
         label: 'What profile optimisation covers',
         href: '/google-business-profile-optimisation',
       },
     },
     {
-      id: 'phone',
-      label: 'Mobile web design',
-      title: 'Built for the phone:',
-      accentTitle: 'one tap to call you',
+      id: 'design',
+      label: 'Website design',
+      title: 'Designed to get the call:',
+      accentTitle: 'one tap to ring you',
       description:
-        'People look for local help on a phone, wherever they happen to be. We design every page for that screen first and write it in custom code, with no plugins or page builder to slow it down. Tap-to-call and an enquiry form are on every page, next to your reviews and photos of your work.',
-      picture: '/images/redesign/why-not-wordpress.webp',
+        'A customer choosing between two local businesses wants to know what others say, what your work looks like and whether you come out to them. Each page shows them, laid out for a phone first, with a tap-to-call button and an enquiry form for anyone looking after hours.',
+      picture: TOPIC_SCENES.design,
       link: BUILT_SITE_LINK,
     },
   ],
@@ -116,7 +129,7 @@ function kingsleyFaqs(prices: ServicePrices): FaqItem[] {
     {
       question: 'I run my business from home in Kingsley. Do I have to show my address?',
       answer:
-        'No. Google lets a business that travels to its customers hide its street address on its Business Profile and list the suburbs it serves instead. The website can name Kingsley and those suburbs without giving your home address. Setting the profile up this way is part of Growth, and Business Profile optimisation can also be bought on its own.',
+        'No. Google lets a business that travels to its customers hide its street address on its Business Profile and list the suburbs it serves instead. The website can name Kingsley and those suburbs without giving your home address. Setting the profile up this way is part of Growth, along with a review link and QR cards, and Business Profile optimisation can also be bought on its own.',
       links: [
         { phrase: 'Business Profile optimisation', href: '/google-business-profile-optimisation' },
       ],

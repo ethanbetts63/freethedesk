@@ -6,6 +6,7 @@ import {
   supportFaq,
 } from '@/app/website-development/_lib/packages';
 import type { WebsitePageCopy } from '@/app/website-development/_lib/pageCopy';
+import { TOPIC_SCENES } from '@/app/website-development/_lib/scenes';
 import { SCOOTER_SHOP_GROWTH } from '@/lib/caseStudies';
 import type { ServicePrices } from '@/lib/servicePricing';
 import type { FaqItem } from '@/types/FaqItem';
@@ -23,18 +24,20 @@ import type { FaqItem } from '@/types/FaqItem';
  *
  * Only facts we can stand behind: we are in Dianella, which borders Mirrabooka to the south, and
  * no client of ours is in Mirrabooka. The case study is the dealership's and says so.
+ *
+ * Its four sections follow the website page's topics, in their own words (owner, 2026-12-30).
  */
 export const MIRRABOOKA_COPY: WebsitePageCopy = {
   hero: {
     titleLines: ['Web design Mirrabooka:'],
     accentTitle: 'websites built to be found nearby',
-    lead: 'Custom web design for Mirrabooka businesses, by a team based in Dianella, the next suburb south. Three packages, each at a fixed price.',
+    lead: 'Custom web design for Mirrabooka businesses, by a team based in Dianella, the next suburb south. Three packages, three fixed prices.',
     trustLine: 'Fixed prices · The site is yours · Based next door in Dianella',
   },
   packages: {
     keyword: 'Web design Mirrabooka',
     title: 'Mirrabooka website design packages',
-    lead: 'Fixed prices: half upfront, the rest before launch. Online shops and bookings are add-ons.',
+    lead: 'Have a site already? We show you a preview of the updated one before you pay. The full build is then half upfront and the rest before it goes live, at a fixed price. An online shop or bookings can be added.',
   },
   nudge: 'Not sure which package fits your business?',
   introduction: {
@@ -45,37 +48,47 @@ export const MIRRABOOKA_COPY: WebsitePageCopy = {
   },
   sections: [
     {
-      id: 'nearby',
+      id: 'seo',
       label: 'Local SEO Mirrabooka',
       title: 'Found by people nearby:',
       accentTitle: 'on the map and in search',
       description:
-        'Someone searching "dentist near me" from The Square car park is minutes from your door. Whether they see you depends on what Google knows about your business: what you do, where you are and what your customers say about you. Every package gives each service its own page, with structured data that states your address and service area. Growth adds your Google Business Profile optimised, which is where the map results come from.',
-      picture: '/images/pages/google-business-profile-optimisation.webp',
+        'Someone searching "dentist near me" from The Square car park is minutes from your door. To show you, Google has to know what you do and where you are, so each service gets its own page and your address goes into the structured data. Growth adds your Google Business Profile optimised, which is where map results come from.',
+      picture: TOPIC_SCENES.seo,
       link: {
         label: 'Why a business does not show up on Google',
         href: '/business-not-showing-up-on-google',
       },
     },
     {
-      id: 'phone',
-      label: 'Mobile web design',
-      title: 'Made for a phone:',
-      accentTitle: 'fast on mobile data',
+      id: 'speed',
+      label: 'Website speed',
+      title: 'Fast on mobile data:',
+      accentTitle: 'for people already on their way',
       description:
-        'Those searches are made on a phone, often on mobile data and with a minute to spare. Custom code loads only what each page needs, with no plugins or page builder underneath, so your page is open before they try the next result. What they came for comes first: what you do, where you are, when you are open and a button that rings you.',
-      picture: '/images/redesign/why-not-wordpress.webp',
+        'Picture a customer on a bus into Mirrabooka, looking for lunch, a haircut or a chemist with a minute to spare. Custom code sends their phone only what the page needs, with nothing extra from a theme or a plugin, so there is less to wait for.',
+      picture: TOPIC_SCENES.speed,
       link: BUILT_SITE_LINK,
     },
     {
-      id: 'suburbs',
-      label: 'Suburb pages',
-      title: 'Beyond Mirrabooka:',
-      accentTitle: 'found in the suburbs you serve',
+      id: 'development',
+      label: 'Website development',
+      title: 'Developed for your kind of business:',
+      accentTitle: 'from The Square to Malaga',
       description:
-        'If you travel to your customers, Mirrabooka is only one of the names they search by. Growth adds up to five suburb pages, so a cleaner or an electrician based here can also be found in Balga, Nollamara, Westminster and Dianella, each on its own page. The same goes for a workshop or a supplier in the Malaga industrial area next door.',
-      picture: '/images/guides/small-business-seo-perth.webp',
+        'A shop needs its hours and what it stocks. A cleaner or an electrician needs the suburbs they cover, and Growth has room for five, such as Balga, Nollamara, Westminster and Dianella. A workshop in the Malaga industrial area needs its trade customers to find it. We build the pages for yours, then test them on phones and desktops.',
+      picture: TOPIC_SCENES.development,
       link: { label: 'The four SEO basics, explained', href: '/small-business-seo-perth' },
+    },
+    {
+      id: 'design',
+      label: 'Website design',
+      title: 'The answers come first:',
+      accentTitle: 'what you do, where, and when you are open',
+      description:
+        'Before they come to you, people want to know if you are open, how to get there and what other customers thought. Those go at the top in plain labels, beside a button that rings you. Photos of your own shop or work follow, so a new customer knows what to expect.',
+      picture: TOPIC_SCENES.design,
+      link: BUILT_SITE_LINK,
     },
   ],
   caseStudy: {
@@ -104,14 +117,14 @@ function mirrabookaFaqs(prices: ServicePrices): FaqItem[] {
   return [
     costFaq('Mirrabooka'),
     {
-      question: 'Do you build websites for businesses in Mirrabooka?',
+      question: 'Are you close to Mirrabooka?',
       answer:
-        'Yes. We are a web design team based in Dianella, the suburb directly south of Mirrabooka, and we build for businesses across Perth. It starts with a phone call about what you do and the customers you want more of.',
+        'Yes, next door. We are a web design team based in Dianella, the suburb directly south, and we build for businesses across Perth. The first step is a phone call about what you do and the customers you want more of.',
     },
     {
-      question: 'Will my business show up when people search in Mirrabooka?',
+      question: 'What decides which businesses show up in a Mirrabooka search?',
       answer:
-        'It is built to. Local results go to the businesses Google knows most about: what they do, where they are and what their customers say. Your site gives each service its own page and states where you are and when you are open, and on Growth your Business Profile is optimised to match, which is where the map results come from. Nobody can promise a position on Google, and we do not.',
+        'Mostly what Google knows about them: what they do, where they are and what their customers say. Your site gives each service its own page and states where you are and when you are open, and on Growth your Business Profile is optimised to match, which is where the map results come from. No web designer controls the order, so we do not promise you a place in it.',
     },
     {
       question: 'I have a shop at The Square. Do I need my own website?',
@@ -120,7 +133,7 @@ function mirrabookaFaqs(prices: ServicePrices): FaqItem[] {
     },
     {
       question: 'My customers are in Balga, Nollamara and Girrawheen too. Can the site cover them?',
-      answer: `Yes. Growth includes up to five suburb pages, one for each place you want work from, and more can be added after launch at ${prices.hourlyRate} an hour, quoted before we start. Each service still gets its own page, so a search for the service and a search for the suburb both have somewhere to land.`,
+      answer: `Yes. Growth includes up to five suburb pages, one for each place you want work from, and extra ones after launch are ${prices.hourlyRate} an hour, with a quote first. Each service still gets its own page, so a search for the service and a search for the suburb both have somewhere to land.`,
     },
     HOW_IT_WORKS_FAQ,
     OWNERSHIP_FAQ,
