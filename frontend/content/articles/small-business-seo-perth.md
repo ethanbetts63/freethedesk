@@ -1,6 +1,6 @@
 ---
 published: 2026-11-22
-updated: 2026-12-06
+updated: 2026-12-30
 title: Small Business SEO in Perth: Four Things to Get Right First
 description: The four SEO basics a Perth small business should check first: page titles, headings, a page for each service and a properly set up Business Profile.
 takeaways:
@@ -66,7 +66,7 @@ Map results come from your Business Profile, and Whitespark's 2026 survey ranks 
 
 **How to check yours.** Search your business name on Google Maps on your phone. Check the category, hours, phone number and photos, then compare them line by line with your website's footer and contact page. Our guide on [why a business isn't showing up on Google](/business-not-showing-up-on-google) covers what to do if the profile is missing altogether.
 
-If you would rather have this done for you, [Google Business Profile optimisation](/google-business-profile-optimisation) is a one-off service we offer on its own.
+To see what to change on yours, our [free Google Business Profile report](/google-business-profile-optimisation) lists each fix, why it matters and its source.
 
 ## Why are these cheapest to fix when the site is built?
 

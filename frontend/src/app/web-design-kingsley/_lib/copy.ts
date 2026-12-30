@@ -117,9 +117,9 @@ function kingsleyFaqs(prices: ServicePrices): FaqItem[] {
     {
       question: 'I run my business from home in Kingsley. Do I have to show my address?',
       answer:
-        'No. Google lets a business that travels to its customers hide its street address on its Business Profile and list the suburbs it serves instead. The website can name Kingsley and those suburbs without giving your home address. Setting the profile up this way is part of Growth, and Business Profile optimisation can also be bought on its own.',
+        'No. Google lets a business that travels to its customers hide its street address on its Business Profile and list the suburbs it serves instead. The website can name Kingsley and those suburbs without giving your home address. Setting the profile up this way is part of Growth, and our free Business Profile report says what to change on a profile you already have.',
       links: [
-        { phrase: 'Business Profile optimisation', href: '/google-business-profile-optimisation' },
+        { phrase: 'free Business Profile report', href: '/google-business-profile-optimisation' },
       ],
     },
     {

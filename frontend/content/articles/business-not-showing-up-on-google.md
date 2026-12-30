@@ -51,7 +51,7 @@ You cannot change distance. A business in Dianella will find it harder to appear
 - **Fill in everything.** Services, service areas, opening hours, photos and a description that says plainly what you do and where.
 - **Ask for reviews.** Steadily, from real customers, and reply to them. Reviews count towards popularity and are what searchers read first.
 
-If you would rather not do this yourself, we offer [Google Business Profile optimisation](/google-business-profile-optimisation): we make these changes in your profile for one fixed price, paid once.
+Not sure which of these your profile needs? Our [free Google Business Profile report](/google-business-profile-optimisation) checks it and lists each fix, why it matters and its source.
 
 ## Google can't tell your website and your profile are the same business
 

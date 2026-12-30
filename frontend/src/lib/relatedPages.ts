@@ -77,7 +77,7 @@ const LINKS = {
   gbp: {
     href: '/google-business-profile-optimisation',
     label: 'Business Profile optimisation',
-    line: 'Your Google Business Profile set up properly, paid once.',
+    line: 'A free report on what to fix in your Google Business Profile.',
     image: '/images/pages/google-business-profile-optimisation.webp',
   },
   sampleReport: {

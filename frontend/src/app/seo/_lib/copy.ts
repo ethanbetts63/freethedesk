@@ -111,11 +111,12 @@ function seoFaqs(prices: SeoAuditPrices): FaqItem[] {
     },
 
     {
-      question: 'Can you optimise my Google Business Profile for me?',
-      answer: `Yes, as a separate job. The Plus audit reads your Business Profile and says what to change; Google Business Profile optimisation is the change itself, made in your profile by us for ${prices.gbp}, paid once: categories, services and prices, photos, posts, review replies and links that agree with your site.`,
+      question: 'Can you help with my Google Business Profile?',
+      answer:
+        'Yes. Our free Google Business Profile report checks your profile as your customers see it and lists what to change, the most important first: a more specific main category, a service for each job you do, hours that match your website or photos of your work. Each fix comes with why it matters and its source. The Plus audit reads your Business Profile as well.',
       links: [
         {
-          phrase: 'Google Business Profile optimisation',
+          phrase: 'free Google Business Profile report',
           href: '/google-business-profile-optimisation',
         },
       ],
