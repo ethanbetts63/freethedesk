@@ -51,6 +51,12 @@ export const SEO_COPY: SeoPageCopy = {
 function seoFaqs(prices: SeoAuditPrices): FaqItem[] {
   return [
     {
+      question: 'How much does an SEO audit cost?',
+      answer: `${prices.essentials}, ${prices.plus} or ${prices.complete}, paid once. The price depends on what we read: your site and searches; your Business Profile, reviews and visitors too; or all of that, your Google Ads and an audit for legal concerns. Our guide to what SEO costs in Perth sets the audits beside the monthly retainers and paid clicks Perth firms publish prices for.`,
+      links: [{ phrase: 'what SEO costs in Perth', href: '/seo-cost-perth' }],
+    },
+
+    {
       question: 'Is there a money-back guarantee?',
       answer:
         "Yes. Make at least three of the report's ranking recommendations within 30 days and tell us the date they went live. We then compare your Google clicks, as your own Search Console counts them, for the next 90 days with the same 90 days a year earlier. If they aren't higher, ask and we refund the full price. It covers every audit; the SEO audit terms set it out in full.",
@@ -68,12 +74,6 @@ function seoFaqs(prices: SeoAuditPrices): FaqItem[] {
       answer:
         "A free audit is usually a tool's scan: a score, a list of warnings and a sales call. It can't tell you which searches you're losing or what a fix is worth, because it never reads your Search Console. Ours does, and every recommendation comes ranked by value. Read the sample report and judge for yourself.",
       links: [{ phrase: 'sample report', href: '/seo/sample-report' }],
-    },
-
-    {
-      question: 'How much does SEO cost in Perth?',
-      answer: `An Essentials audit is ${prices.essentials}, Plus is ${prices.plus} and Complete is ${prices.complete}, each paid once with no subscription. It's a fraction of a typical agency retainer. Our guide to what SEO costs in Perth sets the audits beside the monthly retainers and paid clicks Perth firms publish prices for.`,
-      links: [{ phrase: 'what SEO costs in Perth', href: '/seo-cost-perth' }],
     },
 
     {

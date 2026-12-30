@@ -80,7 +80,7 @@ export function GuideCta({
               value, and measure every change as an experiment.
             </span>
             <CtaButton className="self-start tracking-label-tight" href="/seo" size="compact">
-              Explore SEO audits
+              SEO audits in Perth
             </CtaButton>
           </div>
         }

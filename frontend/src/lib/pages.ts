@@ -40,7 +40,7 @@ export interface StaticPage {
 
 export const STATIC_PAGES = {
   '/': {
-    updated: '2026-12-17',
+    updated: '2026-12-30',
     label: 'Home',
     title: 'Websites, SEO & Business Automation Perth - freethedesk',
     description:
@@ -245,7 +245,7 @@ export const STATIC_PAGES = {
     },
   },
   '/seo': {
-    updated: '2026-11-26',
+    updated: '2026-12-30',
     label: 'SEO',
     title: 'SEO Audit Perth: Technical, Local & AI Search',
     description: `Organic clicks up ${SCOOTER_SHOP_GROWTH.percent}% for a Perth dealer. Each audit is a written SEO report of your site: the searches you're losing and what to fix.`,
@@ -287,7 +287,7 @@ export const STATIC_PAGES = {
       'A free, open-source Claude Code plugin that rebuilds a website in React from its address, with every SEO and UX change backed by a cited study.',
   },
   '/guides': {
-    updated: '2026-11-04',
+    updated: '2026-12-30',
     label: 'Guides',
     title: 'SEO & Website Development Guides for Perth',
     description:
