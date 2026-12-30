@@ -78,6 +78,26 @@ function SectionLink({ link }: { link: WebsiteSectionCopy['link'] }) {
   );
 }
 
+/** The case study's words, with its one phrase linked: light on the dark band, where FAQ links' blue would not read. */
+function CaseStudyBody({ caseStudy }: { caseStudy: WebsitePageCopy['caseStudy'] }) {
+  const { body, link } = caseStudy;
+  const start = link ? body.toLowerCase().indexOf(link.phrase.toLowerCase()) : -1;
+  if (!link || start === -1) return <p>{body}</p>;
+  const end = start + link.phrase.length;
+  return (
+    <p>
+      {body.slice(0, start)}
+      <Link
+        href={link.href}
+        className="text-text-on-dark underline underline-offset-[3px] hover:opacity-70"
+      >
+        {body.slice(start, end)}
+      </Link>
+      {body.slice(end)}
+    </p>
+  );
+}
+
 /**
  * A website page (owner, 2026-11-21): three packages sold by what the site does rather than by
  * its page count, each card leading to a call rather than a checkout. Below the packages it is
@@ -174,7 +194,7 @@ export async function WebsiteLandingPage({
         primaryLabel="Book a call"
         showPrimaryAction={false}
       >
-        <p>{copy.caseStudy.body}</p>
+        <CaseStudyBody caseStudy={copy.caseStudy} />
       </CaseStudyTeaser>
 
       <FloatingPageCta

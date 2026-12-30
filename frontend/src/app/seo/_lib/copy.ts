@@ -97,8 +97,11 @@ function seoFaqs(prices: SeoAuditPrices): FaqItem[] {
     {
       question: 'Is SEO still worth it now AI answers questions?',
       answer:
-        'Yes. AI answers are built from the same pages search ranks, and they cite the sites that are clear, fast and easy to read. Every audit checks whether AI crawlers can read your site and whether AI answers mention you. Our guide to showing up in AI search has the checklist.',
-      links: [{ phrase: 'showing up in AI search', href: '/how-to-show-up-in-ai-search' }],
+        'Yes. AI answers are built from the same pages search ranks, and they cite the sites that are clear, fast and easy to read. Every audit checks whether AI crawlers can read your site and whether AI answers mention you. Our guide to showing up in AI search has the checklist, and our page on AI SEO for Perth businesses sets out what those tools need from your site.',
+      links: [
+        { phrase: 'showing up in AI search', href: '/how-to-show-up-in-ai-search' },
+        { phrase: 'AI SEO for Perth businesses', href: '/ai-seo-perth' },
+      ],
     },
 
     {

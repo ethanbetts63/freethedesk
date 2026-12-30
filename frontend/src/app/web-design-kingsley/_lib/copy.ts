@@ -88,6 +88,7 @@ export const KINGSLEY_COPY: WebsitePageCopy = {
       'Structured data',
       'Measured in Search Console',
     ],
+    link: { phrase: 'every old address redirected', href: '/website-migration-seo-perth' },
   },
   faq: {
     label: 'Kingsley web design questions',

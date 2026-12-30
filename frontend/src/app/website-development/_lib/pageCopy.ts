@@ -38,7 +38,14 @@ export interface WebsitePageCopy {
   introduction: { eyebrow: string; title: string; accentTitle: string; body: string };
   /** Three on most website pages; four on /website-development, with speed its own (owner, 2026-12-17). */
   sections: readonly WebsiteSectionCopy[];
-  caseStudy: { label: string; title: string; body: string; points: readonly string[] };
+  caseStudy: {
+    label: string;
+    title: string;
+    body: string;
+    points: readonly string[];
+    /** One phrase of the body to link, as an FAQ answer links one; dropped if the phrase is edited out. */
+    link?: { phrase: string; href: string };
+  };
   /** Built per request so the answers quote the prices the admin has set. */
   faq: { label: string; title: string; items: (prices: ServicePrices) => FaqItem[] };
   call: { title: string; picture: string };
