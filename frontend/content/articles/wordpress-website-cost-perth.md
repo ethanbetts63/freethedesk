@@ -1,6 +1,6 @@
 ---
 published: 2026-10-14
-updated: 2026-12-15
+updated: 2026-12-30
 title: WordPress Website Cost in Perth: What You Pay
 description: What a WordPress site costs a Perth small business over time: hosting, plugins and upkeep, and when a custom-coded site is the better buy.
 takeaways:
@@ -94,4 +94,4 @@ A good developer, WordPress or otherwise, will be glad you asked.
 
 ## Where freethedesk fits
 
-We build custom-coded websites for Perth businesses, in three packages at fixed prices published on the page: $899, $1,499 and $2,299, half upfront and the rest before launch, with a round of changes before it goes live. After launch, hosting and security updates are $35 a month, with no lock-in contract, and the site and domain stay in your name. If WordPress suits you better, we will say so, and our [SEO audits](/seo) work on WordPress sites as well as ours. You can see what a custom build includes on our [website development page](/website-development), and how a move off WordPress keeps your Google rankings on our [website redesign page](/wordpress-web-design-perth).
+We build custom-coded websites for Perth businesses, in three packages at fixed prices published on the page: $899, $1,499 and $2,299, each with a round of changes before it goes live. If you already have a website, you see a preview of your updated site before you pay anything. You then pay half upfront for the full build and the rest before launch. After launch, hosting and security updates are $35 a month, with no lock-in contract, and the site and domain stay in your name. If WordPress suits you better, we will say so, and our [SEO audits](/seo) work on WordPress sites as well as ours. You can see what a custom build includes on our [website development page](/website-development), and how a move off WordPress keeps your Google rankings on our [website redesign page](/wordpress-web-design-perth).

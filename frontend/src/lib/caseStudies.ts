@@ -26,16 +26,17 @@ export const SCOOTER_SHOP_GROWTH = {
 /**
  * Bloomprint's organic growth, quoted where its case study stands in for Scooter Shop's.
  *
- * Source: Search Console, https://www.bloomprint.com.au/, the stored daily series read 2026-11-16
- * (it starts 2 August 2026). Organic clicks in the 31 days to 15 November 2026 against the 30
- * days before. The site is new and its counts are small, so only the percentage is published
- * (owner, 2026-11-16); the counts stay out of the repo, as Scooter Shop's do.
+ * The figure is the owner's (2026-12-30): the case study's own 68% in three months, on every page,
+ * in place of +150% in a month (31 days to 15 November 2026 against the 30 days before). The case
+ * study has said it since 8 September 2026. Its exact dates were never recorded, and on 2026-11-16
+ * it couldn't be reproduced from the stored Search Console series, which starts 2 August 2026, so
+ * there is no `period` here. Only the percentage is published; the counts stay out of the repo, as
+ * Scooter Shop's do.
  *
- * Re-read Search Console before changing it.
+ * Re-read Search Console before changing it, and record the dates with the new figure.
  */
 export const BLOOMPRINT_GROWTH = {
-  percent: 150,
-  stat: '+150%',
-  period: 'mid-October to mid-November 2026',
-  span: 'a month',
+  percent: 68,
+  stat: '+68%',
+  span: 'three months',
 } as const;

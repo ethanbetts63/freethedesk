@@ -2,6 +2,7 @@ import {
   AFTER_LAUNCH,
   BUILT_SITE_LINK,
   HOW_IT_WORKS_FAQ,
+  PAYMENT_ORDER,
   WEBSITE_PLANS,
 } from '@/app/website-development/_lib/packages';
 import type { WebsitePageCopy } from '@/app/website-development/_lib/pageCopy';
@@ -29,7 +30,7 @@ export const TRADIE_COPY: WebsitePageCopy = {
   packages: {
     keyword: 'Tradie web design',
     title: 'Tradie website design packages',
-    lead: 'Fixed prices: half upfront, the rest before launch. Online booking and Google Ads are add-ons.',
+    lead: `Already have a website? ${PAYMENT_ORDER} Online booking and Google Ads are add-ons.`,
   },
   nudge: 'Not sure which package suits your trade?',
   introduction: {
@@ -97,7 +98,7 @@ function tradieFaqs(prices: ServicePrices): FaqItem[] {
   return [
     {
       question: 'How much does a tradie website cost in Perth?',
-      answer: `Our tradie web design prices are fixed: Basic is ${basic.price}, Growth ${growth.price} and Complete ${complete.price}, paid half upfront and half before launch, each with a round of changes before it goes live. ${AFTER_LAUNCH} Add-ons such as online booking are quoted on a call before any work starts. Our guide to what a website costs in Perth sets these prices beside the ranges other Perth studios publish.`,
+      answer: `Our tradie web design prices are fixed: Basic is ${basic.price}, Growth ${growth.price} and Complete ${complete.price}, each with a round of changes before it goes live. If you already have a website, you see a preview of your updated site before you pay anything. Then it's half upfront for the full build and half before launch. ${AFTER_LAUNCH} Add-ons such as online booking are quoted on a call before any work starts. Our guide to what a website costs in Perth sets these prices beside the ranges other Perth studios publish.`,
       links: [{ phrase: 'what a website costs in Perth', href: '/website-cost-perth' }],
     },
     {

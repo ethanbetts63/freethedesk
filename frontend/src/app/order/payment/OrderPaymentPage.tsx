@@ -30,7 +30,7 @@ function nextSteps(order: PackageOrderStatus): string[] {
   const balance = Number(order.price) - due;
   if (balance > 0)
     return [
-      'Pay half securely through Stripe.',
+      'Pay half of the full build securely through Stripe.',
       'We get in touch to plan your site.',
       `The other half, ${money(balance)}, is invoiced before launch.`,
     ];

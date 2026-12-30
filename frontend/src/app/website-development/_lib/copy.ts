@@ -3,7 +3,14 @@ import { SCOOTER_SHOP_GROWTH } from '@/lib/caseStudies';
 import type { ServicePrices } from '@/lib/servicePricing';
 import type { FaqItem } from '@/types/FaqItem';
 
-import { BUILT_SITE_LINK, costFaq, HOW_IT_WORKS_FAQ, OWNERSHIP_FAQ, supportFaq } from './packages';
+import {
+  BUILT_SITE_LINK,
+  costFaq,
+  HOW_IT_WORKS_FAQ,
+  OWNERSHIP_FAQ,
+  PAYMENT_ORDER,
+  supportFaq,
+} from './packages';
 import type { WebsitePageCopy } from './pageCopy';
 
 /**
@@ -40,7 +47,7 @@ export const WEBSITE_COPY: WebsitePageCopy = {
   packages: {
     keyword: 'Web design',
     title: 'Website design packages',
-    lead: 'Fixed prices: half upfront, the rest before launch. Online shops and bookings are add-ons.',
+    lead: `Already have a website? ${PAYMENT_ORDER} Online shops and bookings are add-ons.`,
   },
   nudge: 'Not sure which package you need?',
   introduction: {

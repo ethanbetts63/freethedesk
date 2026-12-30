@@ -81,7 +81,7 @@ export const STATIC_PAGES = {
     },
   },
   '/web-design-subiaco': {
-    updated: '2026-12-23',
+    updated: '2026-12-30',
     label: 'Web design Subiaco',
     title: 'Web Design & Development Subiaco',
     description:
@@ -95,7 +95,7 @@ export const STATIC_PAGES = {
   // Four northern suburbs whose searches had the fewest pages aimed at them (owner, 2026-12-06).
   // Each page is written for its suburb; why is at the top of the Kingsley page's copy.
   '/web-design-kingsley': {
-    updated: '2026-12-23',
+    updated: '2026-12-30',
     label: 'Web design Kingsley',
     title: 'Web Design Kingsley: Fixed-Price Websites',
     description:
@@ -107,7 +107,7 @@ export const STATIC_PAGES = {
     },
   },
   '/web-design-mirrabooka': {
-    updated: '2026-12-23',
+    updated: '2026-12-30',
     label: 'Web design Mirrabooka',
     title: 'Web Design Mirrabooka: Fixed-Price Websites',
     description:
@@ -119,7 +119,7 @@ export const STATIC_PAGES = {
     },
   },
   '/web-design-inglewood': {
-    updated: '2026-12-23',
+    updated: '2026-12-30',
     label: 'Web design Inglewood',
     title: 'Web Design Inglewood: Fixed-Price Websites',
     description:
@@ -131,7 +131,7 @@ export const STATIC_PAGES = {
     },
   },
   '/web-design-noranda': {
-    updated: '2026-12-23',
+    updated: '2026-12-30',
     label: 'Web design Noranda',
     title: 'Web Design Noranda: Fixed-Price Websites',
     description:
@@ -143,7 +143,7 @@ export const STATIC_PAGES = {
     },
   },
   '/wordpress-web-design-perth': {
-    updated: '2026-12-23',
+    updated: '2026-12-30',
     label: 'WordPress website redesign',
     title: 'WordPress Website Redesign Perth: Load Faster, Rank Higher',
     description:
@@ -168,7 +168,7 @@ export const STATIC_PAGES = {
     },
   },
   '/tradie-web-design-perth': {
-    updated: '2026-12-23',
+    updated: '2026-12-30',
     label: 'Tradie web design',
     title: 'Tradie Web Design Perth: Fixed-Price Tradie Websites',
     description:

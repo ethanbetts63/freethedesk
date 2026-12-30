@@ -38,7 +38,7 @@ export const HACKED_COPY: WebsitePageCopy = {
   packages: {
     keyword: 'Hacked website replacement',
     title: 'Website replacement packages',
-    lead: 'The same packages and prices as every website we build: half upfront, the rest before launch. A more complex site sits in a higher package.',
+    lead: "The same packages and prices as every website we build. See a preview of your new site before you pay anything, then it's half upfront for the full build, the rest before launch. A more complex site sits in a higher package.",
   },
   nudge: 'Not sure which package your hacked site needs?',
   introduction: {

@@ -5,6 +5,7 @@ import {
   type PortfolioCaseStudyConfig,
 } from '@/app/portfolio/_components/PortfolioCaseStudy';
 import { portfolioFaqs } from '@/app/portfolio/_lib/copy';
+import { BLOOMPRINT_GROWTH } from '@/lib/caseStudies';
 import { metadataFor } from '@/lib/pages';
 import { getSiteSettingsServer, SERVICE_PRICE_FIELDS } from '@/lib/serverApi';
 import { servicePrices } from '@/lib/servicePricing';
@@ -144,9 +145,8 @@ const config = {
       kind: 'growth',
       eyebrow: 'SEO growth',
       title: '3 months.',
-      accentTitle: '68% growth.',
-      description:
-        'Organic clicks grew 68% in three months. City, occasion and guide pages gave a new brand more ways to meet customers already searching for flower delivery.',
+      accentTitle: `${BLOOMPRINT_GROWTH.percent}% growth.`,
+      description: `Organic clicks grew ${BLOOMPRINT_GROWTH.percent}% in ${BLOOMPRINT_GROWTH.span}. City, occasion and guide pages gave a new brand more ways to meet customers already searching for flower delivery.`,
       action: 'enquiry',
     },
   ],
