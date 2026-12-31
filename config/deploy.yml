@@ -1,6 +1,5 @@
-# Kamal: the API on the OVH server (ftd-syd-1), behind Cloudflare Tunnel. Live since 15 Dec 2026 (PythonAnywhere is
-# kept, disabled, as the rollback until it is cancelled). See _docs/deployment.md and
-# redesigns/.notes/backend-hosting-runbook.md (outside this repository).
+# Kamal: the API on the OVH server (ftd-syd-1), behind Cloudflare Tunnel. Live since 15 Dec 2026. See
+# ../freetheplatform/_docs/deployment-standard.md, and _docs/deployment.md for what differs here.
 #
 # Secrets come from Bitwarden Secrets Manager (.kamal/secrets*): run Kamal as `kamal-ftd` (../ftd-infra/bin).
 service: freethedesk

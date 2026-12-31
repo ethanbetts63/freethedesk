@@ -43,7 +43,7 @@ class UpCheckMiddleware:
 
     Not for the public. A request through Cloudflare always carries ``CF-Connecting-IP``, which a visitor cannot
     remove, so such a request falls through to the URLconf and gets its 404. ``/api/health/`` stays the uptime
-    monitor's address. See ``_docs/deployment.md``.
+    monitor's address. See ``../freetheplatform/_docs/deployment-standard.md``.
     """
 
     PATH = "/up"

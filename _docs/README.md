@@ -14,12 +14,12 @@ not override implemented behaviour or shared policy.
 | [affiliate-outreach.md](affiliate-outreach.md)     | Reference/runbook | Podcast affiliate candidates: scrape, hand-written openers, upload (the pitches were retired 2026-12-13) |
 | [affiliate-program.md](affiliate-program.md)       | Reference         | The podcast affiliate program: sign-up, codes, commissions, portal                                       |
 | [analytics-events.md](analytics-events.md)         | Reference         | GA4 events the site sends and which are key events                                                       |
-| [deployment.md](deployment.md)                     | Runbook           | The OVH server (Kamal) and Cloudflare Workers deploys, in order                                          |
-| [invoicing.md](invoicing.md)                       | Reference         | Staff-written invoices, their PDF and the invoice settings                                               |
+| [deployment.md](deployment.md)                     | Reference         | What differs here from the shared deployment standard                                                    |
+| [invoicing.md](invoicing.md)                       | Reference         | What is ours in invoicing: no GST, the seller, prefills                                                  |
 | [pii_inventory.md](pii_inventory.md)               | Reference         | Personal-data locations and handling                                                                     |
-| [notifications.md](notifications.md)               | Runbook           | Enquiry notification configuration and ownership boundary                                                |
+| [notifications.md](notifications.md)               | Reference         | Who is emailed or texted about enquiries and package orders, and why                                     |
 | [sample-outreach.md](sample-outreach.md)           | Reference/runbook | Website samples and Business Profile audits: hosting, the hand-sent email, opens                         |
-| [stripe-subscriptions.md](stripe-subscriptions.md) | Reference/runbook | Subscription checkout, Stripe, and agreement evidence                                                    |
+| [stripe-subscriptions.md](stripe-subscriptions.md) | Reference         | What we sell through Stripe, the no-GST position, terms, accounts and the webhook address                |
 
 ## Licensing
 
