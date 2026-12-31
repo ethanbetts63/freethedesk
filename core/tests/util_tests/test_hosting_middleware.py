@@ -88,7 +88,7 @@ def test_an_unparseable_header_is_ignored():
 
 @override_settings(TRUST_CF_CONNECTING_IP=False)
 def test_untrusted_the_header_changes_nothing():
-    """PythonAnywhere: anybody can send CF-Connecting-IP there."""
+    """Without Cloudflare in front, anybody can send CF-Connecting-IP."""
     ip, meta = _address_after(HTTP_CF_CONNECTING_IP="203.0.113.9")
     assert ip == "172.18.0.3"
     assert "FTD_CF_REMOTE_ADDR" not in meta

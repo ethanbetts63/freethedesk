@@ -73,7 +73,7 @@ MIDDLEWARE = [
     # The OVH server's deploy health check: answers before anything reads the Host header.
     "core.utils.middleware.UpCheckMiddleware",
     "django.middleware.security.SecurityMiddleware",
-    # Admin and DRF static files, in the container and on PythonAnywhere alike.
+    # Admin and DRF static files.
     "whitenoise.middleware.WhiteNoiseMiddleware",
     # Behind Cloudflare Tunnel only (TRUST_CF_CONNECTING_IP): the visitor's address from CF-Connecting-IP.
     # Before the next one, so a Server Action's verified address still wins.
@@ -283,12 +283,12 @@ FTP_AUTH = {
 FTP_SECURITY = {"PROXY_SECRET": os.getenv("FTP_PROXY_SECRET", "")}
 
 # On only on the OVH server, where Cloudflare Tunnel is the one way in and so Cloudflare's CF-Connecting-IP is
-# the visitor's address (core.utils.middleware.CloudflareClientMiddleware). Off on PythonAnywhere, where `api.`
-# is DNS-only and anybody can send the header.
+# the visitor's address (core.utils.middleware.CloudflareClientMiddleware). Off unless Cloudflare is
+# in front: anywhere else, anybody can send the header.
 TRUST_CF_CONNECTING_IP = os.getenv("TRUST_CF_CONNECTING_IP", "false").lower() == "true"
 
-# Everything to stderr, so `kamal app logs` (and PythonAnywhere's error log) shows Django's and the package's
-# warnings and errors. Django's own default sends nothing anywhere when DEBUG is off.
+# Everything to stderr, so `kamal app logs` shows Django's and the package's warnings and errors.
+# Django's own default sends nothing anywhere when DEBUG is off.
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
